@@ -161,6 +161,10 @@ address bar.
 - The strict VPS profile in `deployment.md` remains the full production target
   when a domain and paid hosting are available.
 
+## Implementation notes
+
+For the exact code/config changes that enabled this constrained demo profile (and why each was made), see [render_enablement_notes.md](./render_enablement_notes.md).
+
 ## Updating the portfolio link
 
 Replace `Live demo: pending deployment` in `PORTFOLIO.md` with the public
