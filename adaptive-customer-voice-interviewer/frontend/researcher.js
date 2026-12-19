@@ -1,6 +1,17 @@
 const researcherElements = {
     connectionText: document.getElementById("researcherConnectionText"),
     refreshButton: document.getElementById("refreshButton"),
+    demoAccessButton: document.getElementById("demoAccessButton"),
+    demoAccessPanel: document.getElementById("demoAccessPanel"),
+    demoAccessError: document.getElementById("demoAccessError"),
+    demoAccessResult: document.getElementById("demoAccessResult"),
+    demoAccessFacts: document.getElementById("demoAccessFacts"),
+    demoAccessUsername: document.getElementById("demoAccessUsername"),
+    demoAccessPassword: document.getElementById("demoAccessPassword"),
+    copyDemoUsernameButton: document.getElementById("copyDemoUsernameButton"),
+    copyDemoPasswordButton: document.getElementById("copyDemoPasswordButton"),
+    demoAccessSignInButton: document.getElementById("demoAccessSignInButton"),
+    demoAccessNote: document.getElementById("demoAccessNote"),
     sessionListPanel: document.getElementById("sessionListPanel"),
     sessionList: document.getElementById("sessionList"),
     sessionCount: document.getElementById("sessionCount"),
@@ -66,19 +77,49 @@ let activeView = "create";
 let lastCreatedSessionId = null;
 let cachedSessions = [];
 
+const DEMO_AUTH_KEY = "cvi_demo_researcher_auth";
+
+function getDemoAuthHeader() {
+    try {
+        const raw = sessionStorage.getItem(DEMO_AUTH_KEY);
+        if (!raw) return null;
+        const creds = JSON.parse(raw);
+        if (!creds?.username || !creds?.password) return null;
+        return "Basic " + btoa(`${creds.username}:${creds.password}`);
+    } catch {
+        return null;
+    }
+}
+
+function setDemoAuth(username, password) {
+    sessionStorage.setItem(DEMO_AUTH_KEY, JSON.stringify({ username, password }));
+}
+
+function clearDemoAuth() {
+    sessionStorage.removeItem(DEMO_AUTH_KEY);
+}
+
 
 async function researcherApiRequest(path, options = {}) {
+    const headers = {
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+    };
+    const demoAuth = getDemoAuthHeader();
+    if (demoAuth && !headers.Authorization) {
+        headers.Authorization = demoAuth;
+    }
     const response = await fetch(path, {
         ...options,
-        headers: {
-            "Content-Type": "application/json",
-            ...(options.headers || {})
-        }
+        headers
     });
 
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
+        if (response.status === 401 && demoAuth) {
+            clearDemoAuth();
+        }
         throw new Error(
             data.detail || `Request failed with status ${response.status}`
         );
@@ -1162,6 +1203,68 @@ researcherElements.backButton.addEventListener("click", () => {
     loadSessions();
 });
 
+
+function formatDemoExpiry(iso) {
+    try {
+        const d = new Date(iso);
+        return d.toLocaleString();
+    } catch {
+        return iso || "";
+    }
+}
+
+async function requestDemoAccess() {
+    researcherElements.demoAccessError.textContent = "";
+    researcherElements.demoAccessResult.classList.add("hidden");
+    researcherElements.demoAccessButton.disabled = true;
+    researcherElements.demoAccessButton.textContent = "Creating demo access...";
+    try {
+        const response = await fetch("/demo/researcher-access", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" }
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            throw new Error(data.detail || `Request failed with status ${response.status}`);
+        }
+        researcherElements.demoAccessPanel.classList.remove("hidden");
+        researcherElements.demoAccessResult.classList.remove("hidden");
+        researcherElements.demoAccessUsername.value = data.username || "";
+        researcherElements.demoAccessPassword.value = data.password || "";
+        researcherElements.demoAccessFacts.innerHTML = [
+            `<div><dt>Expires</dt><dd>${escapeHtml(formatDemoExpiry(data.expires_at))}</dd></div>`,
+            `<div><dt>Session limit</dt><dd>${escapeHtml(String(data.max_sessions ?? 1))} interview</dd></div>`
+        ].join("");
+        researcherElements.demoAccessNote.textContent = data.note || "Credentials shown once. Save them before signing in.";
+        researcherElements.demoAccessSignInButton.onclick = async () => {
+            setDemoAuth(data.username, data.password);
+            researcherElements.demoAccessNote.textContent = "Signed in as demo researcher. You can create 1 interview.";
+            researcherElements.demoAccessPanel.classList.add("hidden");
+            await loadSessions();
+            showView("create");
+        };
+    } catch (error) {
+        researcherElements.demoAccessPanel.classList.remove("hidden");
+        researcherElements.demoAccessError.textContent = error.message;
+    } finally {
+        researcherElements.demoAccessButton.disabled = false;
+        researcherElements.demoAccessButton.textContent = "Try demo (1 interview)";
+    }
+}
+
+if (researcherElements.demoAccessButton) {
+    researcherElements.demoAccessButton.addEventListener("click", requestDemoAccess);
+}
+if (researcherElements.copyDemoUsernameButton) {
+    researcherElements.copyDemoUsernameButton.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(researcherElements.demoAccessUsername.value || ""); } catch {}
+    });
+}
+if (researcherElements.copyDemoPasswordButton) {
+    researcherElements.copyDemoPasswordButton.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(researcherElements.demoAccessPassword.value || ""); } catch {}
+    });
+}
 
 toggleCustomExpiryFields();
 toggleCustomOffsetField();

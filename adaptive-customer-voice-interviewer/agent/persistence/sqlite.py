@@ -31,6 +31,7 @@ CHECKPOINT_SCHEMA_VERSION = "004_durable_langgraph_checkpoints"
 WORKER_QUEUE_SCHEMA_VERSION = "005_durable_worker_queue"
 SESSION_LEASE_SCHEMA_VERSION = "006_session_leases"
 WORKER_FENCING_SCHEMA_VERSION = "007_worker_fencing"
+DEMO_RESEARCHER_SCHEMA_VERSION = "008_demo_researcher_accounts"
 SCHEMA_VERSIONS = (
     BASELINE_SCHEMA_VERSION,
     TENANT_AUDIT_SCHEMA_VERSION,
@@ -39,6 +40,7 @@ SCHEMA_VERSIONS = (
     WORKER_QUEUE_SCHEMA_VERSION,
     SESSION_LEASE_SCHEMA_VERSION,
     WORKER_FENCING_SCHEMA_VERSION,
+    DEMO_RESEARCHER_SCHEMA_VERSION,
 )
 
 
@@ -616,6 +618,21 @@ def configure(database_path=None, *, ensure_schema: bool = True) -> Path:
                 expires_at TEXT NOT NULL,
                 PRIMARY KEY (tenant_id, session_id)
             );
+
+            CREATE TABLE IF NOT EXISTS demo_researcher_accounts (
+                id TEXT PRIMARY KEY,
+                username TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                tenant_id TEXT NOT NULL,
+                role TEXT NOT NULL DEFAULT 'researcher',
+                created_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL,
+                consumed_at TEXT,
+                max_sessions INTEGER NOT NULL DEFAULT 1,
+                sessions_created INTEGER NOT NULL DEFAULT 0,
+                last_ip_hash TEXT,
+                request_id TEXT
+            );
             """
         )
 
@@ -650,6 +667,12 @@ def configure(database_path=None, *, ensure_schema: bool = True) -> Path:
             """
             CREATE INDEX IF NOT EXISTS idx_reports_status_pattern
                 ON analysis_reports(status_label, response_pattern_label);
+            """
+        )
+        connection.execute(
+            """
+            CREATE INDEX IF NOT EXISTS idx_demo_researcher_accounts_expires
+                ON demo_researcher_accounts(expires_at);
             """
         )
 
@@ -2280,6 +2303,127 @@ def upsert_session(session: dict) -> None:
                 created_by,
             ),
         )
+
+
+def create_demo_researcher_account(
+    *,
+    account_id: str,
+    username: str,
+    password_hash: str,
+    tenant_id: str,
+    created_at: str,
+    expires_at: str,
+    max_sessions: int = 1,
+    last_ip_hash: str | None = None,
+    request_id: str | None = None,
+) -> dict:
+    with _connect() as connection:
+        connection.execute(
+            """
+            INSERT INTO demo_researcher_accounts (
+                id, username, password_hash, tenant_id, role, created_at,
+                expires_at, consumed_at, max_sessions, sessions_created,
+                last_ip_hash, request_id
+            ) VALUES (?, ?, ?, ?, 'researcher', ?, ?, NULL, ?, 0, ?, ?)
+            """,
+            (
+                account_id,
+                username,
+                password_hash,
+                tenant_id,
+                created_at,
+                expires_at,
+                max_sessions,
+                last_ip_hash,
+                request_id,
+            ),
+        )
+    return {
+        "id": account_id,
+        "username": username,
+        "tenant_id": tenant_id,
+        "role": "researcher",
+        "created_at": created_at,
+        "expires_at": expires_at,
+        "consumed_at": None,
+        "max_sessions": max_sessions,
+        "sessions_created": 0,
+    }
+
+
+def get_demo_researcher_account(username: str) -> dict | None:
+    with _connect() as connection:
+        row = connection.execute(
+            """
+            SELECT id, username, password_hash, tenant_id, role, created_at,
+                   expires_at, consumed_at, max_sessions, sessions_created,
+                   last_ip_hash, request_id
+            FROM demo_researcher_accounts
+            WHERE username = ?
+            """,
+            (username,),
+        ).fetchone()
+    if row is None:
+        return None
+    return {
+        "id": row[0],
+        "username": row[1],
+        "password_hash": row[2],
+        "tenant_id": row[3],
+        "role": row[4],
+        "created_at": row[5],
+        "expires_at": row[6],
+        "consumed_at": row[7],
+        "max_sessions": int(row[8] or 0),
+        "sessions_created": int(row[9] or 0),
+        "last_ip_hash": row[10],
+        "request_id": row[11],
+    }
+
+
+def consume_demo_researcher_session(username: str, now_iso: str) -> bool:
+    """Atomically mark one demo session as created/consumed. Returns success."""
+    with _connect() as connection:
+        cursor = connection.execute(
+            """
+            UPDATE demo_researcher_accounts
+            SET sessions_created = sessions_created + 1,
+                consumed_at = COALESCE(consumed_at, ?)
+            WHERE username = ?
+              AND consumed_at IS NULL
+              AND expires_at > ?
+              AND sessions_created < max_sessions
+            """,
+            (now_iso, username, now_iso),
+        )
+        return cursor.rowcount > 0
+
+
+def count_active_demo_researcher_accounts(now_iso: str) -> int:
+    with _connect() as connection:
+        row = connection.execute(
+            """
+            SELECT COUNT(*)
+            FROM demo_researcher_accounts
+            WHERE consumed_at IS NULL
+              AND expires_at > ?
+            """,
+            (now_iso,),
+        ).fetchone()
+    return int(row[0] or 0)
+
+
+def cleanup_expired_demo_researcher_accounts(now_iso: str) -> int:
+    with _connect() as connection:
+        cursor = connection.execute(
+            """
+            DELETE FROM demo_researcher_accounts
+            WHERE expires_at <= ?
+               OR (consumed_at IS NOT NULL AND consumed_at <= ?)
+            """,
+            (now_iso, now_iso),
+        )
+        return cursor.rowcount
 
 
 def get_session(session_id: str, tenant_id: str | None = None) -> dict | None:
