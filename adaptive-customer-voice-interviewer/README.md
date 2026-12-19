@@ -118,6 +118,12 @@ Storage, participant traffic, and speech remain self-hosted. Keep `GROQ_API_KEY`
 
 ---
 
+## Demo deployment profile
+
+CVI is built as an enterprise-grade, evidence-first system (durable workflows, tenant/auth boundaries, migrations/backups, observability, and replaceable provider boundaries). The public demo uses a **constrained Render + Neon free profile** (no custom domain / no paid hosting) with explicit tradeoffs: browser speech-to-text/text-to-speech for low-latency participant turns, typed/local fallback retained, PostgreSQL-backed durable state, and bounded tokens/retry handling for Groq free-tier limits. This is a demo adapter, not the ceiling ? the strict production target remains the VPS/custom-domain deployment described in [`docs/deployment.md`](docs/deployment.md).
+
+---
+
 ## Security and privacy notes
 
 - Participant links carry a high-entropy capability token; only its hash is stored.
