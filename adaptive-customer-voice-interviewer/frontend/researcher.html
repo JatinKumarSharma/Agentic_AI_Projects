@@ -45,9 +45,36 @@
                 </p>
             </div>
 
-            <button type="button" class="secondary-button" id="refreshButton">
-                Refresh
-            </button>
+            <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;">
+                <button type="button" class="secondary-button" id="demoAccessButton">Try demo (1 interview)</button>
+                <button type="button" class="secondary-button" id="refreshButton">Refresh</button>
+            </div>
+        </section>
+
+        <section class="researcher-panel hidden" id="demoAccessPanel" aria-live="polite">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Demo access</p>
+                    <h2>Temporary researcher demo</h2>
+                    <p class="section-copy">Generates a one-time demo researcher account. You can create 1 interview session, then access expires.</p>
+                </div>
+            </div>
+            <p class="form-error" id="demoAccessError" role="alert"></p>
+            <div class="hidden" id="demoAccessResult">
+                <dl class="detail-facts" id="demoAccessFacts"></dl>
+                <div class="link-row">
+                    <input type="text" id="demoAccessUsername" readonly aria-label="Demo username">
+                    <button type="button" class="secondary-button" id="copyDemoUsernameButton">Copy username</button>
+                </div>
+                <div class="link-row" style="margin-top:8px;">
+                    <input type="text" id="demoAccessPassword" readonly aria-label="Demo password">
+                    <button type="button" class="secondary-button" id="copyDemoPasswordButton">Copy password</button>
+                </div>
+                <div class="hero-actions" style="margin-top:12px;">
+                    <button type="button" class="primary-button" id="demoAccessSignInButton">Sign in with demo credentials</button>
+                </div>
+                <p class="section-copy" id="demoAccessNote" style="margin-top:10px;"></p>
+            </div>
         </section>
 
         <nav class="researcher-tabs" role="tablist"

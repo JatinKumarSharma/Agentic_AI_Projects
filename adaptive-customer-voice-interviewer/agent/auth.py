@@ -7,10 +7,13 @@ have distinct actors, roles, and optional tenant assignments.
 """
 
 import base64
+import hashlib
+import hmac
 import json
 import os
 from dataclasses import dataclass
-from secrets import compare_digest
+from datetime import datetime, timezone
+from secrets import compare_digest, token_bytes, token_urlsafe
 
 from fastapi import HTTPException, Request
 
@@ -107,6 +110,7 @@ def researcher_auth_configured() -> bool:
     return bool(
         os.getenv("RESEARCHER_ACCESS_CODE")
         or _configured_accounts()
+        or demo_researcher_access_enabled()
     )
 
 
@@ -119,6 +123,89 @@ def local_unauthenticated_allowed() -> bool:
         "yes",
         "on",
     }
+
+
+def demo_researcher_access_enabled() -> bool:
+    return os.getenv("CVI_DEMO_RESEARCHER_ACCESS_ENABLED", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+
+def _demo_int_env(name: str, default: int) -> int:
+    try:
+        return int(os.getenv(name, str(default)))
+    except (TypeError, ValueError):
+        return default
+
+
+def demo_researcher_ttl_minutes() -> int:
+    return max(1, _demo_int_env("CVI_DEMO_RESEARCHER_TTL_MINUTES", 30))
+
+
+def demo_researcher_max_active() -> int:
+    return max(1, _demo_int_env("CVI_DEMO_RESEARCHER_MAX_ACTIVE", 20))
+
+
+def demo_researcher_max_sessions() -> int:
+    return max(1, _demo_int_env("CVI_DEMO_RESEARCHER_MAX_SESSIONS", 1))
+
+
+def demo_researcher_grace_minutes() -> int:
+    return max(0, _demo_int_env("CVI_DEMO_RESEARCHER_GRACE_MINUTES", 10))
+
+
+def hash_demo_password(password: str) -> str:
+    salt = token_bytes(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 200_000)
+    return "pbkdf2_sha256$200000$" + base64.urlsafe_b64encode(salt).decode() + "$" + base64.urlsafe_b64encode(digest).decode()
+
+
+def verify_demo_password(password: str, encoded: str) -> bool:
+    try:
+        scheme, iterations, salt_b64, digest_b64 = encoded.split("$", 3)
+        if scheme != "pbkdf2_sha256":
+            return False
+        salt = base64.urlsafe_b64decode(salt_b64.encode())
+        expected = base64.urlsafe_b64decode(digest_b64.encode())
+        actual = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, int(iterations))
+    except Exception:
+        return False
+    return hmac.compare_digest(actual, expected)
+
+
+def _parse_iso(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _demo_account_active(account: dict, now: datetime) -> bool:
+    expires_at = _parse_iso(account.get("expires_at"))
+    if expires_at is None or expires_at <= now:
+        return False
+    if account.get("consumed_at"):
+        # consumed accounts may still be within grace period for read-only access
+        consumed_at = _parse_iso(account.get("consumed_at"))
+        grace = demo_researcher_grace_minutes()
+        if consumed_at is None:
+            return False
+        return now <= (consumed_at + __import__("datetime").timedelta(minutes=grace))
+    return int(account.get("sessions_created") or 0) < int(account.get("max_sessions") or 1)
+
+
+def generate_demo_credentials() -> tuple[str, str]:
+    username = "demo_" + token_urlsafe(6).replace("-", "_").lower()
+    password = token_urlsafe(18)
+    return username, password
 
 
 def authenticate_researcher(request: Request) -> ResearcherContext | None:
@@ -162,6 +249,21 @@ def authenticate_researcher(request: Request) -> ResearcherContext | None:
             request_id=get_request_id() or "",
             role="admin",
         )
+
+    if demo_researcher_access_enabled() and username.startswith("demo_"):
+        try:
+            from agent import read_model
+            account = read_model.get_demo_researcher_account(username)
+        except Exception:
+            account = None
+        now = datetime.now(timezone.utc)
+        if account and verify_demo_password(password, account.get("password_hash") or "") and _demo_account_active(account, now):
+            return ResearcherContext(
+                username=account["username"],
+                tenant_id=account["tenant_id"],
+                request_id=get_request_id() or "",
+                role="researcher",
+            )
 
     return None
 

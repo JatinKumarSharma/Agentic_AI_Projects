@@ -1,6 +1,7 @@
 ﻿import base64
 import binascii
 import os
+import hashlib
 import json
 import asyncio
 import csv
@@ -1750,6 +1751,77 @@ def readiness_check():
     }
 
 
+@app.post("/demo/researcher-access", status_code=201)
+def issue_demo_researcher_access(http_request: Request = None):
+    """Issue one-time demo researcher credentials (password shown once)."""
+
+    from agent.auth import (
+        demo_researcher_access_enabled,
+        demo_researcher_grace_minutes,
+        demo_researcher_max_active,
+        demo_researcher_max_sessions,
+        demo_researcher_ttl_minutes,
+        generate_demo_credentials,
+        hash_demo_password,
+    )
+
+    if not demo_researcher_access_enabled():
+        raise HTTPException(status_code=404, detail="Demo researcher access is not enabled.")
+
+    client_host = getattr(getattr(http_request, "client", None), "host", None)
+    if not rate_limiter.allow(
+        "demo_researcher_ip",
+        abuse_limits.client_ip_key(client_host),
+        max(1, min(rate_limiter.demo_limit, 3)),
+    ):
+        raise HTTPException(status_code=429, detail="Too many demo access requests. Please try again later.")
+
+    now = datetime.now(timezone.utc)
+    now_iso = now.isoformat(timespec="milliseconds")
+    active = read_model.count_active_demo_researcher_accounts(now_iso)
+    if active >= demo_researcher_max_active():
+        raise HTTPException(status_code=503, detail="Demo researcher access is temporarily unavailable. Please try again later.")
+
+    username, password = generate_demo_credentials()
+    account_id = str(uuid4())
+    tenant_id = f"demo-visitor-{uuid4().hex[:12]}"
+    expires_at = (now + timedelta(minutes=demo_researcher_ttl_minutes())).isoformat(timespec="milliseconds")
+    password_hash = hash_demo_password(password)
+    ip_hash = hashlib.sha256((client_host or "unknown").encode("utf-8")).hexdigest()[:16]
+
+    read_model.create_demo_researcher_account(
+        account_id=account_id,
+        username=username,
+        password_hash=password_hash,
+        tenant_id=tenant_id,
+        created_at=now_iso,
+        expires_at=expires_at,
+        max_sessions=demo_researcher_max_sessions(),
+        last_ip_hash=ip_hash,
+        request_id=get_request_id() or "",
+    )
+
+    read_model.record_audit(
+        tenant_id=tenant_id,
+        actor=username,
+        action="demo_researcher_access_issued",
+        resource_type="demo_researcher_account",
+        resource_id=account_id,
+        request_id=get_request_id() or "",
+        metadata={"expires_at": expires_at, "max_sessions": demo_researcher_max_sessions()},
+    )
+
+    return {
+        "status": "ok",
+        "username": username,
+        "password": password,
+        "expires_at": expires_at,
+        "max_sessions": demo_researcher_max_sessions(),
+        "grace_minutes": demo_researcher_grace_minutes(),
+        "note": "Demo credentials are shown once. You can create 1 interview, then access expires.",
+    }
+
+
 @app.post("/demo/invites/{slug}", status_code=201)
 def issue_demo_invite(slug: str, http_request: Request = None):
     """Issue a short-lived capability for a pre-created public demo session.
@@ -2130,6 +2202,23 @@ def create_session(
                 "or hyphens."
             ),
         )
+
+    is_demo_researcher = bool(
+        context
+        and getattr(context, "username", "").startswith("demo_")
+        and getattr(context, "role", "") == "researcher"
+    )
+    if is_demo_researcher:
+        from agent.auth import demo_researcher_access_enabled
+        if not demo_researcher_access_enabled():
+            raise HTTPException(status_code=401, detail="Demo access expired.")
+        now_iso = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+        reserved = read_model.consume_demo_researcher_session(context.username, now_iso)
+        if not reserved:
+            raise HTTPException(
+                status_code=403,
+                detail="Demo access already used or expired. You can create only 1 interview with a demo account.",
+            )
 
     try:
         session = create_research_session(
@@ -4069,28 +4158,32 @@ def list_audit_entries(
     return {"entries": entries}
 
 
+async def _researcher_shell_context(http_request: Request):
+    from agent.auth import demo_researcher_access_enabled, require_researcher
+    if demo_researcher_access_enabled():
+        return None
+    return await require_researcher(http_request)
+
+
 @app.get("/researcher", include_in_schema=False)
-def researcher_dashboard(
-    context: Annotated[ResearcherContext, Depends(require_researcher)] = None,
-):
+async def researcher_dashboard(http_request: Request):
+    await _researcher_shell_context(http_request)
     return FileResponse(
         Path(__file__).parent / "frontend" / "researcher.html"
     )
 
 
 @app.get("/researcher.html", include_in_schema=False)
-def researcher_dashboard_html(
-    context: Annotated[ResearcherContext, Depends(require_researcher)] = None,
-):
+async def researcher_dashboard_html(http_request: Request):
+    await _researcher_shell_context(http_request)
     return FileResponse(
         Path(__file__).parent / "frontend" / "researcher.html"
     )
 
 
 @app.get("/researcher.js", include_in_schema=False)
-def researcher_dashboard_script(
-    context: Annotated[ResearcherContext, Depends(require_researcher)] = None,
-):
+async def researcher_dashboard_script(http_request: Request):
+    await _researcher_shell_context(http_request)
     return FileResponse(
         Path(__file__).parent / "frontend" / "researcher.js"
     )
