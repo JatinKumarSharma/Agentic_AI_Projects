@@ -11,6 +11,14 @@ The only network use is one-time, free downloads (HuggingFace dataset + model)
 that are then cached locally; `SOVEREIGN_OFFLINE=1` makes the pipeline fail
 closed without them.
 
+## Demo video
+
+A ~60-second terminal recording of the offline test suite, a 10-example eval
+run (model load, metrics, report written to `eval-runs/`), and a loopback
+server answering a question over HTTP:
+
+[sovereign-ai-demo.mp4](assets/sovereign-ai-demo.mp4)
+
 ## What it does
 
 1. **Dataset** — PubMedQA: a deterministic 50k subset of the artificial pool for
