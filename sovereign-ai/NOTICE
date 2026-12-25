@@ -1,0 +1,14 @@
+sovereign-ai
+Copyright 2026 Jatin Kumar Sharma
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components referenced or downloaded at runtime (not redistributed
+in this repository unless noted):
+
+- Qwen/Qwen3-0.6B base model (Apache License 2.0)
+  https://huggingface.co/Qwen/Qwen3-0.6B
+- PubMedQA dataset, qiaojin/PubMedQA
+  https://huggingface.co/datasets/qiaojin/PubMedQA
+  Downloaded on demand into the gitignored data/ cache; review the upstream
+  dataset terms before redistributing any portion of it.

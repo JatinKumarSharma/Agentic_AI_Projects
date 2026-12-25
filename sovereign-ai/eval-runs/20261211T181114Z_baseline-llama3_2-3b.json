@@ -1,0 +1,8093 @@
+{
+  "tag": "baseline-llama3.2-3b",
+  "backend": "ollama:llama3.2:3b",
+  "created_at": "2026-12-11T17:42:24+00:00",
+  "git_commit": "b38c677f9061c79a165c728ea1a3d8130c0bc445",
+  "config": {
+    "dataset_id": "qiaojin/PubMedQA",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "ollama_url": "http://127.0.0.1:11434",
+    "ollama_model": "llama3.2:3b",
+    "subset_size": 50000,
+    "train_size": 45000,
+    "val_size": 5000,
+    "eval_size": 1000,
+    "seed": 42,
+    "max_new_tokens": 8,
+    "offline": true
+  },
+  "eval": {
+    "n": 1000,
+    "digest": "cf1baeb44f3774af"
+  },
+  "metrics": {
+    "classification": {
+      "n": 1000,
+      "accuracy": 0.722,
+      "macro_f1": 0.5013,
+      "per_class": {
+        "yes": {
+          "precision": 0.7201,
+          "recall": 0.8949,
+          "f1": 0.7981,
+          "support": 552
+        },
+        "no": {
+          "precision": 0.7403,
+          "recall": 0.6746,
+          "f1": 0.7059,
+          "support": 338
+        },
+        "maybe": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 110
+        }
+      },
+      "unknown_predictions": 2,
+      "confusion": {
+        "yes": {
+          "yes": 494,
+          "no": 55,
+          "maybe": 2,
+          "unknown": 1
+        },
+        "no": {
+          "yes": 107,
+          "no": 228,
+          "maybe": 2,
+          "unknown": 1
+        },
+        "maybe": {
+          "yes": 85,
+          "no": 25,
+          "maybe": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "yes": 0,
+          "no": 0,
+          "maybe": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "latency": {
+      "count": 1000,
+      "mean_ms": 1729.987,
+      "p50_ms": 1721.63,
+      "p95_ms": 2577.072,
+      "p99_ms": 3077.399,
+      "min_ms": 141.049,
+      "max_ms": 3932.048
+    },
+    "throughput": {
+      "completion_tokens": 2981,
+      "total_seconds": 1730.009,
+      "tokens_per_second": 1.723
+    }
+  },
+  "predictions": [
+    {
+      "pubid": "21645374",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 186.217
+    },
+    {
+      "pubid": "16418930",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "yes",
+      "completion_tokens": 2,
+      "latency_ms": 141.049
+    },
+    {
+      "pubid": "9488747",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 169.376
+    },
+    {
+      "pubid": "17208539",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 172.447
+    },
+    {
+      "pubid": "10808977",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 171.442
+    },
+    {
+      "pubid": "23831910",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 180.925
+    },
+    {
+      "pubid": "26037986",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 171.074
+    },
+    {
+      "pubid": "26852225",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 192.829
+    },
+    {
+      "pubid": "17113061",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 179.81
+    },
+    {
+      "pubid": "10966337",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 193.154
+    },
+    {
+      "pubid": "25432938",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 178.483
+    },
+    {
+      "pubid": "18847643",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 173.962
+    },
+    {
+      "pubid": "18239988",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 171.193
+    },
+    {
+      "pubid": "25957366",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 184.77
+    },
+    {
+      "pubid": "24866606",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 168.234
+    },
+    {
+      "pubid": "26578404",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 176.947
+    },
+    {
+      "pubid": "11729377",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 187.751
+    },
+    {
+      "pubid": "17096624",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 904.799
+    },
+    {
+      "pubid": "22694248",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 165.571
+    },
+    {
+      "pubid": "22990761",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 171.044
+    },
+    {
+      "pubid": "19394934",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 177.572
+    },
+    {
+      "pubid": "11481599",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 166.614
+    },
+    {
+      "pubid": "21669959",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 200.944
+    },
+    {
+      "pubid": "23806388",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 194.029
+    },
+    {
+      "pubid": "17919952",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 195.017
+    },
+    {
+      "pubid": "10966943",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1349.848
+    },
+    {
+      "pubid": "23690198",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1973.279
+    },
+    {
+      "pubid": "17940352",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1931.324
+    },
+    {
+      "pubid": "20537205",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1212.709
+    },
+    {
+      "pubid": "28707539",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1187.014
+    },
+    {
+      "pubid": "7482275",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1626.09
+    },
+    {
+      "pubid": "24183388",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1477.357
+    },
+    {
+      "pubid": "9645785",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 825.367
+    },
+    {
+      "pubid": "26298839",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 1949.388
+    },
+    {
+      "pubid": "24153338",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1652.251
+    },
+    {
+      "pubid": "18534072",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1699.276
+    },
+    {
+      "pubid": "8847047",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1762.64
+    },
+    {
+      "pubid": "10575390",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2130.311
+    },
+    {
+      "pubid": "20084845",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1509.287
+    },
+    {
+      "pubid": "15703931",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2395.091
+    },
+    {
+      "pubid": "18269157",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 2302.313
+    },
+    {
+      "pubid": "25489696",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1943.095
+    },
+    {
+      "pubid": "14599616",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1169.395
+    },
+    {
+      "pubid": "22537902",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 1924.248
+    },
+    {
+      "pubid": "19054501",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1375.549
+    },
+    {
+      "pubid": "16432652",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1833.844
+    },
+    {
+      "pubid": "19504993",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1283.858
+    },
+    {
+      "pubid": "20571467",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2183.917
+    },
+    {
+      "pubid": "24237112",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1575.596
+    },
+    {
+      "pubid": "21402341",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2160.124
+    },
+    {
+      "pubid": "20082356",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1173.414
+    },
+    {
+      "pubid": "26606599",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2226.955
+    },
+    {
+      "pubid": "11340218",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1589.538
+    },
+    {
+      "pubid": "25481573",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1280.03
+    },
+    {
+      "pubid": "25277731",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 775.19
+    },
+    {
+      "pubid": "25475395",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 1806.058
+    },
+    {
+      "pubid": "23177368",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1211.759
+    },
+    {
+      "pubid": "17179167",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1646.646
+    },
+    {
+      "pubid": "14612308",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1464.622
+    },
+    {
+      "pubid": "27491658",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 774.394
+    },
+    {
+      "pubid": "19822586",
+      "label": "yes",
+      "prediction": "unknown",
+      "raw": "I can't provide information on self-h",
+      "completion_tokens": 8,
+      "latency_ms": 1867.905
+    },
+    {
+      "pubid": "27643961",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1559.353
+    },
+    {
+      "pubid": "23539689",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 975.533
+    },
+    {
+      "pubid": "22453060",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2078.915
+    },
+    {
+      "pubid": "22227642",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2343.647
+    },
+    {
+      "pubid": "12380309",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1698.096
+    },
+    {
+      "pubid": "22186742",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1429.534
+    },
+    {
+      "pubid": "22188074",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1934.878
+    },
+    {
+      "pubid": "27989969",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2123.254
+    },
+    {
+      "pubid": "18607272",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1847.212
+    },
+    {
+      "pubid": "18235194",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 852.066
+    },
+    {
+      "pubid": "18049437",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1044.747
+    },
+    {
+      "pubid": "15597845",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1447.684
+    },
+    {
+      "pubid": "24996865",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1404.393
+    },
+    {
+      "pubid": "23361217",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1611.88
+    },
+    {
+      "pubid": "17489316",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1348.327
+    },
+    {
+      "pubid": "14518645",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1268.605
+    },
+    {
+      "pubid": "20337202",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1476.971
+    },
+    {
+      "pubid": "26449554",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 1932.121
+    },
+    {
+      "pubid": "26215326",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1923.932
+    },
+    {
+      "pubid": "29112560",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2215.229
+    },
+    {
+      "pubid": "24315783",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1165.367
+    },
+    {
+      "pubid": "9381529",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2310.433
+    },
+    {
+      "pubid": "8985020",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3118.39
+    },
+    {
+      "pubid": "26708803",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2160.633
+    },
+    {
+      "pubid": "22427593",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1543.593
+    },
+    {
+      "pubid": "11570976",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 869.248
+    },
+    {
+      "pubid": "19757704",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2088.7
+    },
+    {
+      "pubid": "27592038",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1985.176
+    },
+    {
+      "pubid": "27044366",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2304.922
+    },
+    {
+      "pubid": "9792366",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2569.456
+    },
+    {
+      "pubid": "17562682",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2161.225
+    },
+    {
+      "pubid": "15800018",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2132.065
+    },
+    {
+      "pubid": "14978612",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1849.275
+    },
+    {
+      "pubid": "18843057",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1665.362
+    },
+    {
+      "pubid": "23076787",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 994.411
+    },
+    {
+      "pubid": "9199905",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1881.436
+    },
+    {
+      "pubid": "23999452",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2605.869
+    },
+    {
+      "pubid": "22534881",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1595.028
+    },
+    {
+      "pubid": "24785562",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1636.634
+    },
+    {
+      "pubid": "22564465",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1738.651
+    },
+    {
+      "pubid": "27456836",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2274.086
+    },
+    {
+      "pubid": "27287237",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1492.268
+    },
+    {
+      "pubid": "14697414",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2539.461
+    },
+    {
+      "pubid": "26686513",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2014.415
+    },
+    {
+      "pubid": "15530261",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1760.786
+    },
+    {
+      "pubid": "24160268",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1689.262
+    },
+    {
+      "pubid": "21823940",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1797.845
+    },
+    {
+      "pubid": "27217036",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2347.255
+    },
+    {
+      "pubid": "18565233",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2336.78
+    },
+    {
+      "pubid": "19694846",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1314.835
+    },
+    {
+      "pubid": "27184293",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1952.274
+    },
+    {
+      "pubid": "19459018",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1395.273
+    },
+    {
+      "pubid": "22042121",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1618.125
+    },
+    {
+      "pubid": "16100194",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1648.229
+    },
+    {
+      "pubid": "25480629",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1785.581
+    },
+    {
+      "pubid": "17453263",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1716.982
+    },
+    {
+      "pubid": "18322741",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2337.499
+    },
+    {
+      "pubid": "19106867",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 835.362
+    },
+    {
+      "pubid": "25691513",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1377.899
+    },
+    {
+      "pubid": "11035130",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2004.708
+    },
+    {
+      "pubid": "19409117",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1972.998
+    },
+    {
+      "pubid": "21900017",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2968.108
+    },
+    {
+      "pubid": "16968876",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1950.521
+    },
+    {
+      "pubid": "18540901",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1654.298
+    },
+    {
+      "pubid": "27448572",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1654.692
+    },
+    {
+      "pubid": "17621202",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1245.674
+    },
+    {
+      "pubid": "25987398",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1882.591
+    },
+    {
+      "pubid": "16816043",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1922.827
+    },
+    {
+      "pubid": "12920330",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1277.374
+    },
+    {
+      "pubid": "23497210",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2654.792
+    },
+    {
+      "pubid": "21952349",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1425.727
+    },
+    {
+      "pubid": "21712147",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2374.079
+    },
+    {
+      "pubid": "25311479",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1855.586
+    },
+    {
+      "pubid": "20602784",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1251.165
+    },
+    {
+      "pubid": "12836106",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1079.664
+    },
+    {
+      "pubid": "25588461",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1507.915
+    },
+    {
+      "pubid": "19299238",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2007.354
+    },
+    {
+      "pubid": "22706226",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2223.869
+    },
+    {
+      "pubid": "12913878",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1377.968
+    },
+    {
+      "pubid": "16769333",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2046.65
+    },
+    {
+      "pubid": "22497340",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1020.29
+    },
+    {
+      "pubid": "10223070",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1542.583
+    },
+    {
+      "pubid": "8566975",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 857.869
+    },
+    {
+      "pubid": "25186850",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1813.096
+    },
+    {
+      "pubid": "9427037",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1552.425
+    },
+    {
+      "pubid": "28359277",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1379.774
+    },
+    {
+      "pubid": "11411430",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1868.816
+    },
+    {
+      "pubid": "16956164",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1480.634
+    },
+    {
+      "pubid": "15687156",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1800.116
+    },
+    {
+      "pubid": "28127977",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1363.929
+    },
+    {
+      "pubid": "16809243",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1635.352
+    },
+    {
+      "pubid": "17276182",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1617.072
+    },
+    {
+      "pubid": "21123461",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2175.666
+    },
+    {
+      "pubid": "22428608",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1463.407
+    },
+    {
+      "pubid": "27858166",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1501.82
+    },
+    {
+      "pubid": "23791827",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2161.994
+    },
+    {
+      "pubid": "18243752",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 868.499
+    },
+    {
+      "pubid": "17279467",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1902.021
+    },
+    {
+      "pubid": "22758782",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1830.867
+    },
+    {
+      "pubid": "15223725",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2264.724
+    },
+    {
+      "pubid": "19482903",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2032.907
+    },
+    {
+      "pubid": "25752912",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 1640.984
+    },
+    {
+      "pubid": "21946341",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1864.104
+    },
+    {
+      "pubid": "16428354",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1944.502
+    },
+    {
+      "pubid": "19302863",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2015.633
+    },
+    {
+      "pubid": "24245816",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1550.223
+    },
+    {
+      "pubid": "24666444",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1614.923
+    },
+    {
+      "pubid": "19913785",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2344.729
+    },
+    {
+      "pubid": "1571683",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1156.673
+    },
+    {
+      "pubid": "15631914",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1764.981
+    },
+    {
+      "pubid": "11970923",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1015.262
+    },
+    {
+      "pubid": "20121683",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1312.676
+    },
+    {
+      "pubid": "27281318",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2406.095
+    },
+    {
+      "pubid": "12846929",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1670.356
+    },
+    {
+      "pubid": "26505821",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2211.207
+    },
+    {
+      "pubid": "25156467",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2469.068
+    },
+    {
+      "pubid": "22023714",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1668.845
+    },
+    {
+      "pubid": "16046584",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1616.873
+    },
+    {
+      "pubid": "16155169",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2115.123
+    },
+    {
+      "pubid": "19398929",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1663.812
+    },
+    {
+      "pubid": "28143468",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1208.716
+    },
+    {
+      "pubid": "9483814",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2187.595
+    },
+    {
+      "pubid": "22720085",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2100.493
+    },
+    {
+      "pubid": "24748473",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1490.233
+    },
+    {
+      "pubid": "15588538",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1518.849
+    },
+    {
+      "pubid": "22211919",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 937.141
+    },
+    {
+      "pubid": "24433626",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1681.159
+    },
+    {
+      "pubid": "9542484",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2756.768
+    },
+    {
+      "pubid": "17008699",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1543.744
+    },
+    {
+      "pubid": "23228527",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1376.1
+    },
+    {
+      "pubid": "15489384",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1949.862
+    },
+    {
+      "pubid": "17444776",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1050.627
+    },
+    {
+      "pubid": "8422202",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1177.386
+    },
+    {
+      "pubid": "23794696",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1738.337
+    },
+    {
+      "pubid": "20549895",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2227.781
+    },
+    {
+      "pubid": "18714572",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1821.062
+    },
+    {
+      "pubid": "2224269",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 839.398
+    },
+    {
+      "pubid": "8910148",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2202.387
+    },
+    {
+      "pubid": "23899611",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2169.85
+    },
+    {
+      "pubid": "10548670",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2308.261
+    },
+    {
+      "pubid": "26907557",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1182.491
+    },
+    {
+      "pubid": "20871246",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 1890.497
+    },
+    {
+      "pubid": "22876568",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2151.671
+    },
+    {
+      "pubid": "15280782",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1956.73
+    },
+    {
+      "pubid": "17502203",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1994.041
+    },
+    {
+      "pubid": "26370095",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2072.969
+    },
+    {
+      "pubid": "10354335",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1771.201
+    },
+    {
+      "pubid": "26452334",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1698.163
+    },
+    {
+      "pubid": "15065192",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1604.198
+    },
+    {
+      "pubid": "25488308",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2234.736
+    },
+    {
+      "pubid": "22449464",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1386.001
+    },
+    {
+      "pubid": "26222664",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1891.508
+    },
+    {
+      "pubid": "22617083",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1377.784
+    },
+    {
+      "pubid": "9767546",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2148.235
+    },
+    {
+      "pubid": "21214884",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 715.176
+    },
+    {
+      "pubid": "23321509",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2585.625
+    },
+    {
+      "pubid": "16827975",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2495.992
+    },
+    {
+      "pubid": "18179827",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1674.257
+    },
+    {
+      "pubid": "14872327",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1382.773
+    },
+    {
+      "pubid": "24809662",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2195.197
+    },
+    {
+      "pubid": "26485091",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1445.415
+    },
+    {
+      "pubid": "12805495",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1752.151
+    },
+    {
+      "pubid": "19925761",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2403.821
+    },
+    {
+      "pubid": "11458136",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1376.531
+    },
+    {
+      "pubid": "20382292",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1470.633
+    },
+    {
+      "pubid": "22236315",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1346.839
+    },
+    {
+      "pubid": "17051586",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1913.913
+    },
+    {
+      "pubid": "25007420",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1645.694
+    },
+    {
+      "pubid": "26556589",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1743.709
+    },
+    {
+      "pubid": "12612531",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1269.626
+    },
+    {
+      "pubid": "26194560",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2843.365
+    },
+    {
+      "pubid": "11079675",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2022.438
+    },
+    {
+      "pubid": "21459725",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2648.803
+    },
+    {
+      "pubid": "21172844",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1928.152
+    },
+    {
+      "pubid": "24946973",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1930.102
+    },
+    {
+      "pubid": "17335331",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1998.374
+    },
+    {
+      "pubid": "27581329",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2351.152
+    },
+    {
+      "pubid": "11867487",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1092.296
+    },
+    {
+      "pubid": "12765819",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1527.897
+    },
+    {
+      "pubid": "24507422",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1930.646
+    },
+    {
+      "pubid": "9854965",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1067.819
+    },
+    {
+      "pubid": "21756515",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1363.515
+    },
+    {
+      "pubid": "19131405",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1713.724
+    },
+    {
+      "pubid": "18568290",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2119.973
+    },
+    {
+      "pubid": "18667100",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1504.107
+    },
+    {
+      "pubid": "9191526",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1232.608
+    },
+    {
+      "pubid": "10605400",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1285.538
+    },
+    {
+      "pubid": "17601244",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1245.921
+    },
+    {
+      "pubid": "20608141",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1604.348
+    },
+    {
+      "pubid": "25986020",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1731.484
+    },
+    {
+      "pubid": "15670262",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2203.732
+    },
+    {
+      "pubid": "22900881",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 958.556
+    },
+    {
+      "pubid": "11413427",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2247.917
+    },
+    {
+      "pubid": "9602458",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1060.063
+    },
+    {
+      "pubid": "24434052",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1673.418
+    },
+    {
+      "pubid": "17598882",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1969.814
+    },
+    {
+      "pubid": "21190419",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1440.938
+    },
+    {
+      "pubid": "16403186",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2903.491
+    },
+    {
+      "pubid": "11888773",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1823.529
+    },
+    {
+      "pubid": "25940336",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2726.214
+    },
+    {
+      "pubid": "24014276",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2081.271
+    },
+    {
+      "pubid": "18359123",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1163.302
+    },
+    {
+      "pubid": "26113007",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1047.295
+    },
+    {
+      "pubid": "11838307",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1012.402
+    },
+    {
+      "pubid": "18222909",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1479.136
+    },
+    {
+      "pubid": "24747511",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1258.973
+    },
+    {
+      "pubid": "12407608",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1907.279
+    },
+    {
+      "pubid": "19836806",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1516.259
+    },
+    {
+      "pubid": "17076091",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1181.361
+    },
+    {
+      "pubid": "21801416",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2368.622
+    },
+    {
+      "pubid": "25819796",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2179.27
+    },
+    {
+      "pubid": "18496363",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1786.371
+    },
+    {
+      "pubid": "14551704",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1575.234
+    },
+    {
+      "pubid": "23234860",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1579.149
+    },
+    {
+      "pubid": "22532370",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1050.834
+    },
+    {
+      "pubid": "22656647",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1495.806
+    },
+    {
+      "pubid": "22683044",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1979.1
+    },
+    {
+      "pubid": "11566686",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1489.654
+    },
+    {
+      "pubid": "15502995",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1593.6
+    },
+    {
+      "pubid": "24019262",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1996.049
+    },
+    {
+      "pubid": "22867778",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1599.026
+    },
+    {
+      "pubid": "23348330",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1379.196
+    },
+    {
+      "pubid": "21658267",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 2075.688
+    },
+    {
+      "pubid": "28177278",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1479.025
+    },
+    {
+      "pubid": "18403944",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1579.774
+    },
+    {
+      "pubid": "20363841",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1930.674
+    },
+    {
+      "pubid": "19664156",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1701.716
+    },
+    {
+      "pubid": "23356465",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1755.345
+    },
+    {
+      "pubid": "22972546",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1715.996
+    },
+    {
+      "pubid": "21850494",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 2187.081
+    },
+    {
+      "pubid": "26778755",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2238.238
+    },
+    {
+      "pubid": "20187289",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1721.168
+    },
+    {
+      "pubid": "27615402",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1443.256
+    },
+    {
+      "pubid": "20297950",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2840.605
+    },
+    {
+      "pubid": "23735520",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1699.639
+    },
+    {
+      "pubid": "10759659",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 982.103
+    },
+    {
+      "pubid": "25592625",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1407.051
+    },
+    {
+      "pubid": "12595848",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2598.214
+    },
+    {
+      "pubid": "20064872",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2606.387
+    },
+    {
+      "pubid": "23588461",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1882.654
+    },
+    {
+      "pubid": "18019905",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1440.242
+    },
+    {
+      "pubid": "25859857",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1702.57
+    },
+    {
+      "pubid": "26418796",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1307.649
+    },
+    {
+      "pubid": "22825590",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2213.597
+    },
+    {
+      "pubid": "18832500",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1783.855
+    },
+    {
+      "pubid": "18955431",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1243.909
+    },
+    {
+      "pubid": "9550200",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1003.71
+    },
+    {
+      "pubid": "10135926",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1468.003
+    },
+    {
+      "pubid": "11296674",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 553.709
+    },
+    {
+      "pubid": "24139705",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2142.258
+    },
+    {
+      "pubid": "16253970",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1496.002
+    },
+    {
+      "pubid": "14745753",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1254.421
+    },
+    {
+      "pubid": "27078715",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1980.455
+    },
+    {
+      "pubid": "15939071",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1340.754
+    },
+    {
+      "pubid": "11926574",
+      "label": "no",
+      "prediction": "maybe",
+      "raw": "Maybe",
+      "completion_tokens": 2,
+      "latency_ms": 2130.24
+    },
+    {
+      "pubid": "18594195",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1462.802
+    },
+    {
+      "pubid": "25614468",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2013.051
+    },
+    {
+      "pubid": "19653482",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1027.287
+    },
+    {
+      "pubid": "11380492",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3261.028
+    },
+    {
+      "pubid": "16296668",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1660.064
+    },
+    {
+      "pubid": "19520213",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1186.59
+    },
+    {
+      "pubid": "14992556",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1739.059
+    },
+    {
+      "pubid": "19931500",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1631.631
+    },
+    {
+      "pubid": "18378554",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1293.442
+    },
+    {
+      "pubid": "17306983",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1936.763
+    },
+    {
+      "pubid": "26879871",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1968.054
+    },
+    {
+      "pubid": "24336869",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1849.987
+    },
+    {
+      "pubid": "16962519",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1898.241
+    },
+    {
+      "pubid": "17704864",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1125.858
+    },
+    {
+      "pubid": "18307476",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1721.139
+    },
+    {
+      "pubid": "15151701",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1985.549
+    },
+    {
+      "pubid": "26399179",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 824.142
+    },
+    {
+      "pubid": "21889895",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1670.683
+    },
+    {
+      "pubid": "21569408",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1906.681
+    },
+    {
+      "pubid": "23025584",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1483.956
+    },
+    {
+      "pubid": "23587089",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2071.389
+    },
+    {
+      "pubid": "15539888",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2022.174
+    },
+    {
+      "pubid": "23096188",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2546.176
+    },
+    {
+      "pubid": "21881325",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1913.747
+    },
+    {
+      "pubid": "19542542",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1447.223
+    },
+    {
+      "pubid": "16872243",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1063.634
+    },
+    {
+      "pubid": "15141797",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2083.617
+    },
+    {
+      "pubid": "25394614",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1774.497
+    },
+    {
+      "pubid": "10381996",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1911.014
+    },
+    {
+      "pubid": "26134053",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1715.277
+    },
+    {
+      "pubid": "25274085",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2039.211
+    },
+    {
+      "pubid": "12098035",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1987.479
+    },
+    {
+      "pubid": "12963175",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1743.455
+    },
+    {
+      "pubid": "21865668",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1362.576
+    },
+    {
+      "pubid": "16510651",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1132.671
+    },
+    {
+      "pubid": "24901580",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1937.011
+    },
+    {
+      "pubid": "19468282",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2428.299
+    },
+    {
+      "pubid": "21481154",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1727.153
+    },
+    {
+      "pubid": "21398266",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1340.481
+    },
+    {
+      "pubid": "25371231",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1074.358
+    },
+    {
+      "pubid": "23252468",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1901.863
+    },
+    {
+      "pubid": "22440363",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2742.008
+    },
+    {
+      "pubid": "12068831",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 964.43
+    },
+    {
+      "pubid": "20530150",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1443.891
+    },
+    {
+      "pubid": "21618245",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1450.501
+    },
+    {
+      "pubid": "26085176",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2067.343
+    },
+    {
+      "pubid": "18158048",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1452.692
+    },
+    {
+      "pubid": "21256734",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1223.41
+    },
+    {
+      "pubid": "28027677",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1367.497
+    },
+    {
+      "pubid": "17595200",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1493.656
+    },
+    {
+      "pubid": "26548832",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2983.521
+    },
+    {
+      "pubid": "15879722",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2017.185
+    },
+    {
+      "pubid": "27554179",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1587.105
+    },
+    {
+      "pubid": "15381614",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1982.011
+    },
+    {
+      "pubid": "22012962",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1791.216
+    },
+    {
+      "pubid": "18948835",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1607.745
+    },
+    {
+      "pubid": "18435678",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1599.978
+    },
+    {
+      "pubid": "19268855",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2119.157
+    },
+    {
+      "pubid": "12238307",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1120.647
+    },
+    {
+      "pubid": "20684175",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1834.781
+    },
+    {
+      "pubid": "27216167",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1741.803
+    },
+    {
+      "pubid": "19852337",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1722.091
+    },
+    {
+      "pubid": "22680064",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1229.273
+    },
+    {
+      "pubid": "25417760",
+      "label": "no",
+      "prediction": "unknown",
+      "raw": "Different.",
+      "completion_tokens": 3,
+      "latency_ms": 1839.681
+    },
+    {
+      "pubid": "22365295",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1629.245
+    },
+    {
+      "pubid": "15125825",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2260.519
+    },
+    {
+      "pubid": "24652474",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1839.148
+    },
+    {
+      "pubid": "24947183",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2199.199
+    },
+    {
+      "pubid": "25779009",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1696.397
+    },
+    {
+      "pubid": "17105833",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2189.022
+    },
+    {
+      "pubid": "27338535",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 3537.369
+    },
+    {
+      "pubid": "27690714",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2742.501
+    },
+    {
+      "pubid": "21346501",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1634.869
+    },
+    {
+      "pubid": "24964725",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 608.707
+    },
+    {
+      "pubid": "18708308",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1552.384
+    },
+    {
+      "pubid": "11759976",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2120.76
+    },
+    {
+      "pubid": "16319544",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1529.011
+    },
+    {
+      "pubid": "20674150",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2495.705
+    },
+    {
+      "pubid": "25336163",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2333.369
+    },
+    {
+      "pubid": "25887165",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1532.852
+    },
+    {
+      "pubid": "12947068",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1753.237
+    },
+    {
+      "pubid": "16776337",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 999.059
+    },
+    {
+      "pubid": "22668852",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2057.12
+    },
+    {
+      "pubid": "25251991",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2000.208
+    },
+    {
+      "pubid": "7497757",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2006.932
+    },
+    {
+      "pubid": "8262881",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1864.953
+    },
+    {
+      "pubid": "11943048",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2941.253
+    },
+    {
+      "pubid": "20306735",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2273.884
+    },
+    {
+      "pubid": "23414523",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1421.669
+    },
+    {
+      "pubid": "11882828",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2877.888
+    },
+    {
+      "pubid": "24939676",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2066.859
+    },
+    {
+      "pubid": "17076590",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2824.757
+    },
+    {
+      "pubid": "21745056",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1057.213
+    },
+    {
+      "pubid": "22979954",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1656.626
+    },
+    {
+      "pubid": "22955530",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1923.942
+    },
+    {
+      "pubid": "18507507",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1356.486
+    },
+    {
+      "pubid": "17323047",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1405.804
+    },
+    {
+      "pubid": "24851767",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1816.678
+    },
+    {
+      "pubid": "12006913",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1953.607
+    },
+    {
+      "pubid": "8245806",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1620.772
+    },
+    {
+      "pubid": "17691856",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2274.092
+    },
+    {
+      "pubid": "15222284",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2631.152
+    },
+    {
+      "pubid": "25501465",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1986.014
+    },
+    {
+      "pubid": "16414216",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1299.367
+    },
+    {
+      "pubid": "19155657",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2007.583
+    },
+    {
+      "pubid": "27050489",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1705.898
+    },
+    {
+      "pubid": "24977765",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2233.696
+    },
+    {
+      "pubid": "19130332",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1436.39
+    },
+    {
+      "pubid": "23949294",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1937.652
+    },
+    {
+      "pubid": "18926458",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1711.232
+    },
+    {
+      "pubid": "10749257",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1214.439
+    },
+    {
+      "pubid": "17610439",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1791.304
+    },
+    {
+      "pubid": "26859535",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1956.471
+    },
+    {
+      "pubid": "25446909",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1762.214
+    },
+    {
+      "pubid": "17220021",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1551.191
+    },
+    {
+      "pubid": "10158597",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1747.032
+    },
+    {
+      "pubid": "21198823",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1797.002
+    },
+    {
+      "pubid": "17259061",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1862.673
+    },
+    {
+      "pubid": "18375490",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1242.234
+    },
+    {
+      "pubid": "24142776",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1426.259
+    },
+    {
+      "pubid": "18388848",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1489.274
+    },
+    {
+      "pubid": "22251324",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1183.7
+    },
+    {
+      "pubid": "27896825",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1991.886
+    },
+    {
+      "pubid": "22117569",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1348.079
+    },
+    {
+      "pubid": "25787073",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1663.671
+    },
+    {
+      "pubid": "14631523",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1765.648
+    },
+    {
+      "pubid": "26717802",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1528.973
+    },
+    {
+      "pubid": "23810330",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1742.217
+    },
+    {
+      "pubid": "19027440",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1611.28
+    },
+    {
+      "pubid": "24446763",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1182.193
+    },
+    {
+      "pubid": "9444542",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1233.013
+    },
+    {
+      "pubid": "23389866",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2154.43
+    },
+    {
+      "pubid": "19142546",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1869.359
+    },
+    {
+      "pubid": "9107172",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1696.034
+    },
+    {
+      "pubid": "9363244",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1009.452
+    },
+    {
+      "pubid": "10411439",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1208.396
+    },
+    {
+      "pubid": "21166749",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1802.303
+    },
+    {
+      "pubid": "27818079",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1503.17
+    },
+    {
+      "pubid": "25982163",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2415.162
+    },
+    {
+      "pubid": "20353735",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2604.113
+    },
+    {
+      "pubid": "24630333",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2455.638
+    },
+    {
+      "pubid": "27096199",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2215.787
+    },
+    {
+      "pubid": "22519710",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1829.211
+    },
+    {
+      "pubid": "12040336",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2026.368
+    },
+    {
+      "pubid": "15918864",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1861.37
+    },
+    {
+      "pubid": "23601294",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1592.918
+    },
+    {
+      "pubid": "21361755",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2676.652
+    },
+    {
+      "pubid": "9003088",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1897.79
+    },
+    {
+      "pubid": "23337545",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1172.349
+    },
+    {
+      "pubid": "10490564",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2209.814
+    },
+    {
+      "pubid": "23375036",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1296.522
+    },
+    {
+      "pubid": "11555508",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3022.725
+    },
+    {
+      "pubid": "16778275",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1561.452
+    },
+    {
+      "pubid": "27136599",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1181.089
+    },
+    {
+      "pubid": "27050505",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2068.964
+    },
+    {
+      "pubid": "18403945",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2014.561
+    },
+    {
+      "pubid": "11149643",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1214.36
+    },
+    {
+      "pubid": "26200172",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2323.17
+    },
+    {
+      "pubid": "18783922",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2637.192
+    },
+    {
+      "pubid": "12684740",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1780.101
+    },
+    {
+      "pubid": "25155638",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2026.34
+    },
+    {
+      "pubid": "26820719",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2128.953
+    },
+    {
+      "pubid": "21080127",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1648.402
+    },
+    {
+      "pubid": "18086459",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1532.36
+    },
+    {
+      "pubid": "11978239",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1788.441
+    },
+    {
+      "pubid": "10798511",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1292.602
+    },
+    {
+      "pubid": "15477551",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1250.998
+    },
+    {
+      "pubid": "19327500",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1947.234
+    },
+    {
+      "pubid": "24614789",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1010.657
+    },
+    {
+      "pubid": "23283159",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2506.276
+    },
+    {
+      "pubid": "16465002",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1870.332
+    },
+    {
+      "pubid": "24191126",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1345.702
+    },
+    {
+      "pubid": "25218577",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1994.814
+    },
+    {
+      "pubid": "20488985",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 1653.238
+    },
+    {
+      "pubid": "11567820",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1693.033
+    },
+    {
+      "pubid": "19100463",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1795.58
+    },
+    {
+      "pubid": "12769830",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1682.716
+    },
+    {
+      "pubid": "10331115",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1231.833
+    },
+    {
+      "pubid": "17483607",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1366.667
+    },
+    {
+      "pubid": "28056802",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2403.435
+    },
+    {
+      "pubid": "11776681",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3142.308
+    },
+    {
+      "pubid": "24922528",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1222.521
+    },
+    {
+      "pubid": "8200238",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1927.245
+    },
+    {
+      "pubid": "10593212",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1280.085
+    },
+    {
+      "pubid": "12630042",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1504.86
+    },
+    {
+      "pubid": "24519615",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1828.494
+    },
+    {
+      "pubid": "24267613",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1377.221
+    },
+    {
+      "pubid": "21074975",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1591.428
+    },
+    {
+      "pubid": "19712912",
+      "label": "no",
+      "prediction": "maybe",
+      "raw": "Maybe",
+      "completion_tokens": 2,
+      "latency_ms": 1944.502
+    },
+    {
+      "pubid": "12690589",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1254.135
+    },
+    {
+      "pubid": "10757151",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2345.134
+    },
+    {
+      "pubid": "15388567",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 737.211
+    },
+    {
+      "pubid": "10877371",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1466.496
+    },
+    {
+      "pubid": "22324545",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1860.651
+    },
+    {
+      "pubid": "19419587",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1844.169
+    },
+    {
+      "pubid": "16909975",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2108.041
+    },
+    {
+      "pubid": "18799291",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1733.301
+    },
+    {
+      "pubid": "12163782",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2527.479
+    },
+    {
+      "pubid": "16392897",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1440.996
+    },
+    {
+      "pubid": "19615731",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1736.158
+    },
+    {
+      "pubid": "18537964",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1616.83
+    },
+    {
+      "pubid": "25747932",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 915.393
+    },
+    {
+      "pubid": "17445978",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1932.824
+    },
+    {
+      "pubid": "19309468",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1715.861
+    },
+    {
+      "pubid": "25885219",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2941.752
+    },
+    {
+      "pubid": "26348845",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1873.468
+    },
+    {
+      "pubid": "12221908",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2087.959
+    },
+    {
+      "pubid": "21904069",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2079.955
+    },
+    {
+      "pubid": "14976655",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1836.72
+    },
+    {
+      "pubid": "22644412",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2056.152
+    },
+    {
+      "pubid": "26419377",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1555.888
+    },
+    {
+      "pubid": "23052500",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2031.673
+    },
+    {
+      "pubid": "26104852",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1574.091
+    },
+    {
+      "pubid": "9142039",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2038.006
+    },
+    {
+      "pubid": "18399830",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2466.18
+    },
+    {
+      "pubid": "18575014",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1275.065
+    },
+    {
+      "pubid": "15223779",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1857.918
+    },
+    {
+      "pubid": "24487044",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2028.989
+    },
+    {
+      "pubid": "12377809",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1619.757
+    },
+    {
+      "pubid": "16195477",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1493.014
+    },
+    {
+      "pubid": "16678696",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2204.714
+    },
+    {
+      "pubid": "18801797",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1678.939
+    },
+    {
+      "pubid": "12153648",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1666.544
+    },
+    {
+      "pubid": "12632437",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3291.834
+    },
+    {
+      "pubid": "10201555",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1962.239
+    },
+    {
+      "pubid": "21342862",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1636.464
+    },
+    {
+      "pubid": "26818046",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1867.952
+    },
+    {
+      "pubid": "18005142",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1631.501
+    },
+    {
+      "pubid": "11481172",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 752.466
+    },
+    {
+      "pubid": "19230985",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1635.509
+    },
+    {
+      "pubid": "17295865",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1462.557
+    },
+    {
+      "pubid": "17565137",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2153.783
+    },
+    {
+      "pubid": "18041059",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2240.228
+    },
+    {
+      "pubid": "17274051",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2025.728
+    },
+    {
+      "pubid": "26460153",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1875.96
+    },
+    {
+      "pubid": "24061619",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2392.914
+    },
+    {
+      "pubid": "26867834",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3241.704
+    },
+    {
+      "pubid": "22349635",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2491.088
+    },
+    {
+      "pubid": "15112004",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2661.302
+    },
+    {
+      "pubid": "15954832",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1302.834
+    },
+    {
+      "pubid": "19640728",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1866.557
+    },
+    {
+      "pubid": "22154448",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1814.73
+    },
+    {
+      "pubid": "11146778",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1818.248
+    },
+    {
+      "pubid": "8199520",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1177.434
+    },
+    {
+      "pubid": "9100537",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1253.412
+    },
+    {
+      "pubid": "26518378",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2503.597
+    },
+    {
+      "pubid": "23774337",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2461.967
+    },
+    {
+      "pubid": "16151770",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1680.957
+    },
+    {
+      "pubid": "26418441",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1930.276
+    },
+    {
+      "pubid": "20130378",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1211.352
+    },
+    {
+      "pubid": "11799314",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1391.935
+    },
+    {
+      "pubid": "20828836",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2391.575
+    },
+    {
+      "pubid": "19608436",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1639.508
+    },
+    {
+      "pubid": "15995461",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 992.806
+    },
+    {
+      "pubid": "23224030",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1923.879
+    },
+    {
+      "pubid": "17910536",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1930.616
+    },
+    {
+      "pubid": "12070552",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1252.038
+    },
+    {
+      "pubid": "18182265",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2050.767
+    },
+    {
+      "pubid": "15841770",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1871.589
+    },
+    {
+      "pubid": "8017535",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1195.708
+    },
+    {
+      "pubid": "24172579",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2117.623
+    },
+    {
+      "pubid": "10781708",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1386.003
+    },
+    {
+      "pubid": "26561905",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1522.882
+    },
+    {
+      "pubid": "17089900",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1487.247
+    },
+    {
+      "pubid": "26536001",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2225.795
+    },
+    {
+      "pubid": "19643525",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1186.769
+    },
+    {
+      "pubid": "26285789",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2187.018
+    },
+    {
+      "pubid": "22266735",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1926.826
+    },
+    {
+      "pubid": "15052394",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1602.354
+    },
+    {
+      "pubid": "23264436",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1732.784
+    },
+    {
+      "pubid": "22302658",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1427.909
+    },
+    {
+      "pubid": "17894828",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1965.067
+    },
+    {
+      "pubid": "18096128",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1142.334
+    },
+    {
+      "pubid": "12913347",
+      "label": "yes",
+      "prediction": "maybe",
+      "raw": "Maybe",
+      "completion_tokens": 2,
+      "latency_ms": 1917.974
+    },
+    {
+      "pubid": "24684514",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1780.661
+    },
+    {
+      "pubid": "24793469",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1316.86
+    },
+    {
+      "pubid": "23360491",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 935.682
+    },
+    {
+      "pubid": "10340286",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1679.115
+    },
+    {
+      "pubid": "22954812",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1568.752
+    },
+    {
+      "pubid": "18274917",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1434.083
+    },
+    {
+      "pubid": "22350859",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1390.14
+    },
+    {
+      "pubid": "26237424",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2136.896
+    },
+    {
+      "pubid": "15041506",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1047.958
+    },
+    {
+      "pubid": "25280365",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1617.584
+    },
+    {
+      "pubid": "20813740",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 784.54
+    },
+    {
+      "pubid": "20401819",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1129.117
+    },
+    {
+      "pubid": "7860319",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1622.278
+    },
+    {
+      "pubid": "25255719",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1414.18
+    },
+    {
+      "pubid": "24352924",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1624.74
+    },
+    {
+      "pubid": "24973051",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1567.868
+    },
+    {
+      "pubid": "20497146",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1342.916
+    },
+    {
+      "pubid": "19401574",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2376.091
+    },
+    {
+      "pubid": "23571528",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1216.058
+    },
+    {
+      "pubid": "25228241",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1846.925
+    },
+    {
+      "pubid": "22348433",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1367.093
+    },
+    {
+      "pubid": "20538207",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1614.574
+    },
+    {
+      "pubid": "10927144",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2102.815
+    },
+    {
+      "pubid": "20197761",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1914.355
+    },
+    {
+      "pubid": "21394762",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1303.446
+    },
+    {
+      "pubid": "12442934",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1210.084
+    },
+    {
+      "pubid": "9347843",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2127.695
+    },
+    {
+      "pubid": "23072266",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2205.021
+    },
+    {
+      "pubid": "12607666",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1606.724
+    },
+    {
+      "pubid": "24074624",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1750.84
+    },
+    {
+      "pubid": "17224424",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1158.512
+    },
+    {
+      "pubid": "16097998",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1309.509
+    },
+    {
+      "pubid": "25487603",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1353.284
+    },
+    {
+      "pubid": "20594006",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2158.51
+    },
+    {
+      "pubid": "26363639",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1585.224
+    },
+    {
+      "pubid": "27405146",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1437.813
+    },
+    {
+      "pubid": "17192736",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2065.782
+    },
+    {
+      "pubid": "14652839",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1216.285
+    },
+    {
+      "pubid": "12145243",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1652.117
+    },
+    {
+      "pubid": "25571931",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1666.801
+    },
+    {
+      "pubid": "19108857",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1458.432
+    },
+    {
+      "pubid": "25443385",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1616.47
+    },
+    {
+      "pubid": "18719011",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1331.071
+    },
+    {
+      "pubid": "9044116",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2169.786
+    },
+    {
+      "pubid": "23621776",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1501.218
+    },
+    {
+      "pubid": "12970636",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1875.39
+    },
+    {
+      "pubid": "21084567",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1392.773
+    },
+    {
+      "pubid": "19546588",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2483.182
+    },
+    {
+      "pubid": "19923859",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1215.502
+    },
+    {
+      "pubid": "18616781",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2910.171
+    },
+    {
+      "pubid": "27991408",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1850.918
+    },
+    {
+      "pubid": "14655021",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1118.313
+    },
+    {
+      "pubid": "26175531",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2567.233
+    },
+    {
+      "pubid": "25168472",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1309.981
+    },
+    {
+      "pubid": "9446993",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 870.782
+    },
+    {
+      "pubid": "10473855",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1844.817
+    },
+    {
+      "pubid": "28006766",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2219.748
+    },
+    {
+      "pubid": "11833948",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1341.796
+    },
+    {
+      "pubid": "27757987",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1829.847
+    },
+    {
+      "pubid": "16772913",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 2116.893
+    },
+    {
+      "pubid": "19575104",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1217.688
+    },
+    {
+      "pubid": "24449622",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1766.582
+    },
+    {
+      "pubid": "12095973",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1565.292
+    },
+    {
+      "pubid": "23761381",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1365.335
+    },
+    {
+      "pubid": "16971978",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2120.07
+    },
+    {
+      "pubid": "10375486",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1332.221
+    },
+    {
+      "pubid": "21558951",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1600.292
+    },
+    {
+      "pubid": "15528969",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1479.279
+    },
+    {
+      "pubid": "17062225",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1853.821
+    },
+    {
+      "pubid": "14713788",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1273.469
+    },
+    {
+      "pubid": "24374414",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2188.747
+    },
+    {
+      "pubid": "20736887",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2258.905
+    },
+    {
+      "pubid": "22504515",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1824.624
+    },
+    {
+      "pubid": "10577397",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2532.608
+    },
+    {
+      "pubid": "15369037",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1871.449
+    },
+    {
+      "pubid": "24073931",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2656.363
+    },
+    {
+      "pubid": "18472368",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2000.835
+    },
+    {
+      "pubid": "23992109",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2426.625
+    },
+    {
+      "pubid": "21164063",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1946.299
+    },
+    {
+      "pubid": "21951591",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1637.226
+    },
+    {
+      "pubid": "18619710",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1710.18
+    },
+    {
+      "pubid": "18784527",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1292.663
+    },
+    {
+      "pubid": "15919266",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1470.296
+    },
+    {
+      "pubid": "2503176",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2358.323
+    },
+    {
+      "pubid": "22108230",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2117.414
+    },
+    {
+      "pubid": "20338971",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2153.163
+    },
+    {
+      "pubid": "17276801",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2300.022
+    },
+    {
+      "pubid": "20497880",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1375.239
+    },
+    {
+      "pubid": "23495128",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1643.764
+    },
+    {
+      "pubid": "26701174",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2347.992
+    },
+    {
+      "pubid": "24695920",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2703.107
+    },
+    {
+      "pubid": "15488260",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1347.688
+    },
+    {
+      "pubid": "15466981",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1526.951
+    },
+    {
+      "pubid": "18603989",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1696.561
+    },
+    {
+      "pubid": "21789019",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1387.526
+    },
+    {
+      "pubid": "14692023",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1626.965
+    },
+    {
+      "pubid": "25150098",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2262.479
+    },
+    {
+      "pubid": "20337874",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1533.615
+    },
+    {
+      "pubid": "19198736",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1829.226
+    },
+    {
+      "pubid": "22411435",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2062.281
+    },
+    {
+      "pubid": "16266387",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2231.819
+    },
+    {
+      "pubid": "23792130",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2170.528
+    },
+    {
+      "pubid": "17462393",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2180.004
+    },
+    {
+      "pubid": "21457946",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1462.963
+    },
+    {
+      "pubid": "26383908",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 976.614
+    },
+    {
+      "pubid": "19481382",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2676.383
+    },
+    {
+      "pubid": "25699562",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1314.312
+    },
+    {
+      "pubid": "17682349",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1431.903
+    },
+    {
+      "pubid": "18251357",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1286.069
+    },
+    {
+      "pubid": "20971618",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1608.006
+    },
+    {
+      "pubid": "19648304",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2073.586
+    },
+    {
+      "pubid": "23222920",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 1703.827
+    },
+    {
+      "pubid": "21864397",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1945.91
+    },
+    {
+      "pubid": "26601554",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1319.436
+    },
+    {
+      "pubid": "19322056",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1916.053
+    },
+    {
+      "pubid": "22522271",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1534.996
+    },
+    {
+      "pubid": "9363529",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2107.046
+    },
+    {
+      "pubid": "15962678",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1490.815
+    },
+    {
+      "pubid": "7547656",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1812.185
+    },
+    {
+      "pubid": "24235894",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1694.249
+    },
+    {
+      "pubid": "17429333",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1403.574
+    },
+    {
+      "pubid": "19156007",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1767.732
+    },
+    {
+      "pubid": "9603166",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1373.819
+    },
+    {
+      "pubid": "24298614",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1464.921
+    },
+    {
+      "pubid": "21849531",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1624.499
+    },
+    {
+      "pubid": "19854401",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1596.377
+    },
+    {
+      "pubid": "22237146",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1837.017
+    },
+    {
+      "pubid": "25793749",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3175.186
+    },
+    {
+      "pubid": "15095519",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1240.523
+    },
+    {
+      "pubid": "25981682",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1461.825
+    },
+    {
+      "pubid": "18284441",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1745.266
+    },
+    {
+      "pubid": "10173769",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2037.228
+    },
+    {
+      "pubid": "20354380",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1712.654
+    },
+    {
+      "pubid": "9616411",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1282.815
+    },
+    {
+      "pubid": "22205377",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1246.101
+    },
+    {
+      "pubid": "16241924",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2025.834
+    },
+    {
+      "pubid": "12484580",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 972.232
+    },
+    {
+      "pubid": "24599411",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1522.082
+    },
+    {
+      "pubid": "23860049",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1478.575
+    },
+    {
+      "pubid": "7664228",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2541.546
+    },
+    {
+      "pubid": "22233470",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1663.389
+    },
+    {
+      "pubid": "17971187",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 929.707
+    },
+    {
+      "pubid": "27394685",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2537.906
+    },
+    {
+      "pubid": "25079920",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2040.736
+    },
+    {
+      "pubid": "17355582",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1436.192
+    },
+    {
+      "pubid": "20736672",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1777.844
+    },
+    {
+      "pubid": "12419743",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1916.145
+    },
+    {
+      "pubid": "10973547",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2257.875
+    },
+    {
+      "pubid": "25499207",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2727.966
+    },
+    {
+      "pubid": "26133538",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1644.006
+    },
+    {
+      "pubid": "26163474",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2148.028
+    },
+    {
+      "pubid": "14968373",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1303.7
+    },
+    {
+      "pubid": "24698298",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2411.034
+    },
+    {
+      "pubid": "23088164",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1212.263
+    },
+    {
+      "pubid": "24481006",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1444.404
+    },
+    {
+      "pubid": "17032327",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1900.35
+    },
+    {
+      "pubid": "22658587",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1629.926
+    },
+    {
+      "pubid": "8916748",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1599.298
+    },
+    {
+      "pubid": "16361634",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1752.565
+    },
+    {
+      "pubid": "25756710",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2267.69
+    },
+    {
+      "pubid": "23916653",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1875.954
+    },
+    {
+      "pubid": "12790890",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1664.744
+    },
+    {
+      "pubid": "23449952",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2716.252
+    },
+    {
+      "pubid": "10430303",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1066.275
+    },
+    {
+      "pubid": "20605051",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1304.235
+    },
+    {
+      "pubid": "23048048",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 967.501
+    },
+    {
+      "pubid": "16991071",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 965.714
+    },
+    {
+      "pubid": "12090319",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1642.885
+    },
+    {
+      "pubid": "24614851",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1710.284
+    },
+    {
+      "pubid": "17578985",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1662.908
+    },
+    {
+      "pubid": "26965932",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2474.042
+    },
+    {
+      "pubid": "15137012",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1532.95
+    },
+    {
+      "pubid": "21194998",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2095.685
+    },
+    {
+      "pubid": "15787677",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1911.161
+    },
+    {
+      "pubid": "24625433",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2024.52
+    },
+    {
+      "pubid": "25304452",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1518.292
+    },
+    {
+      "pubid": "19711462",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1262.871
+    },
+    {
+      "pubid": "28196511",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1964.61
+    },
+    {
+      "pubid": "24591144",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1771.927
+    },
+    {
+      "pubid": "21431987",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1722.65
+    },
+    {
+      "pubid": "18928979",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1360.014
+    },
+    {
+      "pubid": "25752725",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1768.559
+    },
+    {
+      "pubid": "12855939",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1243.987
+    },
+    {
+      "pubid": "24476003",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2017.689
+    },
+    {
+      "pubid": "24606627",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1958.276
+    },
+    {
+      "pubid": "23386371",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3932.048
+    },
+    {
+      "pubid": "10922093",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1690.112
+    },
+    {
+      "pubid": "20602101",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1540.818
+    },
+    {
+      "pubid": "18065862",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1207.889
+    },
+    {
+      "pubid": "9569972",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1289.328
+    },
+    {
+      "pubid": "25406780",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1581.169
+    },
+    {
+      "pubid": "20629769",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1627.016
+    },
+    {
+      "pubid": "23149821",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1739.791
+    },
+    {
+      "pubid": "11483547",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2512.571
+    },
+    {
+      "pubid": "27884344",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1424.51
+    },
+    {
+      "pubid": "18800356",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1233.844
+    },
+    {
+      "pubid": "22301406",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1447.567
+    },
+    {
+      "pubid": "26079501",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1982.593
+    },
+    {
+      "pubid": "15774570",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1771.994
+    },
+    {
+      "pubid": "18319270",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2004.618
+    },
+    {
+      "pubid": "26209118",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2206.163
+    },
+    {
+      "pubid": "11713724",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1935.526
+    },
+    {
+      "pubid": "25070942",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1875.157
+    },
+    {
+      "pubid": "19683101",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1941.616
+    },
+    {
+      "pubid": "10783841",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1358.79
+    },
+    {
+      "pubid": "11862129",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1335.562
+    },
+    {
+      "pubid": "23455575",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1377.132
+    },
+    {
+      "pubid": "21848798",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2249.252
+    },
+    {
+      "pubid": "25103647",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2107.379
+    },
+    {
+      "pubid": "19406119",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1539.865
+    },
+    {
+      "pubid": "24359102",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1616.406
+    },
+    {
+      "pubid": "18802997",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1868.257
+    },
+    {
+      "pubid": "26304701",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1699.057
+    },
+    {
+      "pubid": "19058191",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1813.748
+    },
+    {
+      "pubid": "27549226",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2439.322
+    },
+    {
+      "pubid": "24799031",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 990.826
+    },
+    {
+      "pubid": "25043083",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2445.984
+    },
+    {
+      "pubid": "26516021",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2382.922
+    },
+    {
+      "pubid": "23736032",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1535.056
+    },
+    {
+      "pubid": "17312514",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1416.812
+    },
+    {
+      "pubid": "23002947",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1682.578
+    },
+    {
+      "pubid": "23453079",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1690.613
+    },
+    {
+      "pubid": "15053041",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2190.978
+    },
+    {
+      "pubid": "9465206",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2945.31
+    },
+    {
+      "pubid": "19593710",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1775.87
+    },
+    {
+      "pubid": "8521557",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1815.483
+    },
+    {
+      "pubid": "24340838",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1753.514
+    },
+    {
+      "pubid": "24751724",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2930.623
+    },
+    {
+      "pubid": "21368683",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1710.096
+    },
+    {
+      "pubid": "27832831",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2486.073
+    },
+    {
+      "pubid": "15208005",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1470.842
+    },
+    {
+      "pubid": "24958650",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1753.209
+    },
+    {
+      "pubid": "16713745",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1780.074
+    },
+    {
+      "pubid": "24669960",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2289.221
+    },
+    {
+      "pubid": "9278754",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1108.889
+    },
+    {
+      "pubid": "8738894",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1775.125
+    },
+    {
+      "pubid": "24671913",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2221.701
+    },
+    {
+      "pubid": "22540518",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1901.627
+    },
+    {
+      "pubid": "16538201",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2028.986
+    },
+    {
+      "pubid": "17054994",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1265.01
+    },
+    {
+      "pubid": "26999038",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2395.963
+    },
+    {
+      "pubid": "23598835",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2191.34
+    },
+    {
+      "pubid": "17890090",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1091.159
+    },
+    {
+      "pubid": "22813804",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1643.108
+    },
+    {
+      "pubid": "26923375",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2606.501
+    },
+    {
+      "pubid": "20304513",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 3110.336
+    },
+    {
+      "pubid": "21689015",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1415.375
+    },
+    {
+      "pubid": "10811329",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1870.694
+    },
+    {
+      "pubid": "10834864",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1347.94
+    },
+    {
+      "pubid": "27909738",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 3025.621
+    },
+    {
+      "pubid": "26063028",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1497.268
+    },
+    {
+      "pubid": "25034219",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1535.953
+    },
+    {
+      "pubid": "25521278",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1067.855
+    },
+    {
+      "pubid": "27908583",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 925.712
+    },
+    {
+      "pubid": "23422012",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1923.484
+    },
+    {
+      "pubid": "11500608",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1548.013
+    },
+    {
+      "pubid": "8111516",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1886.687
+    },
+    {
+      "pubid": "25604390",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2097.292
+    },
+    {
+      "pubid": "25985014",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1771.634
+    },
+    {
+      "pubid": "14627582",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2275.506
+    },
+    {
+      "pubid": "18570208",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1705.988
+    },
+    {
+      "pubid": "23448747",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1502.052
+    },
+    {
+      "pubid": "20156655",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1791.429
+    },
+    {
+      "pubid": "16147837",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1934.899
+    },
+    {
+      "pubid": "16249670",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1332.833
+    },
+    {
+      "pubid": "24495711",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1631.269
+    },
+    {
+      "pubid": "20101129",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2508.105
+    },
+    {
+      "pubid": "17593459",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2164.604
+    },
+    {
+      "pubid": "24577079",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1552.655
+    },
+    {
+      "pubid": "9582182",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1427.184
+    },
+    {
+      "pubid": "17715311",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2063.451
+    },
+    {
+      "pubid": "12094116",
+      "label": "yes",
+      "prediction": "maybe",
+      "raw": "Maybe",
+      "completion_tokens": 2,
+      "latency_ms": 1281.143
+    },
+    {
+      "pubid": "19430778",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1995.616
+    },
+    {
+      "pubid": "12848629",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1524.696
+    },
+    {
+      "pubid": "10732884",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1962.923
+    },
+    {
+      "pubid": "23568387",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1928.463
+    },
+    {
+      "pubid": "25675614",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1529.309
+    },
+    {
+      "pubid": "26864326",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2166.767
+    },
+    {
+      "pubid": "26784147",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1740.912
+    },
+    {
+      "pubid": "20850631",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2396.096
+    },
+    {
+      "pubid": "22849512",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1667.043
+    },
+    {
+      "pubid": "27642458",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1658.875
+    },
+    {
+      "pubid": "17403428",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2106.617
+    },
+    {
+      "pubid": "21252642",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1265.915
+    },
+    {
+      "pubid": "25503376",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2233.443
+    },
+    {
+      "pubid": "12172698",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2213.387
+    },
+    {
+      "pubid": "19351635",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2420.751
+    },
+    {
+      "pubid": "17551944",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1331.745
+    },
+    {
+      "pubid": "17606778",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2234.459
+    },
+    {
+      "pubid": "24318956",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1778.191
+    },
+    {
+      "pubid": "26044262",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2042.127
+    },
+    {
+      "pubid": "20011163",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1498.837
+    },
+    {
+      "pubid": "16735905",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2089.043
+    },
+    {
+      "pubid": "18670651",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1901.291
+    },
+    {
+      "pubid": "11034241",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1773.361
+    },
+    {
+      "pubid": "24013712",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1959.572
+    },
+    {
+      "pubid": "23240452",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1034.411
+    },
+    {
+      "pubid": "21420186",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1860.77
+    },
+    {
+      "pubid": "22302761",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2416.009
+    },
+    {
+      "pubid": "21979183",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2590.921
+    },
+    {
+      "pubid": "12607120",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1379.343
+    },
+    {
+      "pubid": "21914194",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1984.662
+    },
+    {
+      "pubid": "25725704",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 1947.548
+    },
+    {
+      "pubid": "24516646",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2247.826
+    },
+    {
+      "pubid": "28247485",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2044.862
+    },
+    {
+      "pubid": "11334578",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1194.364
+    },
+    {
+      "pubid": "21593045",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2267.981
+    },
+    {
+      "pubid": "22902073",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1318.397
+    },
+    {
+      "pubid": "26471488",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 2226.29
+    },
+    {
+      "pubid": "16647887",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1224.123
+    },
+    {
+      "pubid": "22668712",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1045.462
+    },
+    {
+      "pubid": "18439500",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3077.067
+    },
+    {
+      "pubid": "23347337",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1783.032
+    },
+    {
+      "pubid": "22970993",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2324.516
+    },
+    {
+      "pubid": "16498158",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1998.367
+    },
+    {
+      "pubid": "24622801",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1537.257
+    },
+    {
+      "pubid": "15000338",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1182.287
+    },
+    {
+      "pubid": "22491528",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1214.086
+    },
+    {
+      "pubid": "11247896",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2148.241
+    },
+    {
+      "pubid": "19145527",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2860.606
+    },
+    {
+      "pubid": "18568239",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1765.46
+    },
+    {
+      "pubid": "22075911",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1614.134
+    },
+    {
+      "pubid": "10401824",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 3011.156
+    },
+    {
+      "pubid": "21880023",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1623.239
+    },
+    {
+      "pubid": "21726930",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2519.128
+    },
+    {
+      "pubid": "22768311",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1976.566
+    },
+    {
+      "pubid": "25636371",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1747.57
+    },
+    {
+      "pubid": "15050326",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2205.28
+    },
+    {
+      "pubid": "23412195",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1967.161
+    },
+    {
+      "pubid": "16968183",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1736.278
+    },
+    {
+      "pubid": "23359100",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1453.916
+    },
+    {
+      "pubid": "15943725",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2334.977
+    },
+    {
+      "pubid": "25735444",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1717.758
+    },
+    {
+      "pubid": "9722752",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1663.911
+    },
+    {
+      "pubid": "23870157",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1819.912
+    },
+    {
+      "pubid": "22303473",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2036.713
+    },
+    {
+      "pubid": "24995509",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 2414.669
+    },
+    {
+      "pubid": "24270957",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2022.581
+    },
+    {
+      "pubid": "23848044",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 656.253
+    },
+    {
+      "pubid": "9920954",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2576.622
+    },
+    {
+      "pubid": "21276532",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1930.843
+    },
+    {
+      "pubid": "23379759",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1296.861
+    },
+    {
+      "pubid": "25891436",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1381.728
+    },
+    {
+      "pubid": "24450673",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2043.931
+    },
+    {
+      "pubid": "17914515",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1639.026
+    },
+    {
+      "pubid": "24739448",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2097.654
+    },
+    {
+      "pubid": "19444061",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2346.215
+    },
+    {
+      "pubid": "25669733",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1862.477
+    },
+    {
+      "pubid": "20577124",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2011.067
+    },
+    {
+      "pubid": "21592383",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1919.087
+    },
+    {
+      "pubid": "11053064",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1577.545
+    },
+    {
+      "pubid": "9745063",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1641.19
+    },
+    {
+      "pubid": "11138995",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1495.691
+    },
+    {
+      "pubid": "15475728",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1466.299
+    },
+    {
+      "pubid": "12121321",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1706.932
+    },
+    {
+      "pubid": "17342562",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1907.597
+    },
+    {
+      "pubid": "28011794",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2020.447
+    },
+    {
+      "pubid": "24098953",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1416.05
+    },
+    {
+      "pubid": "24827404",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1941.847
+    },
+    {
+      "pubid": "28407529",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2002.634
+    },
+    {
+      "pubid": "27928673",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1865.467
+    },
+    {
+      "pubid": "22011946",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2106.059
+    },
+    {
+      "pubid": "23517744",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1616.762
+    },
+    {
+      "pubid": "20842006",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1456.865
+    },
+    {
+      "pubid": "9140335",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1740.184
+    },
+    {
+      "pubid": "12142826",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1544.303
+    },
+    {
+      "pubid": "22382608",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 3280.892
+    },
+    {
+      "pubid": "17329379",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2248.672
+    },
+    {
+      "pubid": "27288618",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1926.541
+    },
+    {
+      "pubid": "21873082",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1901.655
+    },
+    {
+      "pubid": "25810292",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1807.331
+    },
+    {
+      "pubid": "21739621",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2228.478
+    },
+    {
+      "pubid": "20073599",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2279.816
+    },
+    {
+      "pubid": "21845457",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1786.113
+    },
+    {
+      "pubid": "16216859",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2064.999
+    },
+    {
+      "pubid": "19103915",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1435.587
+    },
+    {
+      "pubid": "22521460",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1353.134
+    },
+    {
+      "pubid": "17062234",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2048.581
+    },
+    {
+      "pubid": "26126304",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1578.339
+    },
+    {
+      "pubid": "19578820",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1611.982
+    },
+    {
+      "pubid": "21228436",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1189.145
+    },
+    {
+      "pubid": "23972333",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2308.573
+    },
+    {
+      "pubid": "23719685",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1768.379
+    },
+    {
+      "pubid": "11601252",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1385.129
+    },
+    {
+      "pubid": "23506394",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1632.679
+    },
+    {
+      "pubid": "19575307",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1477.927
+    },
+    {
+      "pubid": "11977907",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1996.505
+    },
+    {
+      "pubid": "12626177",
+      "label": "maybe",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1418.936
+    },
+    {
+      "pubid": "15483019",
+      "label": "yes",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1796.212
+    },
+    {
+      "pubid": "18693227",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1541.01
+    },
+    {
+      "pubid": "27131771",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1627.706
+    },
+    {
+      "pubid": "24783217",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1472.197
+    },
+    {
+      "pubid": "17916877",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes",
+      "completion_tokens": 2,
+      "latency_ms": 2118.488
+    },
+    {
+      "pubid": "8375607",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1377.253
+    },
+    {
+      "pubid": "11955750",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1522.809
+    },
+    {
+      "pubid": "27040842",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1059.012
+    },
+    {
+      "pubid": "17244100",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1657.229
+    },
+    {
+      "pubid": "15708048",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1842.722
+    },
+    {
+      "pubid": "11438275",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1014.784
+    },
+    {
+      "pubid": "22513023",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1077.431
+    },
+    {
+      "pubid": "27146470",
+      "label": "maybe",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1820.904
+    },
+    {
+      "pubid": "8165771",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1318.369
+    },
+    {
+      "pubid": "23677366",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2860.759
+    },
+    {
+      "pubid": "19237087",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1320.027
+    },
+    {
+      "pubid": "10456814",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 2402.094
+    },
+    {
+      "pubid": "8921484",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1404.217
+    },
+    {
+      "pubid": "16564683",
+      "label": "no",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 1130.482
+    },
+    {
+      "pubid": "23147106",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1244.089
+    },
+    {
+      "pubid": "21550158",
+      "label": "yes",
+      "prediction": "yes",
+      "raw": "Yes.",
+      "completion_tokens": 3,
+      "latency_ms": 2088.951
+    },
+    {
+      "pubid": "17559449",
+      "label": "no",
+      "prediction": "no",
+      "raw": "No.",
+      "completion_tokens": 3,
+      "latency_ms": 1980.181
+    }
+  ]
+}

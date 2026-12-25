@@ -1,0 +1,33 @@
+name: sovereign-ai tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sovereign-ai/**"
+      - ".github/workflows/sovereign-ai-tests.yml"
+  pull_request:
+    paths:
+      - "sovereign-ai/**"
+      - ".github/workflows/sovereign-ai-tests.yml"
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sovereign-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: sovereign-ai/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Run offline test suite
+        run: pytest -q

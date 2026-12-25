@@ -1,0 +1,8 @@
+# Pinned after install on 2026-12-11 (CPU-only torch from the system Python).
+# Runtime is local/offline-first: model + dataset are free public downloads,
+# cached under models/ and data/ (both gitignored).
+torch==2.15.0+cpu
+transformers==5.27.1
+peft==0.22.0
+datasets==5.2.0
+accelerate==1.16.0
