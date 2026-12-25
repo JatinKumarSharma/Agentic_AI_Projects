@@ -63,14 +63,15 @@ data/ models/   gitignored local caches
 ## Quickstart
 
 Requires Python 3.12+. Dependencies are pinned in `requirements.txt`
-(`torch==2.15.0+cpu` comes from the PyTorch CPU index).
+(`torch==2.15.0+cpu` comes from the PyTorch CPU index). Test tooling is in
+`requirements-dev.txt`.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 # CPU-only torch must come from the PyTorch index (the +cpu wheel is not on PyPI):
 .\.venv\Scripts\python.exe -m pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
 If you already have CPU torch installed in your system Python, you can instead
