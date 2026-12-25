@@ -1,0 +1,16 @@
+[project]
+name = "sovereign-ai"
+version = "0.1.0"
+description = "Local-first fine-tuning + quantization portfolio project (PubMedQA, QLoRA/LoRA, local serving evals). Evals-first."
+requires-python = ">=3.12"
+dependencies = [
+    "torch",
+    "transformers",
+    "peft",
+    "datasets",
+    "accelerate",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

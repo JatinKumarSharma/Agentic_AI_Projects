@@ -1,0 +1,15 @@
+# Local runtime state - never commit
+.venv/
+data/
+models/
+.env
+.env.local
+__pycache__/
+*.pyc
+.pytest_cache/
+.tmp_pytest/
+m700_test/
+pt_dir/
+*.log
+*.tmp
+AGENT_HANDOFF_CONTEXT.md
