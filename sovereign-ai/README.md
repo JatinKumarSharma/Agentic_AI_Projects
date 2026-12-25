@@ -104,9 +104,11 @@ clean Python 3.12 environment (`.github/workflows/sovereign-ai-tests.yml`).
 ```powershell
 $env:SOVEREIGN_OFFLINE = "1"
 .\.venv\Scripts\python.exe -m sovereign.serve --backend hf --model-path models/Qwen3-0.6B --adapter-path models/lora-r8-2k/adapter --port 8000
-# in a second terminal:
-curl.exe -s http://127.0.0.1:8000/health
-curl.exe -s -X POST http://127.0.0.1:8000/answer -H "Content-Type: application/json" -d '{"question":"Does aspirin reduce heart attack risk?","context":"A randomized trial of 1000 patients."}'
+
+# in a second terminal (Windows PowerShell 5.1 strips quotes from `curl.exe -d`,
+# so use Invoke-RestMethod there; curl works on bash / PowerShell 7+):
+Invoke-RestMethod http://127.0.0.1:8000/health
+Invoke-RestMethod http://127.0.0.1:8000/answer -Method Post -ContentType "application/json" -Body '{"question":"Does aspirin reduce heart attack risk?","context":"A randomized trial of 1000 patients."}'
 ```
 
 `POST /answer` uses the same prompt template, greedy decoding and answer parser
