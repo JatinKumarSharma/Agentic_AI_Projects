@@ -13,11 +13,15 @@ closed without them.
 
 ## Demo video
 
-A ~60-second terminal recording of the offline test suite, a 10-example eval
-run (model load, metrics, report written to `eval-runs/`), and a loopback
+A ~40-second edited terminal recording of the offline test suite, a 10-example
+eval run (model load, metrics, report written to `eval-runs/`), and a loopback
 server answering a question over HTTP:
 
 [sovereign-ai-demo.mp4](assets/sovereign-ai-demo.mp4)
+
+Edited for length and privacy: idle waits are sped up, held frames keep the
+results readable, OS clipboard overlays were cut, and local file paths are
+redacted. No audio.
 
 ## What it does
 
