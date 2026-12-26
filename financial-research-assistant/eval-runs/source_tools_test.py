@@ -8,7 +8,7 @@ the exact normalization paths used by the real adapters.
 """
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -409,8 +409,9 @@ check(
 )
 
 # 10. No-key historical-price fallback uses a public chart endpoint.
-def _unix_day(day):
-    return int(datetime(2026, 11, day, tzinfo=timezone.utc).timestamp())
+def _unix_day(days_ago):
+    day = datetime.now(timezone.utc).date() - timedelta(days=days_ago)
+    return int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp())
 
 
 yahoo_payload = {
@@ -423,7 +424,7 @@ yahoo_payload = {
                     "currency": "INR",
                     "fullExchangeName": "NNS",
                 },
-                "timestamp": [_unix_day(20), _unix_day(23), _unix_day(24), _unix_day(25)],
+                "timestamp": [_unix_day(5), _unix_day(3), _unix_day(2), _unix_day(1)],
                 "indicators": {
                     "quote": [
                         {
