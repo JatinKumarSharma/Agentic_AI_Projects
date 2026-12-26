@@ -39,5 +39,5 @@ def test_contextual_engagement_uses_provider_neutral_llm(monkeypatch):
         {"summary": "The participant uses the product weekly."}
     )
 
-    assert calls == [{"purpose": "engagement"}]
+    assert calls == [{"purpose": "engagement", "max_tokens": 24}]
     assert result == "I heard that."

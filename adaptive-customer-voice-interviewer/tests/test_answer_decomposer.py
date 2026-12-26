@@ -75,12 +75,13 @@ def test_empty_response_skips_llm(monkeypatch):
 
 
 def test_decompose_answer_uses_structured_llm(monkeypatch):
+    monkeypatch.setenv("CVI_LLM_PROVIDER", "ollama")
     expected_decomposition = make_decomposition()
     fake_llm = FakeStructuredLLM(expected_decomposition)
 
     requested_schemas = []
 
-    def fake_llm_factory(schema):
+    def fake_llm_factory(schema, **kwargs):
         requested_schemas.append(schema)
         return fake_llm
 
@@ -115,3 +116,43 @@ def test_decompose_answer_uses_structured_llm(monkeypatch):
         result["latest_decomposition"]["evidence"][0]["parameter"]
         == "battery_life"
     )
+
+def test_decompose_answer_falls_back_to_json_schema_for_groq_tool_failure(monkeypatch):
+    monkeypatch.setenv("CVI_LLM_PROVIDER", "groq")
+    expected_decomposition = make_decomposition()
+    factory_calls = []
+    fallback_invocations = []
+
+    class PrimaryToolLLM:
+        def invoke(self, prompt):
+            raise RuntimeError("tool_use_failed: model returned invalid tool call")
+
+    class FallbackStructuredLLM:
+        def invoke(self, prompt):
+            fallback_invocations.append(prompt)
+            return expected_decomposition
+
+    def fake_llm_factory(schema, **kwargs):
+        factory_calls.append(kwargs)
+        if kwargs.get("method") == "json_schema":
+            return FallbackStructuredLLM()
+        return PrimaryToolLLM()
+
+    monkeypatch.setattr(
+        answer_decomposer,
+        "get_structured_llm",
+        fake_llm_factory,
+    )
+
+    result = answer_decomposer.decompose_answer(
+        {
+            "research_context": make_research_context(),
+            "latest_response": (
+                "I like the camera but the battery is frustrating."
+            ),
+        }
+    )
+
+    assert factory_calls == [{}, {"method": "json_schema"}]
+    assert len(fallback_invocations) == 1
+    assert result["latest_decomposition"]["evidence"][0]["parameter"] == "battery_life"

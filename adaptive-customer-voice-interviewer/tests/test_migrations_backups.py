@@ -127,6 +127,7 @@ def test_run_migrations_is_idempotent(tmp_path, monkeypatch):
         "005_durable_worker_queue",
         "006_session_leases",
         "007_worker_fencing",
+        "008_demo_researcher_accounts",
     ]
     assert "sessions" in tables
     assert "conversation_timings" in tables

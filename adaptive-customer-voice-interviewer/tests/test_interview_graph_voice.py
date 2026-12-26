@@ -2222,6 +2222,7 @@ def test_answer_decomposition_splits_compound_response_into_atomic_evidence(
 
 
 def test_answer_decomposer_directly_extracts_atomic_evidence(monkeypatch):
+    monkeypatch.setenv("CVI_LLM_PROVIDER", "ollama")
     expected_decomposition = AnswerDecompositionSchema(
         summary=(
             "The consumer has used the product for two years and "
@@ -2263,7 +2264,7 @@ def test_answer_decomposer_directly_extracts_atomic_evidence(monkeypatch):
     fake_llm = FakeStructuredLLM(expected_decomposition)
     requested_schemas = []
 
-    def fake_llm_factory(schema):
+    def fake_llm_factory(schema, **kwargs):
         requested_schemas.append(schema)
         return fake_llm
 

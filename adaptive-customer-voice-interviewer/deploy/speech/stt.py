@@ -9,7 +9,10 @@ import gc
 import io
 import logging
 import os
-import resource
+try:
+    import resource
+except ImportError:  # Windows has no resource module; RSS diagnostics return None.
+    resource = None
 import wave
 from abc import ABC, abstractmethod
 
@@ -86,6 +89,8 @@ def _rss_mb() -> float | None:
         pass
 
     try:
+        if resource is None:
+            return None
         rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         # Linux reports ru_maxrss in KiB; macOS reports bytes.
         if rss > 10_000_000:
