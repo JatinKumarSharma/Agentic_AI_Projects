@@ -59,7 +59,7 @@ python -X utf8 eval-runs/source_tools_test.py    # 28/28 checks passed
 # Adaptive Customer Voice Interviewer
 cd ../adaptive-customer-voice-interviewer
 pip install -r requirements-dev.txt
-PYTHONPATH=. pytest -q                           # 439 passed, 4 skipped
+CVI_LLM_PROVIDER=ollama PYTHONPATH=. pytest -q   # 439 passed, 4 skipped
 
 # Sovereign AI
 cd ../sovereign-ai

@@ -17,6 +17,8 @@ permissions:
 jobs:
   pytest:
     runs-on: ubuntu-latest
+    env:
+      CVI_LLM_PROVIDER: ollama
     defaults:
       run:
         working-directory: adaptive-customer-voice-interviewer

@@ -69,6 +69,7 @@ Evidence-bound analysis report
 The offline suite mocks the LLM, speech, and network boundaries. It does **not** require Ollama, Groq, a microphone, a GPU, or a real database server.
 
 ```powershell
+$env:CVI_LLM_PROVIDER='ollama'
 $env:PYTHONPATH='.'
 .\.venv\Scripts\python.exe -m pytest -q
 ```

@@ -16,7 +16,7 @@ comparable.
   repository requirements installed, provider boundary set to the offline-safe
   Ollama profile. No live model key was used for the scored run, and no
   network, GPU or microphone access was required.
-- Full command shape: `PYTHONPATH=. python -m pytest -q`.
+- Full command shape: `CVI_LLM_PROVIDER=ollama PYTHONPATH=. python -m pytest -q`.
 - Hosted smoke: public demo pool only; the short-lived participant capability
   was held in process memory and discarded. No token, transcript export or
   personal data is stored here.
