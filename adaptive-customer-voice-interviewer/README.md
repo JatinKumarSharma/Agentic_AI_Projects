@@ -73,7 +73,9 @@ $env:PYTHONPATH='.'
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Latest verified result: **435 passed, 4 skipped**.
+Latest verified result: **439 passed, 4 skipped**. Full details and the
+system rubric are in [eval-runs/EVAL_LOG.md](eval-runs/EVAL_LOG.md). CI runs
+the same offline suite on Linux (.github/workflows/cvi-tests.yml).
 
 ---
 
