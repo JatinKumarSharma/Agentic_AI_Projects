@@ -1,0 +1,37 @@
+name: financial offline checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "financial-research-assistant/**"
+      - "main.py"
+      - "requirements.txt"
+      - "render.yaml"
+      - ".github/workflows/financial-offline-checks.yml"
+  pull_request:
+    paths:
+      - "financial-research-assistant/**"
+      - "main.py"
+      - "requirements.txt"
+      - "render.yaml"
+      - ".github/workflows/financial-offline-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: financial-research-assistant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Guardrail checks (no API calls)
+        run: python -X utf8 eval-runs/guardrails_test.py
+      - name: Source-adapter normalization checks (no API calls)
+        run: python -X utf8 eval-runs/source_tools_test.py

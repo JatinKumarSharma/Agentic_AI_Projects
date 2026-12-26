@@ -63,7 +63,8 @@ redacted. No audio.
 ## Results
 
 Every row links to its raw report. Reports record the config, git commit,
-dataset digest and all 1,000 per-item predictions.
+dataset digest and all 1,000 per-item predictions. The narrative version with
+the same caveats is in [`eval-runs/EVAL_LOG.md`](eval-runs/EVAL_LOG.md).
 
 | run | backend | n | accuracy | macro F1 | p95 ms | p99 ms | tok/s |
 |-----|---------|---|----------|----------|--------|--------|-------|
@@ -130,8 +131,9 @@ sovereign/
   quantize.py   int8 dynamic quantization of the base model
   benchmark.py  fp32-vs-int8 benchmark CLI -> eval-runs/<ts>_<tag>.json
   serve.py      loopback-only HTTP server (GET /health, POST /answer)
-eval-runs/      committed JSON reports (the portfolio evidence)
+eval-runs/      committed JSON reports + EVAL_LOG.md (the portfolio evidence)
 tests/          pytest suite (77 tests), fully offline
+.env.example    optional environment overrides (no secrets, no auto-loaded .env)
 data/ models/   gitignored local caches
 ```
 

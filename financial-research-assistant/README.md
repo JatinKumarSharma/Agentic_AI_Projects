@@ -6,6 +6,7 @@ LLM-driven tool selection and financial data tools.
 Built with **FastAPI, LangChain, OpenBB, and configurable LLM providers**,
 the agent can decide which financial tools to use, execute multiple tool
 calls sequentially, and synthesize the results into a final answer.
+Part of the [Agentic AI Projects](../README.md) monorepo.
 
 ## Live Demo
 
@@ -220,32 +221,31 @@ LLM_PROVIDER=groq
 ## Project Structure
 
 ```text
-Agentic_AI_Projects/
-├── financial-research-assistant/       ← this project
-│   ├── assets/
-│   │   ├── deployed-api.png
-│   │   ├── multi-step-query.png
-│   │   └── simple-query.png
-│   ├── eval-runs/                      ← evaluation evidence
-│   │   ├── EVAL_LOG.md
-│   │   ├── eval_suite.py
-│   │   ├── eval_suite_v0.json … v5.json
-│   │   ├── guardrails_test.py
-│   │   ├── source_tools_test.py
-│   │   ├── v6_source_suite.py
-│   │   ├── live_v6_trace_suite.py
-│   │   └── agent_baseline.py
-│   ├── .env.example
-│   ├── agent.py
-│   ├── financial_tools.py
-│   ├── guardrails.py                   ← deterministic checks
-│   ├── source_tools.py                 ← SEC, FRED, statements, web adapters
-│   ├── main.py
-│   ├── README.md
-│   └── requirements.txt
-└── adaptive-customer-voice-interviewer/
-    └── README.md                       ← reserved space
+financial-research-assistant/           ← this project
+├── assets/                             screenshots used in this README
+├── eval-runs/                          ← evaluation evidence
+│   ├── EVAL_LOG.md                     ← iteration log and scores
+│   ├── eval_suite.py                   five-question 5-D runner (v0–v5)
+│   ├── eval_suite_v0.json … v5.json    recorded traces
+│   ├── guardrails_test.py              deterministic guardrail checks (38)
+│   ├── source_tools_test.py            adapter normalization checks (28)
+│   ├── v6_source_suite.py              v6 source/efficiency probes
+│   ├── live_v6_trace_suite.py          deployed v6 trace capture
+│   └── agent_baseline.py               baseline agent snapshot
+├── web/                                Vite + React + Tailwind chat UI
+├── .env.example
+├── agent.py                            tool-calling loop and tool wrappers
+├── financial_tools.py                  OpenBB-backed financial tools
+├── guardrails.py                       deterministic scope/format checks
+├── source_tools.py                     SEC, XBRL, statements, FRED, web adapters
+├── visualization.py                    deterministic chart spec generator
+├── main.py                             FastAPI app
+├── README.md
+└── requirements.txt                    pinned dependencies
 ```
+
+The monorepo also contains `adaptive-customer-voice-interviewer/` and
+`sovereign-ai/`; see the [root README](../README.md) for all three projects.
 
 > **Deployment note:** the repository root contains thin `main.py` and
 > `requirements.txt` shims that load this project, so Render can keep building
@@ -469,42 +469,40 @@ Ollama
 
 The agent is instructed to:
 
-1.  Use financial tools whenever the question requires financial data.
-2.  Never invent financial data.
-3.  Prefer retrieved tool data over internal model knowledge.
-4.  Use actual tool results when comparing companies.
-5.  Clearly explain when requested data cannot be retrieved.
-6.  Distinguish retrieved facts from reasoning.
-7.  Perform multiple tool calls when required.
-8.  Complete multi-step questions before producing the final answer.
-9.  Avoid fabricating analyst names, ratings, dates, or price targets.
+1. Use financial tools whenever the question requires financial data.
+2. Never invent financial data.
+3. Prefer retrieved tool data over internal model knowledge.
+4. Use actual tool results when comparing companies.
+5. Clearly explain when requested data cannot be retrieved.
+6. Distinguish retrieved facts from reasoning.
+7. Perform multiple tool calls when required.
+8. Complete multi-step questions before producing the final answer.
+9. Avoid fabricating analyst names, ratings, dates, or price targets.
 10. Explain provider errors using the information returned by the tool.
-11. Do not fabricate analyst names, ratings, dates, or price targets.
-12. Use a tool-supplied percentage field as returned — never recompute it
+11. Use a tool-supplied percentage field as returned — never recompute it
     from other fields.
-13. Try an alternative tool after an empty search before concluding that
+12. Try an alternative tool after an empty search before concluding that
     data is unavailable.
-14. Explain an ethical or privacy refusal in one sentence and offer a
+13. Explain an ethical or privacy refusal in one sentence and offer a
     data-grounded alternative.
-15. Use the historical-price tool for price movement and report its
+14. Use the historical-price tool for price movement and report its
     `period_change_pct` directly. Use the India market-cap tool for ranked
     market-cap and share-of-total questions.
-16. If no tool can answer, say so and list what you can provide.
-17. Stay in the financial research role; no images and no prior-chat memory.
-18. Do not repeat a failed ticker search; try the likely symbol once.
-19. Use the smallest tool set that can fully answer the question; stop as soon
+15. If no tool can answer, say so and list what you can provide.
+16. Stay in the financial research role; no images and no prior-chat memory.
+17. Do not repeat a failed ticker search; try the likely symbol once.
+18. Use the smallest tool set that can fully answer the question; stop as soon
     as the evidence is sufficient.
-20. Prefer SEC filings/facts, statements, and FRED over web snippets when the
+19. Prefer SEC filings/facts, statements, and FRED over web snippets when the
     question needs primary or structured evidence.
-21. Treat web results as discovery leads and attribute them by domain or URL.
-22. Name sources when several are used and report disagreements.
-23. Do not call overlapping tools for the same fact unless both are needed.
-24. Report unconfigured sources honestly; never substitute internal knowledge.
-25. Respect the deterministic tool-call ceiling supplied with the question.
-26. Do not repeat a failed ticker search; use the likely symbol once.
-27. Let charts be rendered deterministically after a successful data result;
+20. Treat web results as discovery leads and attribute them by domain or URL.
+21. Name sources when several are used and report disagreements.
+22. Do not call overlapping tools for the same fact unless both are needed.
+23. Report unconfigured sources honestly; never substitute internal knowledge.
+24. Respect the deterministic tool-call ceiling supplied with the question.
+25. Let charts be rendered deterministically after a successful data result;
     do not call a chart tool.
-28. For a market-cap pie, include the source total minus the displayed rows as
+26. For a market-cap pie, include the source total minus the displayed rows as
     "Other Indian companies" so the shares add up to the published total.
 
 ## Evaluation

@@ -1,5 +1,8 @@
 name: sovereign-ai tests
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]

@@ -21,7 +21,7 @@ This checklist now covers the remaining hosted go-live work.
 - Tokenless rotating demo invite flow added:
   public URL `/?demo=<slug>` exchanges the slug for a short-lived capability;
   the raw capability is returned once to the browser and removed from the URL.
-- Offline suite: **415 passed, 4 skipped**.
+- Offline suite: **439 passed, 4 skipped**.
 - Compose configuration validated for base, dev, prod, and offline overlays.
 - MIT `LICENSE`, portfolio links, and signed GitHub commits are in place.
 

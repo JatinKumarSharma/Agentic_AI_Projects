@@ -15,6 +15,7 @@ class DecomposerTestState(TypedDict, total=False):
 
 
 def test_decomposer_emits_custom_event_and_graph_continues(monkeypatch):
+    monkeypatch.setenv("CVI_LLM_PROVIDER", "ollama")
 
     expected_decomposition = {
         "summary": "The customer has used the product for two years.",
@@ -46,7 +47,7 @@ def test_decomposer_emits_custom_event_and_graph_continues(monkeypatch):
 
     monkeypatch.setattr(
         "agent.answer_decomposer.get_structured_llm",
-        lambda schema: FakeStructuredLLM(),
+        lambda schema, **kwargs: FakeStructuredLLM(),
     )
 
     def downstream_node(state):

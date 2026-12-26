@@ -1,4 +1,10 @@
+import os
+
 import pytest
+
+# The offline suite mocks model calls; default to the keyless local provider so
+# collection does not require a live Groq credential.
+os.environ.setdefault("CVI_LLM_PROVIDER", "ollama")
 
 import api
 

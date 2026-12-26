@@ -236,6 +236,7 @@ def test_migration_records_tenant_audit_version(tmp_path, monkeypatch):
         "005_durable_worker_queue",
         "006_session_leases",
         "007_worker_fencing",
+        "008_demo_researcher_accounts",
     ]
     assert {"tenant_id", "created_by", "updated_by"} <= columns
     assert "audit_log" in tables
