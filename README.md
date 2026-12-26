@@ -10,7 +10,7 @@ evaluation evidence stay isolated.
 |---|---|---|
 | [`financial-research-assistant/`](financial-research-assistant/) | Live | Agentic financial research system with a themed web UI: https://financial-research-assistant-web.vercel.app. Compatible with Groq, OpenAI, Gemini and Ollama models. |
 | [`adaptive-customer-voice-interviewer/`](adaptive-customer-voice-interviewer/) | Demo (live on Render) | Evidence-first LangGraph voice research platform with server-side VAD, tenant isolation, durable background work, and audit-ready reports. [Researcher Dashboard (demo)](https://cvi-portfolio.onrender.com/researcher) |
-| [`sovereign-ai/`](sovereign-ai/) | Local-first (no hosted demo) | Evals-first LLM lifecycle on CPU: PubMedQA → LoRA fine-tune → int8 quantization benchmark → loopback-only HTTP serving, with every number traceable to committed reports under `eval-runs/`. |
+| [`sovereign-ai/`](sovereign-ai/) | Local-first (no hosted demo) | Evals-first LLM lifecycle on CPU: PubMedQA → LoRA fine-tune → int8 quantization benchmark → loopback-only HTTP serving, with every number traceable to committed reports under `eval-runs/`. [Case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai) |
 
 ## Conventions
 
