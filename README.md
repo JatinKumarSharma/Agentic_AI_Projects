@@ -92,7 +92,7 @@ Agentic_AI_Projects/
 - One project per top-level directory. Each project owns its own
   `requirements.txt`, `.env.example`, `README.md` and `eval-runs/` evidence.
 - Evidence lives beside the system it evaluates, not in a separate report.
-- No API keys, secrets, client data or recordings enter the repository; `.env`
+- No API keys, secrets, client data or participant recordings enter the repository; `.env`
   is ignored at every level.
 - Scores are not comparable across projects. Financial Research Assistant is
   scored on 5-D free-text responses over a fixed five-question suite; CVI is
