@@ -64,7 +64,7 @@ redacted. No audio.
 
 Every row links to its raw report. Reports record the config, git commit,
 dataset digest and all 1,000 per-item predictions. The narrative version with
-the same caveats is in [eval-runs/EVAL_LOG.md](eval-runs/EVAL_LOG.md).
+the same caveats is in [`eval-runs/EVAL_LOG.md`](eval-runs/EVAL_LOG.md).
 
 | run | backend | n | accuracy | macro F1 | p95 ms | p99 ms | tok/s |
 |-----|---------|---|----------|----------|--------|--------|-------|

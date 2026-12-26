@@ -74,8 +74,8 @@ $env:PYTHONPATH='.'
 ```
 
 Latest verified result: **439 passed, 4 skipped**. Full details and the
-system rubric are in [eval-runs/EVAL_LOG.md](eval-runs/EVAL_LOG.md). CI runs
-the same offline suite on Linux (.github/workflows/cvi-tests.yml).
+system rubric are in [`eval-runs/EVAL_LOG.md`](eval-runs/EVAL_LOG.md). CI runs
+the same offline suite on Linux (`.github/workflows/cvi-tests.yml`).
 
 ---
 
