@@ -1,6 +1,8 @@
 # sovereign-ai
 
 [![sovereign-ai tests](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/sovereign-ai-tests.yml/badge.svg?branch=main)](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/sovereign-ai-tests.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/downloads/)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](LICENSE)
 
 A **local-first, evals-first** portfolio project: fine-tune a small open-weight
 model on biomedical QA (PubMedQA), quantize it, and serve it locally — with every
@@ -11,13 +13,34 @@ The only network use is one-time, free downloads (HuggingFace dataset + model)
 that are then cached locally; `SOVEREIGN_OFFLINE=1` makes the pipeline fail
 closed without them.
 
+The constraint is the point: weights, data, evaluation and serving stay on
+your machine. For the narrative version — design decisions, caveats and next
+steps — see the [portfolio case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai).
+
+## Results at a glance
+
+| run | accuracy | macro F1 | p95 ms | tok/s |
+|-----|----------|----------|--------|-------|
+| [Qwen3-0.6B base](eval-runs/20261211T193246Z_baseline-hf-qwen3-0_6B.json) | 0.155 | 0.1234 | 1,905 | 5.33 |
+| [+ LoRA r=8 (2k examples)](eval-runs/20261223T070706Z_lora-r8-2k.json) | 0.655 | 0.419 | 1,234 | 2.23 |
+| [int8 dynamic (base model)](eval-runs/20261223T095148Z_quant-int8.json) | 0.425 | 0.282 | 1,057 | 9.83 |
+| [llama3.2:3b zero-shot](eval-runs/20261211T181114Z_baseline-llama3_2-3b.json) | 0.722 | 0.5013 | 2,577 | 1.72 |
+| majority ("yes", reference) | 0.552 | 0.237 | — | — |
+
+All rows use the same frozen 1,000-example eval set (digest
+`cf1baeb44f3774af`), single seed and one CPU-only machine. The full table and
+caveats are in [Results](#results); int8's 0.425 accuracy is a distribution
+shift, not a capability gain.
+
 ## Demo video
 
 A ~40-second edited terminal recording of the offline test suite, a 10-example
 eval run (model load, metrics, report written to `eval-runs/`), and a loopback
 server answering a question over HTTP:
 
-[sovereign-ai-demo.mp4](assets/sovereign-ai-demo.mp4)
+[![Sovereign AI demo — terminal frame of the smoke eval results](assets/sovereign-ai-demo-poster.jpg)](assets/sovereign-ai-demo.mp4)
+
+Click the frame to watch, or open [sovereign-ai-demo.mp4](assets/sovereign-ai-demo.mp4).
 
 Edited for length and privacy: idle waits are sped up, held frames keep the
 results readable, OS clipboard overlays were cut, and local file paths are
@@ -36,6 +59,46 @@ redacted. No audio.
 4. **Quantize + serve** — int8 dynamic quantization, then re-run the same eval:
    quality delta vs baseline, latency/throughput delta. Every number lands in
    `eval-runs/*.json` and in the results table below.
+
+## Results
+
+Every row links to its raw report. Reports record the config, git commit,
+dataset digest and all 1,000 per-item predictions.
+
+| run | backend | n | accuracy | macro F1 | p95 ms | p99 ms | tok/s |
+|-----|---------|---|----------|----------|--------|--------|-------|
+| [smoke](eval-runs/20261211T165613Z_smoke.json) | dummy | 200 | 0.355 | 0.347 | 0.003 | 0.005 | 281k |
+| [ollama-probe](eval-runs/20261211T174102Z_ollama-probe.json) | ollama:llama3.2:3b (local) | 25 | 0.76 | 0.4625 | 2843 | 7215 | 1.39 |
+| [baseline-llama3.2-3b](eval-runs/20261211T181114Z_baseline-llama3_2-3b.json) | ollama:llama3.2:3b (local, Q4_K_M) | 1000 | 0.722 | 0.5013 | 2577 | 3077 | 1.72 |
+| [baseline-hf-qwen3-0.6B](eval-runs/20261211T193246Z_baseline-hf-qwen3-0_6B.json) | hf:Qwen3-0.6B base (fp32 CPU) | 1000 | 0.155 | 0.1234 | 1905 | 2203 | 5.33 |
+| [lora-r8-2k](eval-runs/20261223T070706Z_lora-r8-2k.json) | hf:Qwen3-0.6B + LoRA r=8 (fp32 CPU) | 1000 | 0.655 | 0.419 | 1234 | 1450 | 2.23 |
+| [quant-int8](eval-runs/20261223T095148Z_quant-int8.json) | hf:Qwen3-0.6B base + int8 dynamic (fp32 CPU) | 1000 | 0.425 | 0.282 | 1057 | 1183 | 9.83 |
+| majority (always "yes", reference) | — | 1000 | 0.552 | 0.237 | — | — | — |
+
+The majority reference is computed in
+[`train-lora-r8-2k.json`](eval-runs/20261223T065026Z_train-lora-r8-2k.json),
+not a model run.
+
+Note: the 0.6B **base** model barely follows the one-word format zero-shot
+(it predicts "maybe" on 930 of 1,000 eval examples). After LoRA fine-tuning on 2,000 train
+examples (r=8 on q/v_proj, 1,146,880 trainable params, 250 optimizer steps),
+accuracy rises 0.155 → 0.655 and macro F1 0.1234 → 0.419 on the same frozen
+1,000-example eval set (`cf1baeb44f3774af`), above the always-"yes" majority
+baseline (accuracy 0.552, macro F1 0.237). The adapter never predicts "maybe":
+the train split has no "maybe" labels (41,731 yes / 3,269 no), so "maybe"
+recall is 0 by construction and macro F1 is capped at 0.667 for any model
+trained on it. Training metrics for that run (recipe, 1,993 trainable
+features, 5,377 s on CPU, loss curve, seed 42) are recorded in
+`eval-runs/20261223T065026Z_train-lora-r8-2k.json`.
+
+int8 dynamic quantization was benchmarked on the base model only (quantized +
+adapter is rejected by the backend) on the same 1,000 examples
+(`eval-runs/20261223T095148Z_quant-int8.json`): p95 latency 1,736 → 1,057 ms
+(1.64× faster), throughput 5.83 → 9.83 tok/s (1.69×), state dict 1.52 GB →
+1.22 GB (0.80×; embeddings and norms stay fp32). The base model's measured
+accuracy rose 0.155 → 0.425 (macro F1 0.1234 → 0.282) with 207 unknown answers:
+quantization shifts the zero-shot output distribution rather than improving
+capability, so treat this as a speed/size result, not a quality gain.
 
 ## Architecture
 
@@ -129,46 +192,6 @@ as the eval harness and returns `label`, `answer`, `completion_tokens` and
 `127.0.0.1` and refuses non-loopback hosts. Swap the backend flags for
 `--backend ollama --model-name llama3.2:3b` or `--backend hf --quantized`.
 
-## Results
-
-Every row links to its raw report. Reports record the config, git commit,
-dataset digest and all 1,000 per-item predictions.
-
-| run | backend | n | accuracy | macro F1 | p95 ms | p99 ms | tok/s |
-|-----|---------|---|----------|----------|--------|--------|-------|
-| [smoke](eval-runs/20261211T165613Z_smoke.json) | dummy | 200 | 0.355 | 0.347 | 0.003 | 0.005 | 281k |
-| [ollama-probe](eval-runs/20261211T174102Z_ollama-probe.json) | ollama:llama3.2:3b (local) | 25 | 0.76 | 0.4625 | 2843 | 7215 | 1.39 |
-| [baseline-llama3.2-3b](eval-runs/20261211T181114Z_baseline-llama3_2-3b.json) | ollama:llama3.2:3b (local, Q4) | 1000 | 0.722 | 0.5013 | 2577 | 3077 | 1.72 |
-| [baseline-hf-qwen3-0.6B](eval-runs/20261211T193246Z_baseline-hf-qwen3-0_6B.json) | hf:Qwen3-0.6B base (fp32 CPU) | 1000 | 0.155 | 0.1234 | 1905 | 2203 | 5.33 |
-| [lora-r8-2k](eval-runs/20261223T070706Z_lora-r8-2k.json) | hf:Qwen3-0.6B + LoRA r=8 (fp32 CPU) | 1000 | 0.655 | 0.419 | 1234 | 1450 | 2.23 |
-| [quant-int8](eval-runs/20261223T095148Z_quant-int8.json) | hf:Qwen3-0.6B base + int8 dynamic (fp32 CPU) | 1000 | 0.425 | 0.282 | 1057 | 1183 | 9.83 |
-| majority (always "yes", reference) | — | 1000 | 0.552 | 0.237 | — | — | — |
-
-The majority reference is computed in
-[`train-lora-r8-2k.json`](eval-runs/20261223T065026Z_train-lora-r8-2k.json),
-not a model run.
-
-Note: the 0.6B **base** model barely follows the one-word format zero-shot
-(it answers "maybe" 94% of the time). After LoRA fine-tuning on 2,000 train
-examples (r=8 on q/v_proj, 1,146,880 trainable params, 250 optimizer steps),
-accuracy rises 0.155 → 0.655 and macro F1 0.1234 → 0.419 on the same frozen
-1,000-example eval set (`cf1baeb44f3774af`), above the always-"yes" majority
-baseline (accuracy 0.552, macro F1 0.237). The adapter never predicts "maybe":
-the train split has no "maybe" labels (41,731 yes / 3,269 no), so "maybe"
-recall is 0 by construction and macro F1 is capped at 0.667 for any model
-trained on it. Training metrics for that run (recipe, 1,993 trainable
-features, 5,377 s on CPU, loss curve, seed 42) are recorded in
-`eval-runs/20261223T065026Z_train-lora-r8-2k.json`.
-
-int8 dynamic quantization was benchmarked on the base model only (quantized +
-adapter is rejected by the backend) on the same 1,000 examples
-(`eval-runs/20261223T095148Z_quant-int8.json`): p95 latency 1,736 → 1,057 ms
-(1.64× faster), throughput 5.83 → 9.83 tok/s (1.69×), state dict 1.52 GB →
-1.22 GB (0.80×; embeddings and norms stay fp32). The base model's measured
-accuracy rose 0.155 → 0.425 (macro F1 0.1234 → 0.282) with 207 unknown answers:
-quantization shifts the zero-shot output distribution rather than improving
-capability, so treat this as a speed/size result, not a quality gain.
-
 ## Limitations and next steps
 
 - **No "maybe" examples in training.** The train split has only yes/no, so
@@ -176,8 +199,9 @@ capability, so treat this as a speed/size result, not a quality gain.
   source labeled "maybe" examples for training (keeping the frozen 1k eval set
   untouched).
 - **The accuracy jump is mostly format recovery, not new knowledge.** The base
-  model answers "maybe" 94.5% of the time; LoRA mainly teaches the one-word
-  answer format. It still trails `llama3.2:3b` zero-shot (0.722) on this task.
+  model predicts "maybe" on 930 of 1,000 eval examples; LoRA mainly teaches the
+  one-word answer format. It still trails `llama3.2:3b` zero-shot (0.722) on
+  this task.
 - **Quantization was only benchmarked on the base model.** Quantized + adapter
   is rejected by design (`sovereign/backends.py`); merging the adapter and then
   quantizing is the obvious next slice.
@@ -219,4 +243,6 @@ This project is published as a folder in the
 monorepo. It is **local-first by design**: there is no hosted demo, and the
 root Render deployment shims in the monorepo do not build or serve this folder.
 A hosted endpoint would be added only deliberately (and would need to be framed
-as a convenience, not the core artifact).
+as a convenience, not the core artifact). The narrative walkthrough — design
+decisions, results with caveats and next steps — is on the
+[portfolio case study](https://jatin-sharma-portfolio-ten.vercel.app/case-study/sovereign-ai).
