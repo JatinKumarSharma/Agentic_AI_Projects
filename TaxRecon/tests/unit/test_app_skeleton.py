@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import json
 import logging
+from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
+from taxrecon import __version__
 from taxrecon.api.errors import TaxReconError
-from taxrecon.main import app
+from taxrecon.config import get_settings
+from taxrecon.main import app, create_app
 from taxrecon.obs.logging import JsonFormatter, redact
 
 
@@ -74,3 +78,55 @@ def test_log_line_is_json_and_redacted() -> None:
     assert "sk-planted-secret" not in json.dumps(parsed)
     assert parsed["route"] == "/x"
     assert parsed["request_id"] == "-"
+
+
+def test_health_has_revision_and_security_headers() -> None:
+    with TestClient(app) as client:
+        r = client.get("/api/v1/health")
+        assert r.json()["revision"]
+        csp = r.headers["Content-Security-Policy"]
+        assert "default-src 'self'" in csp and "script-src 'self'" in csp
+        assert r.headers["X-Content-Type-Options"] == "nosniff"
+        assert "Strict-Transport-Security" not in r.headers
+
+
+def test_ready_reports_migrated_database(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("TAXRECON_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.delenv("TAXRECON_DATABASE_URL", raising=False)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    get_settings.cache_clear()
+    try:
+        with TestClient(app) as client:
+            r = client.get("/api/v1/ready")
+            assert r.status_code == 200
+            assert r.json() == {"status": "ready", "version": __version__}
+    finally:
+        get_settings.cache_clear()
+
+
+def test_spa_fallback_serves_index_and_assets(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text('<div id="root"></div>', encoding="utf-8")
+    (dist / "assets" / "index-abc123.js").write_text("console.log('ok');\n", encoding="utf-8")
+    monkeypatch.setenv("TAXRECON_FRONTEND_DIST", str(dist))
+    get_settings.cache_clear()
+    try:
+        with TestClient(create_app()) as client:
+            for path in ("/", "/demo", "/demo/exceptions/abc"):
+                r = client.get(path)
+                assert r.status_code == 200, path
+                assert r.headers["content-type"].startswith("text/html"), path
+                assert 'id="root"' in r.text
+            asset = client.get("/assets/index-abc123.js")
+            assert asset.status_code == 200
+            assert asset.headers["content-type"].startswith("text/javascript")
+            assert "immutable" in asset.headers["cache-control"]
+            missing = client.get("/assets/missing.js")
+            assert missing.status_code == 404
+            api_404 = client.get("/api/v1/does-not-exist")
+            assert api_404.status_code == 404
+    finally:
+        get_settings.cache_clear()

@@ -13,3 +13,33 @@ services:
     envVars:
       - key: FRONTEND_ORIGINS
         value: http://localhost:5173,http://127.0.0.1:5173,https://financial-research-assistant-web.vercel.app
+
+  # TaxRecon live demo: image pulled from GHCR. Deploys promote a pinned digest
+  # through the Render deploy hook (taxrecon-deploy.yml), never a mutable tag;
+  # auto-deploy stays off. Secrets are set in the Render dashboard.
+  - type: web
+    name: taxrecon-demo
+    runtime: image
+    plan: free
+    region: singapore
+    autoDeploy: false
+    healthCheckPath: /api/v1/health
+    image:
+      url: ghcr.io/jatinkumarsharma/taxrecon:0.1.0
+    envVars:
+      - key: TAXRECON_ENV
+        value: production
+      - key: TAXRECON_EDITION
+        value: hosted
+      - key: TAXRECON_SNAPSHOT_STORAGE
+        value: db
+      - key: TAXRECON_DATA_DIR
+        value: /tmp/taxrecon
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: TAXRECON_PLATFORM_LLM_ENABLED
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: TAXRECON_SECRET_KEY
+        generateValue: true

@@ -1,0 +1,79 @@
+name: taxrecon release
+
+permissions:
+  contents: write
+  packages: write
+
+on:
+  push:
+    tags:
+      - "taxrecon-v*.*.*"
+
+concurrency:
+  group: taxrecon-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the tag matches pyproject version
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' TaxRecon/pyproject.toml)
+          test "taxrecon-v${version}" = "${GITHUB_REF_NAME}" || {
+            echo "::error::tag ${GITHUB_REF_NAME} does not match TaxRecon/pyproject.toml version ${version}"; exit 1;
+          }
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          working-directory: TaxRecon
+      - name: Verify the tagged commit
+        working-directory: TaxRecon
+        run: |
+          set -euo pipefail
+          uv sync
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run mypy
+          uv run pytest tests -q
+      - name: Build and push image to GHCR by digest
+        id: build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          image="ghcr.io/${owner}/taxrecon"
+          echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use --name taxrecon-builder --driver docker-container
+          docker buildx build \
+            --platform linux/amd64 \
+            --push \
+            --provenance=true \
+            --sbom=true \
+            --build-arg GIT_REVISION="${GITHUB_SHA}" \
+            --build-arg VERSION="${VERSION}" \
+            --build-arg BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --tag "${image}:${VERSION}" \
+            --metadata-file build-metadata.json \
+            TaxRecon
+          digest=$(jq -r '."containerimage.digest"' build-metadata.json)
+          test -n "$digest" -a "$digest" != "null"
+          ref="${image}@${digest}"
+          echo "ref=${ref}" >> "$GITHUB_OUTPUT"
+          echo "image=${image}:${VERSION}"
+          echo "digest=${digest}"
+          echo "ref=${ref}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE_REF: ${{ steps.build.outputs.ref }}
+        run: |
+          set -euo pipefail
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "TaxRecon ${VERSION}" \
+            --generate-notes \
+            --notes "Container image: \`${IMAGE_REF}\`"

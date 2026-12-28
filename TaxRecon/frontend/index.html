@@ -8,20 +8,7 @@
       content="GST input tax credit reconciliation that shows its work: a deterministic match engine with a published eval, and an evidence-cited diagnosis layer."
     />
     <title>TaxRecon — GST ITC reconciliation</title>
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("taxrecon.theme");
-          var dark =
-            stored === "dark" ||
-            (stored !== "light" &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches);
-          document.documentElement.dataset.theme = dark ? "dark" : "light";
-        } catch (e) {
-          document.documentElement.dataset.theme = "light";
-        }
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

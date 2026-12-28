@@ -6,5 +6,11 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     ignores: ["dist/", "node_modules/", "vite.config.ts"],
+  },
+  {
+    files: ["public/**/*.js"],
+    languageOptions: {
+      globals: { localStorage: "readonly", window: "readonly", document: "readonly" },
+    },
   }
 );

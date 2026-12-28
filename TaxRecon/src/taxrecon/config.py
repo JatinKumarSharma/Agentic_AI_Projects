@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     storage_per_org_mb: int = 0
     # Snapshot bytes at rest: fs (<data>/snapshots/<org>/<period>/<sha>) or db (hosted demo).
     snapshot_storage: str = "fs"
+    # Built SPA directory served by FastAPI (ADR-0006); unset -> <project>/frontend/dist.
+    frontend_dist: Path | None = None
 
 
 @lru_cache(maxsize=1)

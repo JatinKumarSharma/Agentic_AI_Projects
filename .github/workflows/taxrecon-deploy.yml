@@ -1,0 +1,117 @@
+name: taxrecon deploy
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: "Image to deploy: ghcr.io/<owner>/taxrecon@sha256:<digest>"
+        required: true
+        type: string
+      revision:
+        description: "Commit SHA baked into the image (checked on /api/v1/health)"
+        required: true
+        type: string
+      version:
+        description: "Package version expected on /api/v1/health"
+        required: true
+        type: string
+      rollback_image:
+        description: "Previous pinned image ref; used automatically if the smoke check fails"
+        required: false
+        default: ""
+        type: string
+      rollback_revision:
+        description: "Commit SHA baked into rollback_image"
+        required: false
+        default: ""
+        type: string
+      rollback_version:
+        description: "Package version of rollback_image"
+        required: false
+        default: ""
+        type: string
+      base_url:
+        description: "Public base URL of the Render service (defaults to vars.TAXRECON_DEMO_URL)"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: taxrecon-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: ${{ inputs.base_url || vars.TAXRECON_DEMO_URL }}
+      HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate inputs
+        env:
+          IMAGE: ${{ inputs.image }}
+          ROLLBACK_IMAGE: ${{ inputs.rollback_image }}
+        run: |
+          set -euo pipefail
+          test -n "$HOOK_URL" || { echo "::error::RENDER_DEPLOY_HOOK_URL secret is not configured"; exit 1; }
+          test -n "$BASE_URL" || { echo "::error::base_url input or TAXRECON_DEMO_URL repo variable is not configured"; exit 1; }
+          for ref in "$IMAGE" "$ROLLBACK_IMAGE"; do
+            if [ -n "$ref" ]; then
+              case "$ref" in
+                *@sha256:*) ;;
+                *) echo "::error::image ref must be pinned by @sha256 digest: $ref"; exit 1 ;;
+              esac
+            fi
+          done
+          if [ -n "$ROLLBACK_IMAGE" ]; then
+            test -n "${{ inputs.rollback_revision }}" && test -n "${{ inputs.rollback_version }}" || {
+              echo "::error::rollback_revision and rollback_version are required with rollback_image"; exit 1;
+            }
+          fi
+      - name: Trigger Render deploy
+        env:
+          IMAGE: ${{ inputs.image }}
+        run: |
+          set -euo pipefail
+          encoded=$(python3 -c "import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=''))" "$IMAGE")
+          sep='&'; case "$HOOK_URL" in *\?*) ;; *) sep='?' ;; esac
+          code=$(curl -sS --retry 3 --retry-delay 5 -o /dev/null -w '%{http_code}' \
+            -X POST "${HOOK_URL}${sep}imgURL=${encoded}" 2>/dev/null || true)
+          echo "Render deploy hook answered HTTP ${code} for ${IMAGE}"
+          case "$code" in
+            2*) ;;
+            *) echo "::error::Render deploy hook rejected the request (HTTP ${code})"; exit 1 ;;
+          esac
+      - name: Smoke test the new build
+        run: |
+          set -euo pipefail
+          python3 TaxRecon/scripts/smoke_live.py \
+            --base-url "$BASE_URL" \
+            --expect-version "${{ inputs.version }}" \
+            --expect-revision "${{ inputs.revision }}" \
+            --wait 600
+      - name: Roll back to the previous image
+        if: failure() && inputs.rollback_image != ''
+        env:
+          ROLLBACK_IMAGE: ${{ inputs.rollback_image }}
+        run: |
+          set -euo pipefail
+          encoded=$(python3 -c "import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=''))" "$ROLLBACK_IMAGE")
+          sep='&'; case "$HOOK_URL" in *\?*) ;; *) sep='?' ;; esac
+          code=$(curl -sS --retry 3 --retry-delay 5 -o /dev/null -w '%{http_code}' \
+            -X POST "${HOOK_URL}${sep}imgURL=${encoded}" 2>/dev/null || true)
+          echo "Rollback deploy hook answered HTTP ${code} for ${ROLLBACK_IMAGE}"
+          case "$code" in
+            2*) ;;
+            *) echo "::error::Rollback hook failed (HTTP ${code}); roll back manually from the Render dashboard"; exit 1 ;;
+          esac
+          python3 TaxRecon/scripts/smoke_live.py \
+            --base-url "$BASE_URL" \
+            --expect-version "${{ inputs.rollback_version }}" \
+            --expect-revision "${{ inputs.rollback_revision }}" \
+            --wait 600
+          echo "::warning::Deploy failed smoke; service rolled back to ${ROLLBACK_IMAGE}"

@@ -8,11 +8,11 @@ on:
     branches: [main]
     paths:
       - "TaxRecon/**"
-      - ".github/workflows/taxrecon-ci.yml"
+      - ".github/workflows/taxrecon-*.yml"
   pull_request:
     paths:
       - "TaxRecon/**"
-      - ".github/workflows/taxrecon-ci.yml"
+      - ".github/workflows/taxrecon-*.yml"
 
 jobs:
   backend:
@@ -106,5 +106,41 @@ jobs:
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tar.gz" | sha256sum -c -
           tar -xzf actionlint.tar.gz actionlint
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-      - name: Lint workflow
-        run: actionlint -color .github/workflows/taxrecon-ci.yml
+      - name: Lint workflows
+        run: >-
+          actionlint -color
+          .github/workflows/taxrecon-ci.yml
+          .github/workflows/taxrecon-release.yml
+          .github/workflows/taxrecon-deploy.yml
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build image
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' TaxRecon/pyproject.toml)
+          docker build \
+            --build-arg GIT_REVISION="${GITHUB_SHA}" \
+            --build-arg VERSION="${version}" \
+            --build-arg BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --tag taxrecon:ci \
+            TaxRecon
+      - name: Run container and smoke-test it
+        run: |
+          set -euo pipefail
+          docker run -d --name taxrecon-ci -p 8000:8000 \
+            -e TAXRECON_ENV=production \
+            -e TAXRECON_EDITION=hosted \
+            -e TAXRECON_SNAPSHOT_STORAGE=db \
+            -e TAXRECON_SECRET_KEY=ci-only-not-a-secret \
+            taxrecon:ci
+          python3 TaxRecon/scripts/smoke_live.py \
+            --base-url http://127.0.0.1:8000 \
+            --expect-version 0.1.0 \
+            --expect-revision "${GITHUB_SHA}" \
+            --wait 120
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs taxrecon-ci || true
