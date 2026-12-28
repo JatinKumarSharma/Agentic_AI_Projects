@@ -26,6 +26,11 @@ class Settings(BaseSettings):
     platform_llm_enabled: bool = False
     platform_guest_requests_per_day: int = 10
     platform_exceptions_per_request: int = 2
+    # Upload and storage caps (plan 05 §11); 0 disables the per-org storage cap.
+    upload_max_mb: int = 10
+    storage_per_org_mb: int = 0
+    # Snapshot bytes at rest: fs (<data>/snapshots/<org>/<period>/<sha>) or db (hosted demo).
+    snapshot_storage: str = "fs"
 
 
 @lru_cache(maxsize=1)
