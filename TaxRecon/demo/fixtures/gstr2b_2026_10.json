@@ -1,0 +1,198 @@
+{
+  "gstin": "27SYNPS0001S1ZJ",
+  "fp": "102026",
+  "data": {
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27SYNPM1013K1ZZ",
+          "lgnm": "Mango Plastics (synthetic)",
+          "trdnm": "Mango Plastics (synthetic)",
+          "items_key": [
+            {
+              "inum": "MRO-5521",
+              "idt": "05-10-2026",
+              "val": 14750.0,
+              "txval": 12500.0,
+              "iamt": 0.0,
+              "camt": 1125.0,
+              "samt": 1125.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ],
+          "inv": [
+            {
+              "inum": "MRO-5521",
+              "idt": "05-10-2026",
+              "val": 14750.0,
+              "txval": 12500.0,
+              "iamt": 0.0,
+              "camt": 1125.0,
+              "samt": 1125.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ]
+        },
+        {
+          "ctin": "27SYNPA1001K1ZF",
+          "lgnm": "Aster Components (synthetic)",
+          "trdnm": "Aster Components (synthetic)",
+          "items_key": [
+            {
+              "inum": "AC/2701",
+              "idt": "04-10-2026",
+              "val": 10620.0,
+              "txval": 9000.0,
+              "iamt": 0.0,
+              "camt": 810.0,
+              "samt": 810.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ],
+          "inv": [
+            {
+              "inum": "AC/2701",
+              "idt": "04-10-2026",
+              "val": 10620.0,
+              "txval": 9000.0,
+              "iamt": 0.0,
+              "camt": 810.0,
+              "samt": 810.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ]
+        },
+        {
+          "ctin": "29SYNPC1003K1Z7",
+          "lgnm": "Cedar Polymers (synthetic)",
+          "trdnm": "Cedar Polymers (synthetic)",
+          "items_key": [
+            {
+              "inum": "CP/902",
+              "idt": "06-10-2026",
+              "val": 9086.0,
+              "txval": 7700.0,
+              "iamt": 1386.0,
+              "camt": 0.0,
+              "samt": 0.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ],
+          "inv": [
+            {
+              "inum": "CP/902",
+              "idt": "06-10-2026",
+              "val": 9086.0,
+              "txval": 7700.0,
+              "iamt": 1386.0,
+              "camt": 0.0,
+              "samt": 0.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ]
+        },
+        {
+          "ctin": "27SYNPK1011K1Z3",
+          "lgnm": "Kaveri Logistics (synthetic)",
+          "trdnm": "Kaveri Logistics (synthetic)",
+          "items_key": [
+            {
+              "inum": "KL/0601",
+              "idt": "08-10-2026",
+              "val": 6372.0,
+              "txval": 5400.0,
+              "iamt": 0.0,
+              "camt": 486.0,
+              "samt": 486.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ],
+          "inv": [
+            {
+              "inum": "KL/0601",
+              "idt": "08-10-2026",
+              "val": 6372.0,
+              "txval": 5400.0,
+              "iamt": 0.0,
+              "camt": 486.0,
+              "samt": 486.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ]
+        },
+        {
+          "ctin": "27SYNPL1012K1Z1",
+          "lgnm": "Lotus Instruments (synthetic)",
+          "trdnm": "Lotus Instruments (synthetic)",
+          "items_key": [
+            {
+              "inum": "LI/1402",
+              "idt": "09-10-2026",
+              "val": 5074.0,
+              "txval": 4300.0,
+              "iamt": 0.0,
+              "camt": 387.0,
+              "samt": 387.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ],
+          "inv": [
+            {
+              "inum": "LI/1402",
+              "idt": "09-10-2026",
+              "val": 5074.0,
+              "txval": 4300.0,
+              "iamt": 0.0,
+              "camt": 387.0,
+              "samt": 387.0,
+              "rchrg": "N",
+              "inv_typ": "R"
+            }
+          ]
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "27SYNPN1014K1ZX",
+          "lgnm": "Neem Ceramics (synthetic)",
+          "trdnm": "Neem Ceramics (synthetic)",
+          "items_key": [
+            {
+              "nt_num": "CN/NC-101",
+              "nt_dt": "12-10-2026",
+              "val": 1416.0,
+              "txval": 1200.0,
+              "iamt": 0.0,
+              "camt": 108.0,
+              "samt": 108.0,
+              "rchrg": "N",
+              "ntty": "C"
+            }
+          ],
+          "nt": [
+            {
+              "nt_num": "CN/NC-101",
+              "nt_dt": "12-10-2026",
+              "val": 1416.0,
+              "txval": 1200.0,
+              "iamt": 0.0,
+              "camt": 108.0,
+              "samt": 108.0,
+              "rchrg": "N",
+              "ntty": "C"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

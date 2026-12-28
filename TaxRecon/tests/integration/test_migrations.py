@@ -38,7 +38,7 @@ FOUNDATION_TABLES = {
     "matches",
     "jobs",
 }
-HEAD_REVISION = "0001_foundation"
+HEAD_REVISION = "0002_demo_fields"
 POSTGRES_ENV = "TAXRECON_TEST_POSTGRES_URL"
 RAW_BYTES = b"\x1f\x8b\x08\x00invoice-bytes\x00\xff"
 GSTIN = "27AAAPZ1234C1ZV"

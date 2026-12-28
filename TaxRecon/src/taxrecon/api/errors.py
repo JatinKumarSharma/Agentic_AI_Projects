@@ -45,6 +45,11 @@ class StorageLimitReachedError(TaxReconError):
     code = "storage_limit_reached"
 
 
+class ExceptionNotFoundError(TaxReconError):
+    status_code = HTTP_404_NOT_FOUND
+    code = "not_found"
+
+
 def error_response(
     status_code: int, code: str, message: str, details: object = None
 ) -> JSONResponse:

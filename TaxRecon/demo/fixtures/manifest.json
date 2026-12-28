@@ -1,0 +1,42 @@
+{
+  "buckets_used": [
+    "ambiguous",
+    "matched",
+    "matched_with_diff",
+    "missing",
+    "open",
+    "rcm"
+  ],
+  "buyer_gstin": "27SYNPS0001S1ZJ",
+  "demo": true,
+  "labels_used": [
+    "amendment_not_paired",
+    "blocked_credit_s17_5",
+    "duplicate_entry",
+    "invoice_number_format_variant",
+    "invoice_number_shortened",
+    "one_sided_credit_note",
+    "rcm_entry",
+    "supplier_gstin_mismatch",
+    "supplier_not_filed",
+    "timing_late_filing",
+    "value_or_rate_difference"
+  ],
+  "lines_by_period": {
+    "2026-09": {
+      "gstr2b_lines": 18,
+      "register_lines": 22
+    },
+    "2026-10": {
+      "gstr2b_lines": 6,
+      "register_lines": 6
+    }
+  },
+  "org_name": "Sharma Textiles & Trading (Demo)",
+  "periods": [
+    "2026-09",
+    "2026-10"
+  ],
+  "suppliers": 18,
+  "synthetic": true
+}

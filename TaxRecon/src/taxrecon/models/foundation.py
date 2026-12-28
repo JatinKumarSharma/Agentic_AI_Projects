@@ -123,6 +123,7 @@ class InvoiceLine(Base):
     source_row_no: Mapped[int] = mapped_column(Integer, nullable=False)
     gstin: Mapped[str] = mapped_column(Text, nullable=False)
     gstin_valid: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    party_name: Mapped[str | None] = mapped_column(Text)
     invoice_no_raw: Mapped[str] = mapped_column(Text, nullable=False)
     invoice_no_norm: Mapped[str] = mapped_column(Text, nullable=False)
     invoice_key: Mapped[str] = mapped_column(Text, nullable=False)

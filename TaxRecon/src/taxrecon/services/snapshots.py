@@ -208,6 +208,7 @@ class SnapshotStore:
                     source_row_no=row.row_no,
                     gstin=line.gstin,
                     gstin_valid=line.gstin_valid,
+                    party_name=row.party_name,
                     invoice_no_raw=row.invoice_no,
                     invoice_no_norm=line.invoice_no_norm,
                     invoice_key=line.invoice_key,

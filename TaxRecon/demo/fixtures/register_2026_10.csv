@@ -1,0 +1,9 @@
+Tally Purchase Register
+Company: Sharma Textiles & Trading (Demo)
+Voucher Date,Voucher Type,Voucher No.,Supplier Invoice No.,Party Ledger Name,GSTIN/UIN of Party,Taxable Value,IGST,CGST,SGST,Cess,Invoice Value,Reverse Charge
+04-10-2026,Purchase,1,AC/2701,Aster Components (synthetic),27SYNPA1001K1ZF,9000.00,0.00,810.00,810.00,0,10620.00,N
+06-10-2026,Purchase,2,CP/902,Cedar Polymers (synthetic),29SYNPC1003K1Z7,7700.00,1386.00,0.00,0.00,0,9086.00,N
+08-10-2026,Purchase,3,KL/0601,Kaveri Logistics (synthetic),27SYNPK1011K1Z3,5400.00,0.00,486.00,486.00,0,6372.00,N
+09-10-2026,Purchase,4,LI/1402,Lotus Instruments (synthetic),27SYNPL1012K1Z1,4300.00,0.00,387.00,387.00,0,5074.00,N
+12-10-2026,Credit Note,5,CN/NC-101,Neem Ceramics (synthetic),27SYNPN1014K1ZX,1200.00,0.00,108.00,108.00,0,1416.00,N
+10-10-2026,Purchase,6,JE/4402,Jasmine Electricals (synthetic),33SYNPJ1010K1ZC,6600.00,1188.00,0.00,0.00,0,7788.00,N

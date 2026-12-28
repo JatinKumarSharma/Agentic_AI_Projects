@@ -6,7 +6,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import App from "./App";
-import DemoPlaceholder from "./pages/DemoPlaceholder";
+import Demo from "./pages/Demo";
+import DemoException from "./pages/DemoException";
 import Landing from "./pages/Landing";
 import "./index.css";
 
@@ -16,7 +17,8 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route path="/" element={<App />}>
           <Route index element={<Landing />} />
-          <Route path="demo" element={<DemoPlaceholder />} />
+          <Route path="demo" element={<Demo />} />
+          <Route path="demo/exceptions/:id" element={<DemoException />} />
         </Route>
       </Routes>
     </BrowserRouter>
