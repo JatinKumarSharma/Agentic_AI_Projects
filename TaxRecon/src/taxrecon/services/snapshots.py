@@ -61,11 +61,10 @@ class SnapshotStore:
         self._engine = engine
         self._settings = settings
 
-    def _org_stored_bytes(self, session: Session, org_id: str) -> int:
+    def _org_upload_bytes(self, session: Session, org_id: str) -> int:
+        """Uploaded (uncompressed) bytes, so the cap does not depend on the storage codec."""
         total = session.execute(
-            select(func.coalesce(func.sum(Snapshot.stored_bytes), 0)).where(
-                Snapshot.org_id == org_id
-            )
+            select(func.coalesce(func.sum(Snapshot.size_bytes), 0)).where(Snapshot.org_id == org_id)
         ).scalar_one()
         return int(total)
 
@@ -73,7 +72,7 @@ class SnapshotStore:
         cap_mb = self._settings.storage_per_org_mb
         if cap_mb <= 0:
             return False
-        return self._org_stored_bytes(session, org_id) + incoming > cap_mb * 1024 * 1024
+        return self._org_upload_bytes(session, org_id) + incoming > cap_mb * 1024 * 1024
 
     def _fs_path(self, org_id: str, period: str, digest: str, gz: bool) -> Path:
         suffix = ".gz" if gz else ""
@@ -117,7 +116,7 @@ class SnapshotStore:
             rejected = len(result.rejected) if result is not None else 0
             gz = kind == "gstr2b"
             stored_payload = gzip.compress(payload, mtime=0) if gz else payload
-            if self._exceeds_storage_cap(session, org_id, len(stored_payload)):
+            if self._exceeds_storage_cap(session, org_id, len(payload)):
                 cap = self._settings.storage_per_org_mb
                 raise StorageLimitReached(f"org storage would exceed the {cap} MB cap")
             use_fs = self._settings.snapshot_storage == "fs"

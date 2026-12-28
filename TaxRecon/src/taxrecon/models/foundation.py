@@ -5,6 +5,7 @@ Tables: orgs, app_meta, snapshots, invoice_lines, recon_runs, matches, jobs.
 
 from __future__ import annotations
 
+import json
 import uuid
 from datetime import datetime
 
@@ -93,6 +94,14 @@ class Snapshot(Base):
     uploaded_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=utcnow
     )
+
+    @property
+    def error(self) -> str | None:
+        """Whole-file failure reason kept in `report_json`, surfaced in the API schema."""
+        if not self.report_json:
+            return None
+        reason = json.loads(self.report_json).get("error")
+        return reason if isinstance(reason, str) else None
 
 
 class InvoiceLine(Base):

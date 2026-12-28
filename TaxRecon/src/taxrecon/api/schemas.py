@@ -20,6 +20,7 @@ class SnapshotOut(BaseModel):
     storage: str
     row_count: int
     status: str
+    error: str | None = None
     uploaded_at: datetime
 
 
