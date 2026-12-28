@@ -180,7 +180,7 @@ def _doc_type(value: Any) -> str:
         return "invoice"
     for doc_type, names in data["doc_types"].items():
         if text in names:
-            return doc_type
+            return str(doc_type)
     raise ValueError(f"unknown document type {text!r}")
 
 
