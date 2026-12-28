@@ -20,6 +20,22 @@ jobs:
     defaults:
       run:
         working-directory: TaxRecon
+    services:
+      postgres:
+        image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+        env:
+          POSTGRES_USER: taxrecon
+          POSTGRES_PASSWORD: taxrecon
+          POSTGRES_DB: taxrecon_test
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U taxrecon -d taxrecon_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      TAXRECON_TEST_POSTGRES_URL: postgresql://taxrecon:taxrecon@127.0.0.1:55432/taxrecon_test
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2

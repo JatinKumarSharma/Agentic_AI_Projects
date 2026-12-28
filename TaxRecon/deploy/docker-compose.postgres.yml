@@ -1,0 +1,25 @@
+# Disposable local Postgres for migration rehearsals and Postgres integration tests (plan 05 P1-01).
+#   start: docker compose -f deploy/docker-compose.postgres.yml up -d --wait
+#   test:  TAXRECON_TEST_POSTGRES_URL=postgresql://taxrecon:taxrecon@127.0.0.1:55432/taxrecon_test \
+#            pytest tests/integration -q
+#   stop:  docker compose -f deploy/docker-compose.postgres.yml down
+# Local-only credentials on loopback; never shared with the hosted environment.
+name: taxrecon-postgres
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    environment:
+      POSTGRES_USER: taxrecon
+      POSTGRES_PASSWORD: taxrecon
+      POSTGRES_DB: taxrecon_test
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - taxrecon-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taxrecon -d taxrecon_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  taxrecon-postgres-data:
