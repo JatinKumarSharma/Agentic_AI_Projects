@@ -57,6 +57,13 @@ def _cards_for_line(label_info: dataset.LabelInfo | None, blocked: str | None) -
     return label_info is not None or blocked is not None
 
 
+def _snapshot_period(session: Session, snapshot_id: str) -> str:
+    period = session.scalar(select(Snapshot.period).where(Snapshot.id == snapshot_id))
+    if period is None:
+        raise ExceptionNotFoundError("no such snapshot", details={"snapshot_id": snapshot_id})
+    return period
+
+
 def _line_json(row: InvoiceLine) -> dict[str, Any]:
     return {
         "id": row.id,
@@ -446,7 +453,7 @@ def get_exception(engine: Engine, settings: Settings, exception_id: str) -> dict
             row = session.get(InvoiceLine, line_id)
             if row is None or row.org_id != org.id or not row.is_rcm:
                 raise ExceptionNotFoundError("no such exception", details={"id": exception_id})
-            period = session.scalar(select(Snapshot.period).where(Snapshot.id == row.snapshot_id))
+            period = _snapshot_period(session, row.snapshot_id)
             data = dataset.build()
             info = data.labels.get((period, row.side, row.invoice_no_raw))
             blocked = data.blocked.get((period, row.side, row.invoice_no_raw))
@@ -484,7 +491,7 @@ def get_exception(engine: Engine, settings: Settings, exception_id: str) -> dict
         primary = reg_row or g2b_row
         if primary is None:
             raise ExceptionNotFoundError("no such exception", details={"id": exception_id})
-        period = session.scalar(select(Snapshot.period).where(Snapshot.id == primary.snapshot_id))
+        period = _snapshot_period(session, primary.snapshot_id)
         data = dataset.build()
         info = data.labels.get((period, primary.side, primary.invoice_no_raw))
         blocked = data.blocked.get((period, primary.side, primary.invoice_no_raw))

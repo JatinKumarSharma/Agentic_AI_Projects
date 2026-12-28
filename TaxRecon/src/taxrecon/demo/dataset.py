@@ -453,7 +453,7 @@ def gstr2b_json(data: DemoData, period: str) -> bytes:
             ln.gstin,
             {"ctin": ln.gstin, "lgnm": ln.party_name, "trdnm": ln.party_name, "items_key": []},
         )
-        supplier["items_key"].append(entry)  # type: ignore[union-attr]
+        supplier["items_key"].append(entry)
     doc = {
         "gstin": BUYER_GSTIN,
         "fp": _FP[period],
