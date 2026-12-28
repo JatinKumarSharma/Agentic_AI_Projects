@@ -184,7 +184,7 @@ export default function Landing() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               to="/demo"
-              className="rounded-control bg-accent px-4 py-2.5 text-sm font-medium text-white hover:bg-accent-down"
+              className="rounded-control bg-accent px-4 py-2.5 text-sm font-medium text-accent-on hover:bg-accent-down"
             >
               Open the live demo
             </Link>
@@ -293,13 +293,13 @@ export default function Landing() {
                 onClick={() => setActive(i)}
                 className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-sm ${
                   selected
-                    ? "border-accent bg-accent font-medium text-white"
+                    ? "border-accent bg-accent font-medium text-accent-on"
                     : "border-rule bg-surface text-ink-2 hover:border-ink-3 hover:text-ink"
                 }`}
               >
                 <span
                   className={`font-mono text-xs ${
-                    selected ? "text-white" : "text-ink-3"
+                    selected ? "text-accent-on" : "text-ink-3"
                   }`}
                 >
                   {i + 1}

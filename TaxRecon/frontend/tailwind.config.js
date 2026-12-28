@@ -15,6 +15,7 @@ export default {
         accent: {
           DEFAULT: "var(--accent)",
           down: "var(--accent-down)",
+          on: "var(--on-accent)",
         },
         ok: "var(--bucket-matched)",
         warn: "var(--bucket-diff)",

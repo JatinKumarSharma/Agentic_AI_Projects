@@ -1,4 +1,5 @@
 import { Link, Outlet } from "react-router-dom";
+import ThemeToggle from "./components/ThemeToggle";
 
 const REPO_TREE =
   "https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/TaxRecon";
@@ -13,7 +14,7 @@ export default function App() {
           <Link to="/" className="text-lg font-semibold tracking-tight">
             TaxRecon
           </Link>
-          <nav aria-label="Site" className="flex items-center gap-5 text-sm">
+          <nav aria-label="Site" className="flex items-center gap-3 text-sm sm:gap-5">
             <a
               href="/#how-it-works"
               className="hidden text-ink-2 hover:text-ink md:inline"
@@ -29,9 +30,10 @@ export default function App() {
             <a href={REPO_TREE} className="text-ink-2 hover:text-ink">
               GitHub
             </a>
+            <ThemeToggle />
             <Link
               to="/demo"
-              className="rounded-control bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-down"
+              className="rounded-control bg-accent px-3 py-1.5 text-sm font-medium text-accent-on hover:bg-accent-down"
             >
               Open the live demo
             </Link>

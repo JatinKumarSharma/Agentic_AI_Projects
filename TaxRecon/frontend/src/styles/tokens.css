@@ -2,6 +2,8 @@
    and is always paired with a text label; every metric rendered from these
    tokens comes from the bundled eval report, never hardcoded. */
 :root {
+  color-scheme: light;
+
   /* Ledger palette: cool paper, ink, hairline rules, one accent */
   --paper: #f7f8fb;
   --surface: #ffffff;
@@ -11,6 +13,7 @@
   --rule: #d8dee9;
   --accent: #3538cd;
   --accent-down: #2a2dab;
+  --on-accent: #ffffff;
 
   /* Reconciliation buckets (docs 02 §6.4); 700-level shades, AA on surface */
   --bucket-matched: #067647;
@@ -28,4 +31,27 @@
   /* Shape */
   --radius-card: 10px;
   --radius-control: 8px;
+}
+
+/* Dark theme: same ledger palette inverted; the pre-paint script in
+   index.html sets data-theme from localStorage or prefers-color-scheme. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0b101b;
+  --surface: #121927;
+  --ink: #e8edf5;
+  --ink-2: #b3bece;
+  --ink-3: #94a1b5;
+  --rule: #273247;
+  --accent: #a5a8ff;
+  --accent-down: #c2c4ff;
+  --on-accent: #0e1030;
+
+  /* 400-level bucket shades, AA on the dark paper and surface */
+  --bucket-matched: #47cd89;
+  --bucket-diff: #fdb022;
+  --bucket-open: #f97066;
+  --bucket-missing: #a48afb;
+  --bucket-ambiguous: #98a2b3;
 }
