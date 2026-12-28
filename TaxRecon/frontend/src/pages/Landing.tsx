@@ -88,6 +88,29 @@ const STAGES: readonly Stage[] = [
   },
 ];
 
+const WALKTHROUGH: readonly { title: string; does: string }[] = [
+  {
+    title: "Open a period",
+    does: "The demo workspace opens on a synthetic month: total ITC at stake, matched value, and exceptions grouped by bucket.",
+  },
+  {
+    title: "See the buckets",
+    does: "Every line sits in exactly one bucket — matched, mismatch, probable timing, parked for diagnosis. Nothing is silently dropped.",
+  },
+  {
+    title: "Open an exception",
+    does: "Each card shows the register row beside the 2B row, the invoice key that did not match, and every relaxation the engine already tried.",
+  },
+  {
+    title: "Run AI diagnosis",
+    does: "The agent proposes a root cause with the evidence to back it. Output that fails schema and evidence validation is retried once, then parked — never guessed.",
+  },
+  {
+    title: "Decide",
+    does: "Claim now, defer and chase, or reject in IMS — each draft carries its Section 16(4) deadline and Section 50(3) interest exposure. Nothing files itself.",
+  },
+];
+
 const zeroIsGood = (n: number) => (n === 0 ? "text-ok" : "text-bad");
 
 const STATEMENT_ROWS = [
@@ -428,6 +451,45 @@ export default function Landing() {
       </section>
 
       <section
+        id="walkthrough"
+        aria-labelledby="walkthrough-heading"
+        className="border-t border-rule py-12 lg:py-16"
+      >
+        <h2
+          id="walkthrough-heading"
+          className="text-2xl font-semibold tracking-tight sm:text-3xl"
+        >
+          A 60-second walkthrough
+        </h2>
+        <p className="mt-3 max-w-[62ch] text-ink-2">
+          Five steps the live demo takes you through, start to finish, on
+          synthetic data.
+        </p>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {WALKTHROUGH.map((step, i) => (
+            <li
+              key={step.title}
+              className="rounded-card border border-rule bg-surface p-4"
+            >
+              <p className="font-mono text-xs text-ink-3">
+                Step {i + 1} of {WALKTHROUGH.length}
+              </p>
+              <h3 className="mt-1.5 font-semibold">{step.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-2">
+                {step.does}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <Link
+          to="/demo"
+          className="mt-8 inline-block rounded-control bg-accent px-4 py-2.5 text-sm font-medium text-white hover:bg-accent-down"
+        >
+          Open the live demo
+        </Link>
+      </section>
+
+      <section
         id="run-it-yourself"
         aria-labelledby="run-it-yourself-heading"
         className="border-t border-rule py-12 lg:py-16"
@@ -500,6 +562,27 @@ export default function Landing() {
             </div>
           </li>
         </ul>
+      </section>
+
+      <section
+        id="privacy"
+        aria-labelledby="privacy-heading"
+        className="border-t border-rule py-10"
+      >
+        <h2
+          id="privacy-heading"
+          className="text-lg font-semibold tracking-tight"
+        >
+          Where your data lives
+        </h2>
+        <p className="mt-3 max-w-[70ch] text-sm leading-relaxed text-ink-2">
+          Files you upload stay in your organisation's workspace. On a
+          self-hosted install they never leave your infrastructure. On the
+          hosted demo, demo data is purged after 30 days of inactivity. When AI
+          diagnosis runs, only the minimal context of that one exception goes
+          to the configured model provider — with a local model, nothing leaves
+          your machine. Backups of demo data are encrypted and held privately.
+        </p>
       </section>
     </>
   );

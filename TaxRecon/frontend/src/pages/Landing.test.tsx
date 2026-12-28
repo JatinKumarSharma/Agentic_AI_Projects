@@ -28,4 +28,19 @@ describe("Landing measured results", () => {
     );
     expect(text).toContain(`CI gate: ${report.pass ? "pass" : "fail"}`);
   });
+
+  it("renders the walkthrough strip and the privacy note", () => {
+    render(
+      <MemoryRouter>
+        <Landing />
+      </MemoryRouter>
+    );
+    const text = document.body.textContent ?? "";
+
+    expect(text).toContain("A 60-second walkthrough");
+    expect(text).toContain("Step 5 of 5");
+    expect(text).toContain("Run AI diagnosis");
+    expect(text).toContain("Where your data lives");
+    expect(text).toContain("purged after 30 days of inactivity");
+  });
 });
