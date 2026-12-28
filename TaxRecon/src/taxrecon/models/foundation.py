@@ -48,7 +48,9 @@ class Org(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     name: Mapped[str] = mapped_column(Text, nullable=False)
     slug: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
-    kind: Mapped[str] = mapped_column(Text, nullable=False, default="customer", server_default="customer")
+    kind: Mapped[str] = mapped_column(
+        Text, nullable=False, default="customer", server_default="customer"
+    )
     last_activity_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
@@ -58,7 +60,9 @@ class AppMeta(Base):
 
     key: Mapped[str] = mapped_column(Text, primary_key=True)
     value: Mapped[str] = mapped_column(Text, nullable=False)
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
 
 
 class Snapshot(Base):
@@ -72,9 +76,7 @@ class Snapshot(Base):
     )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
-    org_id: Mapped[str] = mapped_column(
-        String(36), ForeignKey("orgs.id"), nullable=False
-    )
+    org_id: Mapped[str] = mapped_column(String(36), ForeignKey("orgs.id"), nullable=False)
     kind: Mapped[str] = mapped_column(Text, nullable=False)
     period: Mapped[str] = mapped_column(String(7), nullable=False)
     filename: Mapped[str] = mapped_column(Text, nullable=False)
@@ -107,9 +109,7 @@ class InvoiceLine(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     org_id: Mapped[str] = mapped_column(String(36), ForeignKey("orgs.id"), nullable=False)
-    snapshot_id: Mapped[str] = mapped_column(
-        String(36), ForeignKey("snapshots.id"), nullable=False
-    )
+    snapshot_id: Mapped[str] = mapped_column(String(36), ForeignKey("snapshots.id"), nullable=False)
     side: Mapped[str] = mapped_column(Text, nullable=False)
     source_row_no: Mapped[int] = mapped_column(Integer, nullable=False)
     gstin: Mapped[str] = mapped_column(Text, nullable=False)
@@ -122,7 +122,9 @@ class InvoiceLine(Base):
         Text, nullable=False, default="invoice", server_default="invoice"
     )
     amendment_of: Mapped[str | None] = mapped_column(Text)
-    is_rcm: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=false())
+    is_rcm: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=false()
+    )
     is_duplicate: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=false()
     )
@@ -138,9 +140,7 @@ class InvoiceLine(Base):
 class ReconRun(Base):
     __tablename__ = "recon_runs"
     __table_args__ = (
-        CheckConstraint(
-            "status IN ('queued','running','completed','failed')", name="status_valid"
-        ),
+        CheckConstraint("status IN ('queued','running','completed','failed')", name="status_valid"),
         Index("ix_recon_runs_org_id_period_created_at", "org_id", "period", "created_at"),
     )
 
@@ -178,12 +178,8 @@ class Match(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     org_id: Mapped[str] = mapped_column(String(36), ForeignKey("orgs.id"), nullable=False)
     run_id: Mapped[str] = mapped_column(String(36), ForeignKey("recon_runs.id"), nullable=False)
-    register_line_id: Mapped[str | None] = mapped_column(
-        String(36), ForeignKey("invoice_lines.id")
-    )
-    gstr2b_line_id: Mapped[str | None] = mapped_column(
-        String(36), ForeignKey("invoice_lines.id")
-    )
+    register_line_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("invoice_lines.id"))
+    gstr2b_line_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("invoice_lines.id"))
     bucket: Mapped[str] = mapped_column(Text, nullable=False)
     tier: Mapped[str | None] = mapped_column(Text)
     score: Mapped[float | None] = mapped_column(Float)
