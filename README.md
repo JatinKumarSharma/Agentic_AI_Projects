@@ -1,12 +1,13 @@
 # Agentic AI Projects
 
-Three applied AI projects in one monorepo. Each folder is self-contained with
+Four applied AI projects in one monorepo. Each folder is self-contained with
 its own dependencies, tests and evaluation evidence — and each records what
 worked, what did not, and what the numbers do not claim.
 
 [![financial offline checks](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/financial-offline-checks.yml/badge.svg?branch=main)](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/financial-offline-checks.yml)
 [![cvi tests](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/cvi-tests.yml/badge.svg?branch=main)](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/cvi-tests.yml)
 [![sovereign-ai tests](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/sovereign-ai-tests.yml/badge.svg?branch=main)](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/sovereign-ai-tests.yml)
+[![taxrecon ci](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/taxrecon-ci.yml/badge.svg?branch=main)](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/taxrecon-ci.yml)
 
 ## Projects
 
@@ -45,6 +46,21 @@ report with config, git commit, dataset digest and per-item predictions.
 - **Docs:** [`README.md`](sovereign-ai/README.md) · [`eval-runs/EVAL_LOG.md`](sovereign-ai/eval-runs/EVAL_LOG.md)
 - **Offline suite:** 77 tests; raw reports under [`sovereign-ai/eval-runs/`](sovereign-ai/eval-runs/).
 
+### TaxRecon
+
+[`TaxRecon/`](TaxRecon/) — GST input tax credit (ITC) reconciliation for Indian
+freelancers and small businesses. A deterministic matching engine compares the
+purchase register against GSTR-2B (GSTIN check digit, invoice-key
+normalisation with variants, exact and fuzzy tiers that park ambiguous lines
+instead of guessing); a planned agent layer diagnoses mismatches with cited
+evidence and drafts follow-ups, never filing returns. Pre-release: the plan is
+complete and Phase P0 (FastAPI + React skeleton, engine T0–T2, 50-case
+synthetic gold set) is in progress.
+
+- **Live:** not deployed yet — hosted demo planned in P8 on free tiers (Render + Neon + Groq).
+- **Docs:** [`README.md`](TaxRecon/README.md) · [`docs/02-architecture.md`](TaxRecon/docs/02-architecture.md) · [`docs/05-implementation-plan.md`](TaxRecon/docs/05-implementation-plan.md)
+- **Engine eval:** 39/39 expected pairs matched on gold-v0, precision 1.0, recall 1.0, 0 false matches (deterministic engine; LLM layer not built yet) — report at [`evals/reports/engine-spike.json`](TaxRecon/evals/reports/engine-spike.json).
+
 ## Verify locally
 
 Run each command from the project folder. The checks themselves need no API
@@ -66,12 +82,24 @@ cd ../sovereign-ai
 pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements-dev.txt
 pytest -q                                        # 77 passed
+
+# TaxRecon (Python 3.12 with uv)
+cd ../TaxRecon
+uv sync
+uv run ruff check . && uv run ruff format --check .
+uv run mypy
+uv run pytest tests/unit -q                      # 33 passed
+uv run python evals/validate_gold_set.py         # GOLD SET OK (50 cases)
+uv run python -m evals.run_engine_eval --gate    # 39/39 pairs, precision 1.0, recall 1.0
+node scripts/check_docs.mjs                      # DOC CHECKS OK
+cd frontend && npm ci && npm run lint && npm run typecheck && npm run build
 ```
 
-CI runs the same three offline checks on every push touching a project folder:
+CI runs the same offline checks on every push touching a project folder:
 [financial](.github/workflows/financial-offline-checks.yml),
-[CVI](.github/workflows/cvi-tests.yml) and
-[sovereign-ai](.github/workflows/sovereign-ai-tests.yml).
+[CVI](.github/workflows/cvi-tests.yml),
+[sovereign-ai](.github/workflows/sovereign-ai-tests.yml) and
+[taxrecon](.github/workflows/taxrecon-ci.yml).
 
 ## Repository layout
 
@@ -80,7 +108,8 @@ Agentic_AI_Projects/
 ├── financial-research-assistant/        # tool-calling agent + React chat UI + eval log
 ├── adaptive-customer-voice-interviewer/ # LangGraph voice platform + tests + eval log
 ├── sovereign-ai/                        # CPU LLM lifecycle + raw eval reports + tests
-├── .github/workflows/                   # path-filtered offline CI for all three projects
+├── TaxRecon/                            # GST ITC reconciliation engine, docs, gold set, eval report + React UI scaffold
+├── .github/workflows/                   # path-filtered offline CI for all four projects
 ├── main.py, requirements.txt            # Render shims for financial-research-assistant
 ├── render.yaml
 ├── LICENSE
@@ -89,8 +118,10 @@ Agentic_AI_Projects/
 
 ## Conventions
 
-- One project per top-level directory. Each project owns its own
-  `requirements.txt`, `.env.example`, `README.md` and `eval-runs/` evidence.
+- One project per top-level directory. Each project owns its own dependency
+  manifests (`requirements.txt`; for TaxRecon `pyproject.toml` + `uv.lock` and
+  `frontend/package-lock.json`), `.env.example`, `README.md` and evaluation
+  evidence (`eval-runs/`; for TaxRecon `evals/reports/`).
 - Evidence lives beside the system it evaluates, not in a separate report.
 - No API keys, secrets, client data or participant recordings enter the repository; `.env`
   is ignored at every level.
@@ -98,7 +129,9 @@ Agentic_AI_Projects/
   scored on 5-D free-text responses over a fixed five-question suite; CVI is
   scored on deterministic system contracts and test groups; Sovereign AI is a
   closed-label classification (yes / no / maybe) plus latency benchmark on a
-  frozen 1,000-example eval set.
+  frozen 1,000-example eval set; TaxRecon is a deterministic matcher scored on
+  a frozen synthetic gold set (pair precision / recall / false matches), with
+  its LLM diagnosis layer still to be built.
 
 ## Deployment compatibility
 
@@ -114,11 +147,11 @@ devtools and charting stacks and exceeds Render's 512 MiB free-tier memory at
 startup. `render.yaml` records the exact build and start commands.
 
 The root shims build and serve only `financial-research-assistant/`. The other
-project folders (`adaptive-customer-voice-interviewer/`, `sovereign-ai/`) are
-self-contained and are not part of the Render root build.
+project folders (`adaptive-customer-voice-interviewer/`, `sovereign-ai/`,
+`TaxRecon/`) are self-contained and are not part of the Render root build.
 
 ## Licensing
 
-The repository is MIT-licensed (see [`LICENSE`](LICENSE)). `sovereign-ai/` is
-licensed separately under Apache-2.0; see its [`LICENSE`](sovereign-ai/LICENSE)
-and [`NOTICE`](sovereign-ai/NOTICE).
+The repository is MIT-licensed (see [`LICENSE`](LICENSE)). `sovereign-ai/` and
+`TaxRecon/` are licensed separately under Apache-2.0; see their `LICENSE` files
+(and [`sovereign-ai/NOTICE`](sovereign-ai/NOTICE)).
