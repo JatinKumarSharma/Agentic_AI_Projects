@@ -85,7 +85,7 @@ def test_unsupported_structure_raises_parser_error() -> None:
 
 def test_malformed_json_raises_parser_error() -> None:
     with pytest.raises(ParserError, match="invalid JSON"):
-        parse_gstr2b_json(_fixture("malformed.json"))
+        parse_gstr2b_json(b'{"data": {"docdata":')
 
 
 def test_detect_structure_shapes() -> None:

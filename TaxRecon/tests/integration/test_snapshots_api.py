@@ -144,7 +144,7 @@ def test_unknown_structure_marks_file_failed(client: TestClient) -> None:
 
 
 def test_malformed_json_marks_file_failed(client: TestClient) -> None:
-    payload = (FIXTURES / "gstr2b" / "malformed.json").read_bytes()
+    payload = b'{"data": {"docdata":'
     body = _upload(client, payload).json()
     assert body["snapshot"]["status"] == "failed"
     assert body["snapshot"]["error"].startswith("invalid JSON")
