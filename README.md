@@ -53,12 +53,14 @@ freelancers and small businesses. A deterministic matching engine compares the
 purchase register against GSTR-2B (GSTIN check digit, invoice-key
 normalisation with variants, exact and fuzzy tiers that park ambiguous lines
 instead of guessing); a planned agent layer diagnoses mismatches with cited
-evidence and drafts follow-ups, never filing returns. Pre-release: the plan is
-complete and Phase P0 (FastAPI + React skeleton, engine T0–T2, 50-case
-synthetic gold set) is in progress.
+evidence and drafts follow-ups, never filing returns. Pre-release: P0
+foundations and the first P1 items (database foundation, snapshot store,
+GSTR-2B and register parsers, normalisation pipeline) are built; the full
+checklist is in the tracker.
 
 - **Live:** not deployed yet — hosted demo planned in P8 on free tiers (Render + Neon + Groq).
 - **Docs:** [`README.md`](TaxRecon/README.md) · [`docs/02-architecture.md`](TaxRecon/docs/02-architecture.md) · [`docs/05-implementation-plan.md`](TaxRecon/docs/05-implementation-plan.md)
+- **Why it stands apart:** a survey of the market (ClearTax, TallyPrime, Zoho, GST Copilot, Xegality, Filtax, InLedge, Greyquill, CORAA and ~600 GitHub repos) found one standard pattern — code matching plus an LLM layer with human approval — and no product publishing an eval set or measured accuracy. TaxRecon answers with a deterministic, auditable engine, a frozen gold set and committed reports, and a plan for evidence-cited diagnosis, cross-month exception tracking, deadline and interest maths, and approval-gated drafts. Survey with sources: [`docs/01-problem-landscape-and-differentiation.md`](TaxRecon/docs/01-problem-landscape-and-differentiation.md).
 - **Engine eval:** 39/39 expected pairs matched on gold-v0, precision 1.0, recall 1.0, 0 false matches (deterministic engine; LLM layer not built yet) — report at [`evals/reports/engine-spike.json`](TaxRecon/evals/reports/engine-spike.json).
 
 ## Verify locally
