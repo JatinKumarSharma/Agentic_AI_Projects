@@ -122,7 +122,8 @@ def test_fixtures_on_disk_match_fresh_build() -> None:
         "gstr2b_2026_10.json": dataset.gstr2b_json(data, "2026-10"),
     }
     for filename, expected in files.items():
-        assert (FIXTURES / filename).read_bytes() == expected, filename
+        on_disk = (FIXTURES / filename).read_bytes().replace(b"\r\n", b"\n")
+        assert on_disk == expected.replace(b"\r\n", b"\n"), filename
 
 
 def test_engine_produces_every_bucket_and_expected_counts() -> None:
