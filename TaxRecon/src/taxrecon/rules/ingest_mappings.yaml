@@ -36,9 +36,8 @@ sources:
         [gstin, gstin/uin, gstin/uin of party, party gstin, supplier gstin,
          gstin of supplier]
       invoice_no:
-        [invoice no, invoice no., invoice number, supplier invoice no,
-         supplier invoice no., supplier invoice number, voucher no, voucher no.,
-         voucher number, ref no, bill no, bill no., bill number]
+        [supplier invoice no, supplier invoice no., supplier invoice number, invoice no,
+         invoice no., invoice number, ref no, bill no, bill no., bill number]
       invoice_date: [date, invoice date, voucher date, bill date]
       taxable_value:
         [taxable value, taxable amount, assessable value, assessable amount, net amount]

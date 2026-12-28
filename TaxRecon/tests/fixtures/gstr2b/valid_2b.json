@@ -1,0 +1,51 @@
+{
+  "gstin": "27AAPFU0939F1ZW",
+  "fp": "112026",
+  "data": {
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27AAPFU0939F1ZW",
+          "lgnm": "Zeta Traders",
+          "trdnm": "Zeta Traders",
+          "inv": [
+            {
+              "inum": "INV/0027/26-27",
+              "idt": "05-11-2026",
+              "val": 11800,
+              "txval": 10000,
+              "iamt": 1800,
+              "inv_typ": "R",
+              "rchrg": "N"
+            },
+            {
+              "inum": "AM/001",
+              "idt": "12-11-2026",
+              "oinum": "INV/0010/26-27",
+              "inv_typ": "A",
+              "items": [{ "txval": 2000, "iamt": 360 }]
+            }
+          ]
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "33AACCR1234D1Z3",
+          "lgnm": "Rho Industries",
+          "trdnm": "Rho Industries",
+          "nt": [
+            {
+              "ntty": "C",
+              "nt_num": "CN/77",
+              "nt_dt": "15-11-2026",
+              "val": 236,
+              "txval": 200,
+              "camt": 18,
+              "samt": 18
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

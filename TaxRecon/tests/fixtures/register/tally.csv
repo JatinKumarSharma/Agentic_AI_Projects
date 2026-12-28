@@ -1,0 +1,7 @@
+Tally Purchase Register
+Company: Sample Traders
+Voucher Date,Voucher Type,Voucher No.,Supplier Invoice No.,Party Ledger Name,GSTIN/UIN of Party,Taxable Value,IGST,CGST,SGST,Cess,Invoice Value,Reverse Charge
+05-11-2026,Purchase,1,INV/0027/26-27,Zeta Traders,27AAPFU0939F1ZW,10000.00,1800,0,0,0,11800.00,N
+12-11-2026,Credit Note,2,CN/77,Rho Industries,33AACCR1234D1Z3,200.00,0,18,18,0,236.00,N
+15-11-2026,Amendment,3,AM/001,Zeta Traders,27AAPFU0939F1ZW,2000.00,360,0,0,0,2360.00,Y
+,,,TOTAL,,,,12200.00,2160,18,18,0,14396.00,
