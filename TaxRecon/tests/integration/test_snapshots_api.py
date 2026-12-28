@@ -163,6 +163,33 @@ def test_register_csv_upload_uses_register_side(client: TestClient) -> None:
     assert {line.doc_type for line in lines} == {"invoice", "credit_note", "amendment"}
 
 
+def test_second_upload_flags_duplicate_and_keeps_bad_gstin(client: TestClient) -> None:
+    first = _upload(client, TALLY_CSV.read_bytes(), kind="register", name="tally.csv").json()
+    assert first["rows"] == 3
+    second_csv = (
+        b"Invoice No.,Invoice Date,Taxable Value,IGST,GSTIN,Invoice Value\n"
+        b"INV/0027/26-27,05-11-2026,10000,1800,27AAPFU0939F1ZW,11800\n"
+        b"BADCHK-1,07-11-2026,1000,0,27AAAPZ1234C1ZV,1000\n"
+    )
+    second = _upload(client, second_csv, kind="register", name="second.csv").json()
+    assert second["rows"] == 2
+    with Session(app.state.engine) as session:
+        lines = list(
+            session.scalars(
+                select(InvoiceLine).where(InvoiceLine.snapshot_id == second["snapshot"]["id"])
+            )
+        )
+    by_no = {line.invoice_no_raw: line for line in lines}
+    assert by_no["INV/0027/26-27"].is_duplicate is True
+    assert by_no["BADCHK-1"].is_duplicate is False
+    assert by_no["BADCHK-1"].gstin_valid is False
+    with Session(app.state.engine) as session:
+        original = session.scalars(
+            select(InvoiceLine).where(InvoiceLine.snapshot_id == first["snapshot"]["id"])
+        ).all()
+    assert all(line.is_duplicate is False for line in original)
+
+
 def test_header_only_register_fails_with_no_rows_message(client: TestClient) -> None:
     payload = b"Invoice No.,Invoice Date,Taxable Value,GSTIN,Invoice Value\n"
     body = _upload(client, payload, kind="register", name="empty.csv").json()

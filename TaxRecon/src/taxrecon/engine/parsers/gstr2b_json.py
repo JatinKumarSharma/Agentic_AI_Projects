@@ -13,7 +13,7 @@ from datetime import date, datetime
 from typing import Any
 
 from taxrecon.engine.money import MoneyParseError, parse_money_paise
-from taxrecon.engine.parsers import ParsedRow, ParserError, ParseResult, RejectedRow
+from taxrecon.engine.parsers import ParsedRow, ParserError, ParseResult, RejectedRow, check_total
 
 UNSUPPORTED_STRUCTURE = "unsupported GSTR-2B JSON structure"
 
@@ -93,6 +93,14 @@ def _build_row(entry: Any, row_no: int, *, gstin: Any, party: str | None, note: 
         values[head] = amount
     taxes = values["iamt"] + values["camt"] + values["samt"] + values["csamt"]
     total = _paise(entry, "val") if entry.get("val") is not None else values["txval"] + taxes
+    check_total(
+        total,
+        values["txval"],
+        values["iamt"],
+        values["camt"],
+        values["samt"],
+        values["csamt"],
+    )
     if note:
         raw_type = str(entry.get("ntty") or "").strip().upper()
         type_map = _NOTE_TYPES

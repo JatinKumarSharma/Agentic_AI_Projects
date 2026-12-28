@@ -12,13 +12,13 @@ import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from uuid import uuid4
 
 from sqlalchemy import Engine, func, select
 from sqlalchemy.orm import Session
 
 from taxrecon.config import Settings
-from taxrecon.engine.gstin import is_valid
-from taxrecon.engine.normalise import invoice_key_from_norm, normalise_invoice_no
+from taxrecon.engine import normalise
 from taxrecon.engine.parsers import ParserError, ParseResult, parser_for
 from taxrecon.models import InvoiceLine, Org, Snapshot
 
@@ -169,32 +169,61 @@ class SnapshotStore:
             )
 
     def _add_lines(self, session: Session, snapshot: Snapshot, result: ParseResult) -> None:
-        lines = []
         side = SIDES.get(snapshot.kind, snapshot.kind)
-        for row in result.rows:
-            normalised = normalise_invoice_no(row.invoice_no)
-            lines.append(
+        engine_lines = [
+            normalise.build_line(
+                side=side,
+                line_id=str(uuid4()),
+                gstin=row.gstin,
+                invoice_no=row.invoice_no,
+                invoice_date=row.invoice_date,
+                taxable_paise=row.taxable_paise,
+                total_paise=row.total_paise,
+                igst_paise=row.igst_paise,
+                cgst_paise=row.cgst_paise,
+                sgst_paise=row.sgst_paise,
+                cess_paise=row.cess_paise,
+                doc_type=row.doc_type,
+                is_rcm=row.is_rcm,
+                amendment_of=row.amendment_of,
+            )
+            for row in result.rows
+        ]
+        existing = [
+            (line.side, line.gstin, line.invoice_key, line.total_paise)
+            for line in session.scalars(
+                select(InvoiceLine).where(
+                    InvoiceLine.org_id == snapshot.org_id, InvoiceLine.side == side
+                )
+            )
+        ]
+        normalise.mark_duplicates(engine_lines, existing)
+        session.add_all(
+            [
                 InvoiceLine(
+                    id=line.line_id,
                     org_id=snapshot.org_id,
                     snapshot_id=snapshot.id,
                     side=side,
                     source_row_no=row.row_no,
-                    gstin=row.gstin,
-                    gstin_valid=is_valid(row.gstin),
+                    gstin=line.gstin,
+                    gstin_valid=line.gstin_valid,
                     invoice_no_raw=row.invoice_no,
-                    invoice_no_norm=normalised,
-                    invoice_key=invoice_key_from_norm(normalised),
-                    invoice_date=row.invoice_date,
-                    taxable_paise=row.taxable_paise,
-                    igst_paise=row.igst_paise,
-                    cgst_paise=row.cgst_paise,
-                    sgst_paise=row.sgst_paise,
-                    cess_paise=row.cess_paise,
-                    total_paise=row.total_paise,
-                    doc_type=row.doc_type,
-                    amendment_of=row.amendment_of,
-                    is_rcm=row.is_rcm,
+                    invoice_no_norm=line.invoice_no_norm,
+                    invoice_key=line.invoice_key,
+                    invoice_date=line.invoice_date,
+                    taxable_paise=line.taxable_paise,
+                    igst_paise=line.igst_paise,
+                    cgst_paise=line.cgst_paise,
+                    sgst_paise=line.sgst_paise,
+                    cess_paise=line.cess_paise,
+                    total_paise=line.total_paise,
+                    doc_type=line.doc_type,
+                    amendment_of=line.amendment_of,
+                    is_rcm=line.is_rcm,
+                    is_duplicate=line.is_duplicate,
                     raw_json=json.dumps(row.raw),
                 )
-            )
-        session.add_all(lines)
+                for line, row in zip(engine_lines, result.rows, strict=True)
+            ]
+        )

@@ -9,7 +9,7 @@ import pytest
 from openpyxl import Workbook
 
 from taxrecon.engine.gstin import is_valid
-from taxrecon.engine.parsers import ParserError, parser_for, register_xlsx
+from taxrecon.engine.parsers import ParserError, check_total, parser_for, register_xlsx
 from taxrecon.engine.parsers.register_csv import parse_register_csv
 from taxrecon.engine.parsers.register_xlsx import parse_gstr2b_xlsx, parse_register_xlsx
 from taxrecon.engine.parsers.templates import SAMPLE_GSTIN, snapshot_template
@@ -17,7 +17,7 @@ from taxrecon.engine.parsers.templates import SAMPLE_GSTIN, snapshot_template
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "register"
 
 HEADER = "Invoice No.,Invoice Date,Taxable Value,GSTIN,Invoice Value"
-GOOD_ROW = "INV-{i},05-11-2026,1000,27AAPFU0939F1ZW,1180"
+GOOD_ROW = "INV-{i},05-11-2026,1000,27AAPFU0939F1ZW,1000"
 
 
 def _fixture(name: str) -> bytes:
@@ -123,12 +123,12 @@ def test_row_level_validation_reasons() -> None:
     header = (
         "Invoice No.,Invoice Date,Taxable Value,GSTIN,Invoice Value,Voucher Type,Reverse Charge"
     )
-    good = "G-{i},05-11-2026,1000,27AAPFU0939F1ZW,1180,Purchase,N"
+    good = "G-{i},05-11-2026,1000,27AAPFU0939F1ZW,1000,Purchase,N"
     lines = [
         header,
-        "X-1,05-11-2026,1000,,1180,Purchase,N",
-        "X-2,05-11-2026,1000,27AAPFU0939F1ZW,1180,WeirdType,N",
-        "X-3,05-11-2026,1000,27AAPFU0939F1ZW,1180,Purchase,maybe",
+        "X-1,05-11-2026,1000,,1000,Purchase,N",
+        "X-2,05-11-2026,1000,27AAPFU0939F1ZW,1000,WeirdType,N",
+        "X-3,05-11-2026,1000,27AAPFU0939F1ZW,1000,Purchase,maybe",
         *(good.format(i=i) for i in range(57)),
     ]
     result = parse_register_csv("\n".join(lines).encode())
@@ -220,6 +220,22 @@ def test_xlsx_cell_ceiling(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_corrupt_xlsx_raises_parser_error() -> None:
     with pytest.raises(ParserError, match="invalid XLSX workbook"):
         parse_register_xlsx(b"PK\x03\x04 not really a zip")
+
+
+def test_total_check_tolerance_is_one_rupee() -> None:
+    check_total(101_100, 100_000, 1_000)  # exactly Rs 1 apart -> passes
+    with pytest.raises(ValueError, match="by more than Rs 1"):
+        check_total(101_101, 100_000, 1_000)  # 101 paise -> fails
+
+    header = "Invoice No.,Invoice Date,Taxable Value,IGST,GSTIN,Invoice Value"
+    ok = parse_register_csv(
+        f"{header}\nOK-1,05-11-2026,1000.00,10.00,27AAPFU0939F1ZW,1011.00\n".encode()
+    )
+    assert len(ok.rows) == 1 and ok.rejected == []
+    with pytest.raises(ParserError, match="by more than Rs 1"):
+        parse_register_csv(
+            f"{header}\nBAD-1,05-11-2026,1000.00,10.00,27AAPFU0939F1ZW,1011.01\n".encode()
+        )
 
 
 def test_templates_round_trip_through_their_parser() -> None:

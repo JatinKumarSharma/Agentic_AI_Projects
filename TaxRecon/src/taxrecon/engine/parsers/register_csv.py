@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from taxrecon.engine.money import MoneyParseError, parse_money_paise
-from taxrecon.engine.parsers import ParsedRow, ParserError, ParseResult, RejectedRow
+from taxrecon.engine.parsers import ParsedRow, ParserError, ParseResult, RejectedRow, check_total
 from taxrecon.rules import load_rules
 
 MAPPINGS_PATH = Path(__file__).resolve().parents[2] / "rules" / "ingest_mappings.yaml"
@@ -227,6 +227,7 @@ def _build_row(
     cgst = _money(_cell(cells, columns, "cgst"), "cgst", required=False)
     sgst = _money(_cell(cells, columns, "sgst"), "sgst", required=False)
     cess = _money(_cell(cells, columns, "cess"), "cess", required=False)
+    check_total(total, taxable, igst, cgst, sgst, cess)
     doc_type = _doc_type(_cell(cells, columns, "doc_type"))
     is_rcm = _is_rcm(_cell(cells, columns, "is_rcm"))
     party_name = cell_text(_cell(cells, columns, "party_name")) or None

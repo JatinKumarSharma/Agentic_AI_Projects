@@ -70,6 +70,25 @@ def _parse_register(raw: bytes) -> ParseResult:
 
 PARSERS: dict[str, Parser] = {"gstr2b": _parse_gstr2b, "register": _parse_register}
 
+TOTAL_TOLERANCE_PAISE = 100  # Rs 1 rounding tolerance (plan 05 §7.1)
+
+
+def check_total(
+    total_paise: int,
+    taxable_paise: int,
+    igst_paise: int = 0,
+    cgst_paise: int = 0,
+    sgst_paise: int = 0,
+    cess_paise: int = 0,
+) -> None:
+    """Reject a row whose total differs from taxable + taxes by more than Rs 1."""
+    expected = taxable_paise + igst_paise + cgst_paise + sgst_paise + cess_paise
+    if abs(total_paise - expected) > TOTAL_TOLERANCE_PAISE:
+        raise ValueError(
+            f"total {total_paise} paise differs from taxable + taxes {expected} paise "
+            "by more than Rs 1"
+        )
+
 
 def parser_for(kind: str) -> Parser | None:
     return PARSERS.get(kind)
