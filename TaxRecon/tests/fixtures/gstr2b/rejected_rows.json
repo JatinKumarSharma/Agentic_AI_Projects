@@ -1,0 +1,18 @@
+{
+  "data": {
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "27AAPFU0939F1ZW",
+          "inv": [
+            { "inum": "OK-1", "idt": "05-11-2026", "txval": 100, "iamt": 18, "val": 118 },
+            { "idt": "05-11-2026", "txval": 100 },
+            { "inum": "BAD-DATE", "idt": "2026/11/05", "txval": 100 },
+            { "inum": "BAD-TYPE", "idt": "05-11-2026", "txval": 100, "inv_typ": "Z" }
+          ]
+        },
+        "not-an-object"
+      ]
+    }
+  }
+}

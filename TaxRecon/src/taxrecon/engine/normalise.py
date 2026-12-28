@@ -4,18 +4,23 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 
+from taxrecon.engine.gstin import is_valid as gstin_is_valid
 from taxrecon.engine.gstin import pan as gstin_pan
 from taxrecon.engine.gstin import state_code
 
 ALPHA_RUN_RE = re.compile(r"[A-Z]+")
 DIGIT_RUN_RE = re.compile(r"[0-9]+")
+DOC_TYPE_PREFIX_RE = re.compile(r"^(CN|CR|DN|DR)[\s\-/._]*\d")
 
 NOISE_TOKENS: frozenset[str] = frozenset({"INVOICE", "INV", "TAX", "BILL"})
 
-DOC_TYPES = ("invoice", "credit_note", "debit_note")
+DOC_TYPES = ("invoice", "credit_note", "debit_note", "amendment")
+
+DUPLICATE_TOLERANCE_PAISE = 100  # Rs 1: same-total duplicates pass at 100, not at 101
 
 
 @dataclass
@@ -137,18 +142,55 @@ def parse_date(iso_date: str) -> date:
     return date.fromisoformat(iso_date)
 
 
-def mark_duplicates(lines: list[InvoiceLine]) -> None:
-    """Flag all-but-first of (same side, gstin, key, total within Rs 1)."""
-    seen: dict[tuple[str, str, str, int], int] = {}
+def mark_duplicates(
+    lines: list[InvoiceLine],
+    existing: Iterable[tuple[str, str, str, int]] = (),
+) -> None:
+    """Flag all-but-first duplicates: same side, GSTIN, invoice_key, total within Rs 1.
+
+    `existing` holds `(side, gstin, invoice_key, total_paise)` of lines already stored, so
+    re-uploads and multi-snapshot periods are compared against them. 100 paise passes, 101
+    does not.
+    """
+    seen: dict[tuple[str, str, str], list[int]] = {}
+    for side, gstin, key, total in existing:
+        seen.setdefault((side, gstin.upper(), key), []).append(total)
     for line in lines:
         if not line.invoice_key:
             continue
-        total_bucket = line.total_paise // 100
-        k = (line.side, line.gstin, line.invoice_key, total_bucket)
-        if k in seen:
+        k = (line.side, line.gstin.upper(), line.invoice_key)
+        totals = seen.setdefault(k, [])
+        if any(abs(line.total_paise - t) <= DUPLICATE_TOLERANCE_PAISE for t in totals):
             line.is_duplicate = True
-        else:
-            seen[k] = 1
+        totals.append(line.total_paise)
+
+
+def classify_doc_type(doc_type: str, invoice_no: str) -> str:
+    """Credit/debit note from the CN/CR or DN/DR prefix when no column said otherwise."""
+    if doc_type and doc_type != "invoice":
+        return doc_type
+    match = DOC_TYPE_PREFIX_RE.match(invoice_no.strip().upper())
+    if match:
+        return "credit_note" if match.group(1) in {"CN", "CR"} else "debit_note"
+    return "invoice"
+
+
+def pair_amendments(lines: Sequence[InvoiceLine]) -> dict[str, str]:
+    """Map amendment line_id -> original line_id (same side, supplier and invoice key)."""
+    originals: dict[tuple[str, str, str], str] = {}
+    for line in lines:
+        if line.amendment_of or line.doc_type == "amendment":
+            continue
+        originals.setdefault((line.side, line.gstin.upper(), line.invoice_key), line.line_id)
+    pairs: dict[str, str] = {}
+    for line in lines:
+        if not line.amendment_of:
+            continue
+        key = invoice_key_from_norm(normalise_invoice_no(line.amendment_of))
+        original = originals.get((line.side, line.gstin.upper(), key))
+        if original is not None and original != line.line_id:
+            pairs[line.line_id] = original
+    return pairs
 
 
 def build_line(**kwargs: object) -> InvoiceLine:
@@ -157,8 +199,10 @@ def build_line(**kwargs: object) -> InvoiceLine:
     line.invoice_no_norm = normalise_invoice_no(line.invoice_no)
     line.invoice_key = invoice_key_from_norm(line.invoice_no_norm)
     line.invoice_key_variants = key_variants(line.invoice_key)
+    line.doc_type = classify_doc_type(line.doc_type, line.invoice_no)
     g = line.gstin.upper()
-    line.gstin_valid = len(g) == 15 and state_code(g) is not None
+    line.gstin = g
+    line.gstin_valid = gstin_is_valid(g)
     line.pan = gstin_pan(g)
     line.state = state_code(g)
     line.period = period_of(line.invoice_date)

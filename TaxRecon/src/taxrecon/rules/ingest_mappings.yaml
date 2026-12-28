@@ -1,0 +1,116 @@
+# Column aliases per register/2B source (plan 05 §7.2, P1-04).
+# Header cells and aliases are compared after normalisation: lowercase, every run of
+# characters outside [a-z0-9] collapsed to "_", leading/trailing "_" stripped.
+# A new export format is a new source block, not code.
+version: 1
+
+fields:
+  required: [gstin, invoice_no, invoice_date, taxable_value, total]
+  optional: [igst, cgst, sgst, cess, doc_type, is_rcm, party_name, amendment_of]
+
+# Rows whose invoice number is empty or is one of these summary labels are skipped.
+summary_keywords:
+  - total
+  - grand total
+  - sub total
+  - subtotal
+  - sub-total
+  - opening balance
+  - closing balance
+
+# Normalised (lowercase, trimmed) cell values accepted for the doc_type column.
+doc_types:
+  invoice: [invoice, purchase invoice, purchase, purchase bill, bill, tax invoice, r]
+  credit_note: [credit note, credit, c, cn, cr]
+  debit_note: [debit note, debit, d, dn, dr]
+  amendment: [amendment, amended, a]
+
+is_rcm_true: [y, yes, true, 1, rcm, reverse charge, applicable]
+is_rcm_false: [n, no, false, 0, not applicable]
+
+sources:
+  tally:
+    label: Tally
+    aliases:
+      gstin:
+        [gstin, gstin/uin, gstin/uin of party, party gstin, supplier gstin,
+         gstin of supplier]
+      invoice_no:
+        [supplier invoice no, supplier invoice no., supplier invoice number, invoice no,
+         invoice no., invoice number, ref no, bill no, bill no., bill number]
+      invoice_date: [date, invoice date, voucher date, bill date]
+      taxable_value:
+        [taxable value, taxable amount, assessable value, assessable amount, net amount]
+      total: [invoice value, invoice total, total, gross total, bill amount, gross amount]
+      igst: [igst, igst amount, integrated tax, integrated tax amount]
+      cgst: [cgst, cgst amount, central tax, central tax amount]
+      sgst:
+        [sgst, sgst amount, sgst/utgst, sgst/utgst amount, state tax, state/ut tax,
+         utgst, utgst amount]
+      cess: [cess, cess amount]
+      doc_type: [voucher type, nature of transaction, invoice type, document type]
+      is_rcm: [rcm, reverse charge, is rcm, rcm applicable, reverse charge applicable]
+      party_name:
+        [party name, party ledger name, party, supplier name, supplier, legal name,
+         trade name, trade/legal name]
+      amendment_of: [original invoice no, original invoice number, original invoice no., oinum]
+
+  zoho:
+    label: Zoho Books
+    aliases:
+      gstin:
+        [gstin, gst identification number (gstin), gst identification number,
+         vendor gstin, gstin/uin, gstin/uin of party, gstin of supplier, supplier gstin]
+      invoice_no:
+        [bill number, bill#, bill no., bill no, invoice number, invoice#, invoice no.,
+         invoice no, reference number]
+      invoice_date: [bill date, invoice date, date]
+      taxable_value: [sub total, subtotal, sub-total, taxable value, taxable amount]
+      total: [total, total amount, bill total, invoice total, invoice value]
+      igst: [igst, igst amount, integrated tax]
+      cgst: [cgst, cgst amount, central tax]
+      sgst: [sgst, sgst amount, state tax, sgst/utgst]
+      cess: [cess, cess amount]
+      doc_type: [document type, transaction type, invoice type]
+      is_rcm: [reverse charge, is reverse charge, rcm, rcm applicable]
+      party_name: [vendor name, supplier name, party name, vendor, supplier]
+      amendment_of: [original invoice no, original invoice number, reference invoice]
+
+  busy:
+    label: Busy
+    aliases:
+      gstin:
+        [gstin, gstin/uin, gstin/uin of supplier, supplier gstin, gstin of supplier,
+         party gstin]
+      invoice_no:
+        [bill no, bill no., bill number, invoice no, invoice no., invoice number,
+         supplier invoice no, supplier bill no]
+      invoice_date: [bill date, invoice date, date, bill dt]
+      taxable_value: [taxable amount, taxable value, taxable, assessable value, net amount]
+      total: [invoice value, bill amount, bill value, total, invoice total, gross amount]
+      igst: [igst, igst amount, integrated tax]
+      cgst: [cgst, cgst amount, central tax]
+      sgst: [sgst, sgst amount, state tax, sgst/utgst, utgst]
+      cess: [cess, cess amount]
+      doc_type: [voucher type, bill type, invoice type, document type]
+      is_rcm: [rcm, reverse charge, rcm applicable]
+      party_name: [party name, account name, supplier name, party, supplier]
+      amendment_of: [original invoice no, original invoice number, original bill no]
+
+  gstr2b:
+    label: GSTR-2B Excel
+    aliases:
+      gstin: [gstin, gstin of supplier, gstin/uin, gstin/uin of supplier, supplier gstin, ctin]
+      invoice_no:
+        [invoice no, invoice no., invoice number, inum, note no, note number]
+      invoice_date: [invoice date, date, invoice dt, note date]
+      taxable_value: [taxable value, taxable value (rs.), taxable amount]
+      total: [invoice value, invoice value (rs.), invoice total, total]
+      igst: [integrated tax, integrated tax (rs.), igst]
+      cgst: [central tax, central tax (rs.), cgst]
+      sgst: [state/ut tax, state/ut tax (rs.), sgst, state tax]
+      cess: [cess, cess (rs.), cess amount]
+      doc_type: [invoice type, document type, supply type]
+      is_rcm: [reverse charge, rcm]
+      party_name: [trade/legal name, trade name, legal name, supplier name, party name]
+      amendment_of: [original invoice no, original invoice number, oinum]
