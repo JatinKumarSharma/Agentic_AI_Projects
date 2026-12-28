@@ -45,13 +45,30 @@ class ParseResult:
 Parser = Callable[[bytes], ParseResult]
 
 
+_XLSX_MAGIC = b"PK\x03\x04"
+
+
 def _parse_gstr2b(raw: bytes) -> ParseResult:
+    if raw.startswith(_XLSX_MAGIC):
+        from taxrecon.engine.parsers.register_xlsx import parse_gstr2b_xlsx
+
+        return parse_gstr2b_xlsx(raw)
     from taxrecon.engine.parsers.gstr2b_json import parse_gstr2b_json
 
     return parse_gstr2b_json(raw)
 
 
-PARSERS: dict[str, Parser] = {"gstr2b": _parse_gstr2b}
+def _parse_register(raw: bytes) -> ParseResult:
+    if raw.startswith(_XLSX_MAGIC):
+        from taxrecon.engine.parsers.register_xlsx import parse_register_xlsx
+
+        return parse_register_xlsx(raw)
+    from taxrecon.engine.parsers.register_csv import parse_register_csv
+
+    return parse_register_csv(raw)
+
+
+PARSERS: dict[str, Parser] = {"gstr2b": _parse_gstr2b, "register": _parse_register}
 
 
 def parser_for(kind: str) -> Parser | None:

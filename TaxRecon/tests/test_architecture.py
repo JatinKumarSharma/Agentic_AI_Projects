@@ -15,10 +15,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC = PROJECT_ROOT / "src" / "taxrecon"
 REGISTRY_PATH = PROJECT_ROOT / "registry" / "models.yaml"
 
-# The deterministic core (engine/, rules/) may use the standard library, rapidfuzz and PyYAML
-# (PyYAML reads rules/*.yaml per ADR-0010) — never db, models, api, agents, llm or FastAPI.
+# The deterministic core (engine/, rules/) may use the standard library, rapidfuzz, PyYAML
+# (PyYAML reads rules/*.yaml per ADR-0010) and openpyxl (reads register/2B XLSX per P1-04)
+# — never db, models, api, agents, llm or FastAPI.
 CORE_LOCAL_IMPORTS = frozenset({"taxrecon.engine", "taxrecon.rules"})
-CORE_THIRD_PARTY = frozenset({"rapidfuzz", "yaml"})
+CORE_THIRD_PARTY = frozenset({"rapidfuzz", "yaml", "openpyxl"})
 STDLIB = frozenset(sys.stdlib_module_names) | {"__future__"}
 FRAMEWORKS = frozenset({"fastapi", "starlette", "sqlalchemy", "alembic"})
 GLOBAL_TABLES = frozenset({"orgs", "app_meta"})

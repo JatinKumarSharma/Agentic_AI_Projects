@@ -23,7 +23,11 @@ from taxrecon.engine.parsers import ParserError, ParseResult, parser_for
 from taxrecon.models import InvoiceLine, Org, Snapshot
 
 DEMO_ORG_SLUG = "demo"
-NO_ROWS_MESSAGE = "no invoice rows found in the GSTR-2B document"
+NO_ROWS_MESSAGES = {
+    "gstr2b": "no invoice rows found in the GSTR-2B document",
+    "register": "no invoice rows found in the register file",
+}
+SIDES = {"gstr2b": "gstr2b", "register": "register"}
 
 
 class UploadTooLarge(ValueError):
@@ -111,7 +115,8 @@ class SnapshotStore:
             except ParserError as exc:
                 result, status, error = None, "failed", str(exc)
             if status == "parsed" and result is not None and not result.rows:
-                result, status, error = None, "failed", NO_ROWS_MESSAGE
+                no_rows = NO_ROWS_MESSAGES.get(kind, "no invoice rows found in the uploaded file")
+                result, status, error = None, "failed", no_rows
             rows = len(result.rows) if result is not None else 0
             rejected = len(result.rejected) if result is not None else 0
             gz = kind == "gstr2b"
@@ -165,13 +170,14 @@ class SnapshotStore:
 
     def _add_lines(self, session: Session, snapshot: Snapshot, result: ParseResult) -> None:
         lines = []
+        side = SIDES.get(snapshot.kind, snapshot.kind)
         for row in result.rows:
             normalised = normalise_invoice_no(row.invoice_no)
             lines.append(
                 InvoiceLine(
                     org_id=snapshot.org_id,
                     snapshot_id=snapshot.id,
-                    side="gstr2b",
+                    side=side,
                     source_row_no=row.row_no,
                     gstin=row.gstin,
                     gstin_valid=is_valid(row.gstin),
@@ -186,6 +192,7 @@ class SnapshotStore:
                     cess_paise=row.cess_paise,
                     total_paise=row.total_paise,
                     doc_type=row.doc_type,
+                    amendment_of=row.amendment_of,
                     is_rcm=row.is_rcm,
                     raw_json=json.dumps(row.raw),
                 )

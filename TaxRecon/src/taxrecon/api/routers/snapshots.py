@@ -1,11 +1,11 @@
-"""Snapshot upload and list endpoints (plan 05 §6.1, P1-02)."""
+"""Snapshot upload, list and template endpoints (plan 05 §6.1, P1-02/P1-04)."""
 
 from __future__ import annotations
 
 import re
 from typing import Annotated
 
-from fastapi import APIRouter, File, Form, Request, UploadFile
+from fastapi import APIRouter, File, Form, Request, Response, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -17,6 +17,7 @@ from taxrecon.api.errors import (
 )
 from taxrecon.api.schemas import IngestReport, SnapshotOut
 from taxrecon.config import get_settings
+from taxrecon.engine.parsers.templates import snapshot_template
 from taxrecon.models import Snapshot
 from taxrecon.services.snapshots import (
     SnapshotStore,
@@ -67,6 +68,20 @@ def upload_snapshot(
         rejected=stored.rejected,
         duplicate=stored.duplicate,
         error=stored.error,
+    )
+
+
+@router.get("/template/{kind}")
+def download_template(kind: str) -> Response:
+    """Downloadable sample upload for a snapshot kind."""
+    try:
+        template = snapshot_template(kind)
+    except ValueError as exc:
+        raise TaxReconError(str(exc)) from exc
+    return Response(
+        content=template.content,
+        media_type=template.media_type,
+        headers={"Content-Disposition": f'attachment; filename="{template.filename}"'},
     )
 
 
