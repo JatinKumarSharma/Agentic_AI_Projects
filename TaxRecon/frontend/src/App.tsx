@@ -1,23 +1,61 @@
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
+
+const REPO_TREE =
+  "https://github.com/JatinKumarSharma/Agentic_AI_Projects/tree/main/TaxRecon";
+const REPO_BLOB =
+  "https://github.com/JatinKumarSharma/Agentic_AI_Projects/blob/main/TaxRecon";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <a href="/" className="text-lg font-semibold tracking-tight">
+    <div className="flex min-h-screen flex-col">
+      <header className="border-b border-rule bg-surface">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3">
+          <Link to="/" className="text-lg font-semibold tracking-tight">
             TaxRecon
-          </a>
-          <nav className="text-sm text-slate-600">
-            <span>GST ITC reconciliation</span>
+          </Link>
+          <nav aria-label="Site" className="flex items-center gap-5 text-sm">
+            <a
+              href="/#how-it-works"
+              className="hidden text-ink-2 hover:text-ink md:inline"
+            >
+              How it works
+            </a>
+            <a
+              href="/#measured-results"
+              className="hidden text-ink-2 hover:text-ink md:inline"
+            >
+              Measured results
+            </a>
+            <a href={REPO_TREE} className="text-ink-2 hover:text-ink">
+              GitHub
+            </a>
+            <Link
+              to="/demo"
+              className="rounded-control bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-down"
+            >
+              Open the live demo
+            </Link>
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4">
         <Outlet />
       </main>
-      <footer className="border-t border-slate-200 py-6 text-center text-xs text-slate-500">
-        TaxRecon · deterministic GST reconciliation · pre-alpha
+      <footer className="border-t border-rule py-6 text-xs text-ink-3">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4">
+          <p>TaxRecon · deterministic GST reconciliation · pre-alpha</p>
+          <p className="flex gap-4">
+            <a className="hover:text-ink" href={`${REPO_TREE}/docs`}>
+              Docs
+            </a>
+            <a className="hover:text-ink" href={`${REPO_BLOB}/LICENSE`}>
+              Apache-2.0 licence
+            </a>
+            <a className="hover:text-ink" href={`${REPO_BLOB}/SECURITY.md`}>
+              Security
+            </a>
+          </p>
+        </div>
       </footer>
     </div>
   );

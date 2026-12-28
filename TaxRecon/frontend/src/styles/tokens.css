@@ -1,0 +1,31 @@
+/* Design tokens (plan 05 P6b-01). Colour only ever encodes a bucket meaning
+   and is always paired with a text label; every metric rendered from these
+   tokens comes from the bundled eval report, never hardcoded. */
+:root {
+  /* Ledger palette: cool paper, ink, hairline rules, one accent */
+  --paper: #f7f8fb;
+  --surface: #ffffff;
+  --ink: #101828;
+  --ink-2: #475467;
+  --ink-3: #667085;
+  --rule: #d8dee9;
+  --accent: #3538cd;
+  --accent-down: #2a2dab;
+
+  /* Reconciliation buckets (docs 02 §6.4); 700-level shades, AA on surface */
+  --bucket-matched: #067647;
+  --bucket-diff: #b54708;
+  --bucket-open: #b42318;
+  --bucket-missing: #5925dc;
+  --bucket-ambiguous: #475467;
+
+  /* Type: system stacks, so the self-hosted build needs no network */
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo,
+    monospace;
+
+  /* Shape */
+  --radius-card: 10px;
+  --radius-control: 8px;
+}
