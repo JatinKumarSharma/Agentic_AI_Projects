@@ -19,11 +19,11 @@
   --bucket-missing: #5925dc;
   --bucket-ambiguous: #475467;
 
-  /* Type: system stacks, so the self-hosted build needs no network */
-  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo,
-    monospace;
+  /* Type: IBM Plex, self-hosted via @fontsource (OFL), no CDN at runtime */
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui,
+    "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas,
+    "SF Mono", Menlo, monospace;
 
   /* Shape */
   --radius-card: 10px;
