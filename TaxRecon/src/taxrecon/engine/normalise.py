@@ -121,7 +121,12 @@ def key_variants(key: str) -> list[str]:
         "-".join(both) or key,
     ]
     seen: set[str] = set()
-    return [v for v in variants if not (v in seen or seen.add(v))]
+    unique: list[str] = []
+    for v in variants:
+        if v not in seen:
+            seen.add(v)
+            unique.append(v)
+    return unique
 
 
 def period_of(iso_date: str) -> str:

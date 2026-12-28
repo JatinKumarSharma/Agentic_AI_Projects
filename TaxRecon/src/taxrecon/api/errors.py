@@ -53,9 +53,10 @@ async def domain_error_handler(request: Request, exc: TaxReconError) -> JSONResp
     return error_response(exc.status_code, exc.code, exc.message, exc.details)
 
 
-async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+async def validation_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    details = exc.errors() if isinstance(exc, RequestValidationError) else None
     return error_response(
-        HTTP_422_UNPROCESSABLE_ENTITY, "validation_error", "Request validation failed", exc.errors()
+        HTTP_422_UNPROCESSABLE_ENTITY, "validation_error", "Request validation failed", details
     )
 
 

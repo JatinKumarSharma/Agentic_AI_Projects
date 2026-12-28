@@ -39,7 +39,7 @@ class JsonFormatter(logging.Formatter):
             payload["exc"] = self.formatException(record.exc_info)
         extra = getattr(record, "ctx", None)
         if isinstance(extra, dict):
-            payload.update(extra)  # type: ignore[typeddict-item]
+            payload.update(extra)
         return json.dumps(redact(payload), ensure_ascii=False, default=str)
 
 

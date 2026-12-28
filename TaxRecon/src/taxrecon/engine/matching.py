@@ -183,7 +183,7 @@ def match(
             continue
         seeds: set[str] = set()
         if tier == 2:
-            by_line: dict[str, list] = {}
+            by_line: dict[str, list[tuple[str, str, int, float, str]]] = {}
             for c in tier_edges:
                 by_line.setdefault(c[0], []).append(c)
                 by_line.setdefault(c[1], []).append(c)
