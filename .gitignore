@@ -41,6 +41,7 @@ logs/
 
 # Local model and TLS assets
 models/
+!TaxRecon/src/taxrecon/models/
 *.onnx
 *.onnx.json
 *.wav

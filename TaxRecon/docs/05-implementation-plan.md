@@ -1231,7 +1231,7 @@ Twelve phases in build order. A phase starts when the previous phase's exit crit
 
 | ID | Task | Deliverable | Done when | Est. | Status |
 |---|---|---|---|---|---|
-| P1-01 | DB foundation and first migration | `db/engine.py` (WAL pragmas on SQLite; pool + advisory-lock helpers on Postgres), models for `orgs`, `snapshots`, `invoice_lines`, `recon_runs`, `matches`, `jobs`, `app_meta`; `migrations/versions/0001_foundation.py` | `alembic upgrade head` then `downgrade base` on a fresh temp SQLite file **and** on Postgres from `docker-compose.postgres.yml`; architecture test for `org_id` passes | 1 | ☐ |
+| P1-01 | DB foundation and first migration | `db/engine.py` (WAL pragmas on SQLite; pool + advisory-lock helpers on Postgres), models for `orgs`, `snapshots`, `invoice_lines`, `recon_runs`, `matches`, `jobs`, `app_meta`; `migrations/versions/0001_foundation.py` | `alembic upgrade head` then `downgrade base` on a fresh temp SQLite file **and** on Postgres from `docker-compose.postgres.yml`; architecture test for `org_id` passes | 1 | ◐ 2026-12-28: `db/` (`base.py`, `engine.py`, `session.py`, `migrate.py`), `models/foundation.py` (7 tables), `alembic.ini`, `migrations/` + `0001_foundation.py`, `DATABASE_URL` in `config.py`, `uv.lock` refreshed. Scratch check on a fresh temp SQLite passed: upgrade head == metadata, `compare_metadata` diff `[]`, column parity, WAL + FK pragmas on, row round-trip, one-demo partial index, org FK rejection, downgrade base empties the schema. Open: `tests/integration/test_migrations.py` + `tests/test_architecture.py` (new test files were not added this turn), Postgres check from `docker-compose.postgres.yml` |
 | P1-02 | Snapshot store | `POST /snapshots`; immutable sha256 storage (`storage='fs'` under `<data>/snapshots/<org>/<sha>` on self-host, `storage='db'` gzip-compressed in `snapshots.raw_bytes` on hosted), duplicate-upload no-op, ingest report, byte caps | duplicate upload returns the existing id; content equals its sha256 on both storage paths; oversize upload rejected with `upload_too_large`; org over `LIMIT_STORAGE_PER_ORG_MB` rejected with `storage_limit_reached` | 1 | ☐ |
 | P1-03 | GSTR-2B JSON parser | `parsers/gstr2b_json.py` for `b2b` and `cdnr`; fixtures; structure detection | fixture line counts match; an unknown structure fails the file with the stated message; tests for amendment/credit-note types | 1 | ☐ |
 | P1-04 | Register CSV/XLSX parsers and mappings | `register_csv.py`, `register_xlsx.py`, `rules/ingest_mappings.yaml` (Tally/Zoho/Busy aliases), template downloads | one fixture per source parses to expected rows; a missing required column is named; > 5% bad rows rejects the file with line numbers | 1.5 | ☐ |
@@ -1411,7 +1411,7 @@ Twelve phases in build order. A phase starts when the previous phase's exit crit
 | Phase | Milestone | Tasks | ☑ Done | ◐ In progress | ☐ Not started | Est. sessions |
 |---|---|---|---|---|---|---|
 | P0 Foundations and spike | M0 | 9 | 4 | 4 | 1 | 6.75 |
-| P1 Recon core | M1 | 10 | 0 | 0 | 10 | 11.25 |
+| P1 Recon core | M1 | 10 | 0 | 1 | 9 | 11.25 |
 | P2 Model access layer | M2 | 8 | 0 | 0 | 8 | 7.5 |
 | P3 Compatibility gate | M3 | 5 | 0 | 0 | 5 | 3.5 |
 | P4 Exceptions, decisions, diagnosis | M4 | 7 | 0 | 0 | 7 | 6.5 |
@@ -1422,9 +1422,9 @@ Twelve phases in build order. A phase starts when the previous phase's exit crit
 | P7 Packaging and self-host | M7 | 7 | 0 | 0 | 7 | 6.25 |
 | P8 Hosted deployment and go-live | M8 | 10 | 0 | 0 | 10 | 7.75 |
 | P9 After launch | M9 | 7 | 0 | 0 | 7 | 8.5 |
-| **Total** | | **89** | **4** | **4** | **81** | **84.25** |
+| **Total** | | **89** | **4** | **5** | **80** | **84.25** |
 
-**Current position:** P0 in progress (2026-12-28, third pass): TaxRecon is now the `TaxRecon/` folder of the public `Agentic_AI_Projects` monorepo (PR #37); P0-02, P0-03, P0-04 and P0-08 done and verified. CI is green on all four jobs (run 52231339286), including mypy strict in CI — it found six type errors on its first run, all fixed (PR #37). P0-01 local ruff/pytest pass and CI mypy passes (`make lint` still cannot run on the owner's machine: policy blocks new venv interpreters); P0-05/06 validator + 50 match cases pass; P0-07 eval gate passes (39/39 pairs, precision 1.0, recall 1.0, 0 false matches) with the spike report committed. Still open before M0: baseline script for P0-07, negative-case tests for P0-05, 25 diagnosis entries for P0-06, and P0-09 (hosting spike, needs owner accounts: Render, Neon, Hugging Face).
+**Current position:** P0 in progress (2026-12-28, third pass): TaxRecon is now the `TaxRecon/` folder of the public `Agentic_AI_Projects` monorepo (PR #37); P0-02, P0-03, P0-04 and P0-08 done and verified. CI is green on all four jobs (run 52231339286), including mypy strict in CI — it found six type errors on its first run, all fixed (PR #37). P0-01 local ruff/pytest pass and CI mypy passes (`make lint` still cannot run on the owner's machine: policy blocks new venv interpreters); P0-05/06 validator + 50 match cases pass; P0-07 eval gate passes (39/39 pairs, precision 1.0, recall 1.0, 0 false matches) with the spike report committed. Still open before M0: baseline script for P0-07, negative-case tests for P0-05, 25 diagnosis entries for P0-06, and P0-09 (hosting spike, needs owner accounts: Render, Neon, Hugging Face). P1 has started (2026-12-28): P1-01 DB foundation code and migration 0001 are written and passed a scratch migration round-trip on a temp SQLite; its two test files and the Postgres check are still open.
 
 **Next 11 tasks in order of work**
 
