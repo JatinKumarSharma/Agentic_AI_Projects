@@ -1,0 +1,10 @@
+# Match thresholds (plan 05 §7.4). A change requires an eval report before/after.
+t2_min_score: 0.80
+t2_margin: 0.10
+date_window_days: 45
+amount_tolerance_paise: 100
+tax_head_tolerance_paise: 100
+weights:
+  token: 0.50
+  amount: 0.30
+  date: 0.20

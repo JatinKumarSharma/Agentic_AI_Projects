@@ -1,0 +1,6 @@
+# Invoice-number noise tokens dropped from invoice_key when another segment remains.
+noise_tokens:
+  - INVOICE
+  - INV
+  - TAX
+  - BILL

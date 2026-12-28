@@ -1,0 +1,493 @@
+{
+  "gold": "gold-v0.jsonl",
+  "totals": {
+    "matched": 39,
+    "wrong_pair": 0,
+    "open": 0,
+    "missing": 0,
+    "ambiguous": 0,
+    "expected_pairs": 39
+  },
+  "match_precision": 1.0,
+  "match_recall": 1.0,
+  "false_match": 0,
+  "per_case": [
+    {
+      "case": "t0_exact_1",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t0_exact_2",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t0_exact_3",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t0_exact_4",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t0_exact_5",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t0_exact_6",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t0_exact_7",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t0_exact_8",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t0_exact_9",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t0_exact_10",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t1_variant_1",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t1_variant_2",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t1_variant_3",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t1_variant_4",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t1_variant_5",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t1_variant_6",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t1_variant_7",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "t1_variant_8",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "rounding_1",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "rounding_2",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "rounding_3",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "rounding_4",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "rounding_5",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "rounding_6",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "tax_head_diff_1",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched_with_diff",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "tax_head_diff_2",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched_with_diff",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "open_register_only_1",
+      "pairs": []
+    },
+    {
+      "case": "open_register_only_2",
+      "pairs": []
+    },
+    {
+      "case": "open_register_only_3",
+      "pairs": []
+    },
+    {
+      "case": "missing_2b_only_1",
+      "pairs": []
+    },
+    {
+      "case": "missing_2b_only_2",
+      "pairs": []
+    },
+    {
+      "case": "missing_2b_only_3",
+      "pairs": []
+    },
+    {
+      "case": "credit_note_exact",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "credit_note_vs_invoice_no_match",
+      "pairs": []
+    },
+    {
+      "case": "debit_note_vs_invoice_no_match",
+      "pairs": []
+    },
+    {
+      "case": "debit_note_exact",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "duplicate_register_1",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "duplicate_register_2",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "duplicate_2b_ambiguous_1",
+      "pairs": []
+    },
+    {
+      "case": "duplicate_2b_ambiguous_2",
+      "pairs": []
+    },
+    {
+      "case": "ambiguous_pair_1",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "ambiguous_pair_2",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "gstin_typo_same_pan_never_auto_accepted",
+      "pairs": []
+    },
+    {
+      "case": "same_invoice_two_suppliers_no_match",
+      "pairs": []
+    },
+    {
+      "case": "same_invoice_no_different_suppliers",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        },
+        {
+          "register": "r2",
+          "expected_2b": "b2",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "date_window_exceeded_no_match",
+      "pairs": []
+    },
+    {
+      "case": "mixed_three_register_two_2b",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        },
+        {
+          "register": "r2",
+          "expected_2b": "b2",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "mixed_variant_plus_distractor",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "mixed_invoice_and_credit_note_same_no",
+      "pairs": [
+        {
+          "register": "r2",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "mixed_same_key_two_register_lines",
+      "pairs": [
+        {
+          "register": "r1",
+          "expected_2b": "b1",
+          "bucket": "matched",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "gates": {
+    "match_precision_min": 0.995,
+    "false_match_max": 0,
+    "match_recall_min": 0.97
+  },
+  "pass": true
+}
