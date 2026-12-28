@@ -19,7 +19,9 @@ frontend/coverage/
 *.tsbuildinfo
 
 # Local data and runtime state (never commit client data)
-data/
+/data/
+# Bundled frontend source data (eval report adapter) is code, not runtime state
+!frontend/src/data/
 *.db
 *.sqlite3
 *.db-wal
