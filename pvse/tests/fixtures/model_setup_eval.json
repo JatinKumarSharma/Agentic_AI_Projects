@@ -1,0 +1,351 @@
+{
+  "description": "Golden scenarios for model setup discovery: given environment keys, local runtime responses and model files, which providers and questions the setup assistant must produce.",
+  "cases": [
+    {
+      "name": "fresh_machine_no_keys_no_models",
+      "env": {},
+      "authenticated": false,
+      "http": {},
+      "expected": {
+        "provider_ids": [],
+        "needs_setup": true,
+        "questions_include": [
+          "install_runtime:ollama",
+          "connect:unorouter",
+          "connect:omnirouter",
+          "connect:openrouter",
+          "connect:openai"
+        ],
+        "questions_exclude": ["enable_env:groq", "install_model:ollama"]
+      }
+    },
+    {
+      "name": "ollama_running_with_chat_and_embedding_models",
+      "env": {},
+      "authenticated": false,
+      "http": {
+        "http://127.0.0.1:11434/api/tags": {
+          "models": [
+            {"name": "qwen2.5:3b", "size": 2000000000},
+            {"name": "nomic-embed-text:latest", "size": 274000000, "capabilities": ["embedding"]}
+          ]
+        }
+      },
+      "expected": {
+        "provider_ids": ["ollama"],
+        "needs_setup": false,
+        "questions_include": ["install_model:ollama"],
+        "questions_exclude": ["use_local:ollama:qwen2.5:3b", "install_runtime:ollama"]
+      }
+    },
+    {
+      "name": "ollama_running_without_models",
+      "env": {},
+      "authenticated": false,
+      "http": {"http://127.0.0.1:11434/api/tags": {"models": []}},
+      "expected": {
+        "provider_ids": [],
+        "needs_setup": true,
+        "questions_include": ["install_model:ollama", "connect:unorouter"],
+        "questions_exclude": ["install_runtime:ollama"]
+      }
+    },
+    {
+      "name": "lmstudio_running_with_model",
+      "env": {},
+      "authenticated": false,
+      "http": {
+        "http://127.0.0.1:1234/v1/models": {"data": [{"id": "qwen2.5-7b-instruct"}]}
+      },
+      "expected": {
+        "provider_ids": ["lmstudio"],
+        "needs_setup": false,
+        "questions_include": ["install_runtime:ollama"],
+        "questions_exclude": ["use_local:lmstudio:qwen2.5-7b-instruct"]
+      }
+    },
+    {
+      "name": "groq_env_key_authenticated",
+      "env": {"GROQ_API_KEY": "gsk-eval-dummy"},
+      "authenticated": true,
+      "http": {},
+      "expected": {
+        "provider_ids": ["groq"],
+        "needs_setup": false,
+        "questions_include": ["connect:unorouter"],
+        "questions_exclude": ["enable_env:groq", "connect:groq"]
+      }
+    },
+    {
+      "name": "groq_env_key_local_mode_needs_one_tap",
+      "env": {"GROQ_API_KEY": "gsk-eval-dummy"},
+      "authenticated": false,
+      "http": {},
+      "expected": {
+        "provider_ids": [],
+        "needs_setup": true,
+        "questions_include": ["enable_env:groq", "connect:unorouter"],
+        "questions_exclude": ["connect:groq"]
+      }
+    },
+    {
+      "name": "unorouter_env_key_authenticated",
+      "env": {"UNOROUTER_API_KEY": "uno-eval-dummy"},
+      "authenticated": true,
+      "http": {},
+      "expected": {
+        "provider_ids": ["unorouter"],
+        "needs_setup": false,
+        "questions_include": ["connect:omnirouter", "connect:openrouter"],
+        "questions_exclude": ["enable_env:unorouter", "connect:unorouter"]
+      }
+    },
+    {
+      "name": "openrouter_env_plus_local_ollama",
+      "env": {"OPENROUTER_API_KEY": "or-eval-dummy"},
+      "authenticated": true,
+      "http": {
+        "http://127.0.0.1:11434/api/tags": {
+          "models": [{"name": "llama3.2:3b", "size": 2100000000}]
+        }
+      },
+      "expected": {
+        "provider_ids": ["openrouter", "ollama"],
+        "needs_setup": false,
+        "questions_include": ["install_model:ollama", "connect:unorouter"],
+        "questions_exclude": ["enable_env:openrouter", "connect:openrouter"]
+      }
+    },
+    {
+      "name": "omnirouter_and_unorouter_env_keys",
+      "env": {
+        "OMNIROUTER_API_KEY": "sk-omni-eval-dummy",
+        "UNOROUTER_API_KEY": "sk-uno-eval-dummy"
+      },
+      "authenticated": true,
+      "http": {},
+      "expected": {
+        "provider_ids": ["omnirouter", "unorouter"],
+        "needs_setup": false,
+        "questions_include": ["connect:openrouter"],
+        "questions_exclude": ["connect:omnirouter", "connect:unorouter"]
+      }
+    },
+    {
+      "name": "custom_local_openai_endpoint_env",
+      "env": {
+        "PVSE_LLM_BASE_URL": "http://127.0.0.1:9000/v1",
+        "PVSE_LLM_MODEL": "my-local-model"
+      },
+      "authenticated": false,
+      "http": {
+        "http://127.0.0.1:9000/v1/models": {"data": [{"id": "my-local-model"}]}
+      },
+      "expected": {
+        "provider_ids": ["custom"],
+        "needs_setup": false,
+        "questions_include": ["install_runtime:ollama"],
+        "questions_exclude": []
+      }
+    },
+    {
+      "name": "saved_local_connection_stays_active_offline",
+      "env": {},
+      "authenticated": false,
+      "saved_connection": {
+        "provider": "llamacpp",
+        "label": "llama.cpp server",
+        "base_url": "http://127.0.0.1:8089/v1",
+        "model": "qwen2.5-3b",
+        "api_key": "local",
+        "local_consent": true
+      },
+      "http": {},
+      "expected": {
+        "provider_ids": ["llamacpp"],
+        "needs_setup": false,
+        "questions_include": ["install_runtime:ollama"],
+        "questions_exclude": ["use_local:llamacpp:qwen2.5-3b"]
+      }
+    },
+    {
+      "name": "running_download_hides_install_question",
+      "env": {},
+      "authenticated": false,
+      "http": {
+        "http://127.0.0.1:11434/api/tags": {
+          "models": [{"name": "qwen2.5:3b", "size": 2000000000}]
+        }
+      },
+      "installs": [
+        {
+          "id": "evalinstall",
+          "runtime": "ollama",
+          "model": "qwen2.5:7b",
+          "status": "running",
+          "started_at": "2026-12-25T00:00:00+00:00",
+          "finished_at": null,
+          "returncode": null,
+          "output_tail": ""
+        }
+      ],
+      "expected": {
+        "provider_ids": ["ollama"],
+        "needs_setup": false,
+        "questions_include": ["connect:unorouter"],
+        "questions_exclude": ["install_model:ollama"]
+      }
+    },
+    {
+      "name": "ollama_host_from_standard_env",
+      "env": {"OLLAMA_HOST": "127.0.0.1:11600"},
+      "authenticated": false,
+      "http": {
+        "http://127.0.0.1:11600/api/tags": {
+          "models": [{"name": "llama3.2:3b", "size": 2100000000}]
+        }
+      },
+      "expected": {
+        "provider_ids": ["ollama"],
+        "needs_setup": false,
+        "questions_include": ["install_model:ollama"],
+        "questions_exclude": ["install_runtime:ollama"]
+      }
+    },
+    {
+      "name": "unorouter_key_alias_authenticated",
+      "env": {"UNOROUTER_KEY": "uno-alias-eval-dummy"},
+      "authenticated": true,
+      "http": {},
+      "expected": {
+        "provider_ids": ["unorouter"],
+        "needs_setup": false,
+        "questions_include": ["connect:omnirouter"],
+        "questions_exclude": ["connect:unorouter", "enable_env:unorouter"]
+      }
+    },
+    {
+      "name": "omnirouter_env_with_studio_model_override",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "authenticated": true,
+      "http": {},
+      "model_overrides": {"omnirouter": "XenApi/deepseek/deepseek-v4.1-flash"},
+      "expected": {
+        "provider_ids": ["omnirouter"],
+        "needs_setup": false,
+        "provider_models": {"omnirouter": "XenApi/deepseek/deepseek-v4.1-flash"},
+        "questions_exclude": ["connect:omnirouter", "enable_env:omnirouter"]
+      }
+    },
+    {
+      "name": "openrouter_env_with_free_model_override",
+      "env": {"OPENROUTER_API_KEY": "or-eval-dummy"},
+      "authenticated": true,
+      "http": {},
+      "model_overrides": {"openrouter": "deepseek/deepseek-chat-v3-0324:free"},
+      "expected": {
+        "provider_ids": ["openrouter"],
+        "needs_setup": false,
+        "provider_models": {"openrouter": "deepseek/deepseek-chat-v3-0324:free"},
+        "questions_exclude": ["connect:openrouter", "enable_env:openrouter"]
+      }
+    },
+    {
+      "name": "saved_local_connection_with_studio_model_override",
+      "env": {},
+      "authenticated": false,
+      "saved_connection": {
+        "provider": "llamacpp",
+        "label": "llama.cpp server",
+        "base_url": "http://127.0.0.1:8089/v1",
+        "model": "qwen2.5-3b",
+        "api_key": "local",
+        "local_consent": true
+      },
+      "http": {},
+      "model_overrides": {"llamacpp": "qwen3-8b"},
+      "expected": {
+        "provider_ids": ["llamacpp"],
+        "needs_setup": false,
+        "provider_models": {"llamacpp": "qwen3-8b"},
+        "questions_exclude": ["use_local:llamacpp:qwen3-8b", "use_local:llamacpp:qwen2.5-3b"]
+      }
+    },
+    {
+      "name": "omnirouter_paid_question_uses_live_default_model",
+      "env": {},
+      "authenticated": true,
+      "http": {},
+      "expected": {
+        "provider_ids": [],
+        "needs_setup": true,
+        "questions_include": ["connect:omnirouter", "connect:unorouter"],
+        "question_models": {"connect:omnirouter": "openai/gpt-6-luna"}
+      }
+    },
+    {
+      "name": "omnirouter_env_active_uses_live_default_model",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "authenticated": true,
+      "http": {},
+      "expected": {
+        "provider_ids": ["omnirouter"],
+        "needs_setup": false,
+        "provider_models": {"omnirouter": "openai/gpt-6-luna"},
+        "questions_exclude": ["connect:omnirouter", "enable_env:omnirouter"]
+      }
+    },
+    {
+      "name": "omnirouter_env_key_loopback_owner",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "authenticated": true,
+      "http": {},
+      "expected": {
+        "provider_ids": ["omnirouter"],
+        "needs_setup": false,
+        "questions_include": ["connect:unorouter"],
+        "questions_exclude": ["connect:omnirouter", "enable_env:omnirouter"]
+      }
+    },
+    {
+      "name": "omnirouter_key_alias_loopback_owner",
+      "env": {"OMNIROUTER_KEY": "sk-omni-eval-dummy"},
+      "authenticated": true,
+      "http": {},
+      "expected": {
+        "provider_ids": ["omnirouter"],
+        "needs_setup": false,
+        "questions_include": ["connect:unorouter"],
+        "questions_exclude": ["connect:omnirouter", "enable_env:omnirouter"]
+      }
+    },
+    {
+      "name": "omnirouter_env_key_untrusted_caller_needs_one_tap",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "authenticated": false,
+      "http": {},
+      "expected": {
+        "provider_ids": [],
+        "needs_setup": true,
+        "questions_include": ["enable_env:omnirouter", "connect:unorouter"],
+        "questions_exclude": ["connect:omnirouter"]
+      }
+    },
+    {
+      "name": "model_file_on_disk_without_runtime",
+      "env": {},
+      "authenticated": false,
+      "http": {},
+      "model_files": [
+        {"name": "qwen2.5-7b-instruct-q4_k_m.gguf", "path": "/models/qwen.gguf", "size_bytes": 4700000000, "format": "gguf"}
+      ],
+      "expected": {
+        "provider_ids": [],
+        "needs_setup": true,
+        "model_files": ["qwen2.5-7b-instruct-q4_k_m.gguf"],
+        "questions_include": ["install_runtime:ollama"],
+        "questions_exclude": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+name: generated-pipeline
+stages:
+- name: parse_script
+  plugin: script_parser
+- name: render
+  plugin: renderer_dispatcher
+triggers:
+- type: manual
+version: '1.0'

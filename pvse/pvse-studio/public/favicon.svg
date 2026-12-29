@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="pvse-icon-title pvse-icon-desc">
+  <title id="pvse-icon-title">PVSE Studio</title>
+  <desc id="pvse-icon-desc">A serif P cut into three stacked film frames on warm paper, with one golden yellow station tick on the active frame.</desc>
+  <defs>
+    <clipPath id="pvse-frame-1"><rect x="68" y="76" width="376" height="96" rx="12"/></clipPath>
+    <clipPath id="pvse-frame-2"><rect x="68" y="208" width="376" height="96" rx="12"/></clipPath>
+    <clipPath id="pvse-frame-3"><rect x="68" y="340" width="376" height="96" rx="12"/></clipPath>
+    <path id="pvse-monogram" fill-rule="evenodd" d="M 138 82 L 278 82 C 350 82 392 122 392 181 C 392 241 348 282 274 282 L 194 282 L 194 400 L 234 400 L 234 428 L 104 428 L 104 400 L 138 400 Z M 194 130 L 194 234 L 260 234 C 306 234 330 213 330 182 C 330 149 306 130 262 130 Z"/>
+  </defs>
+
+  <!-- warm paper tile with a quiet ink edge so it holds on light desktops and dark taskbars -->
+  <rect x="24" y="24" width="464" height="464" rx="56" fill="#F6F1E7" stroke="#1B1A17" stroke-opacity="0.22" stroke-width="8"/>
+
+  <!-- monogram cut into the three stacked frames -->
+  <g fill="#1B1A17">
+    <use href="#pvse-monogram" clip-path="url(#pvse-frame-1)"/>
+    <use href="#pvse-monogram" clip-path="url(#pvse-frame-2)"/>
+    <use href="#pvse-monogram" clip-path="url(#pvse-frame-3)"/>
+  </g>
+
+  <!-- three film frames, heavier for 16-32 px -->
+  <g fill="none" stroke="#1B1A17" stroke-width="20">
+    <rect x="62" y="70" width="388" height="108" rx="18"/>
+    <rect x="62" y="202" width="388" height="108" rx="18"/>
+    <rect x="62" y="334" width="388" height="108" rx="18"/>
+  </g>
+
+  <!-- one golden yellow station tick marking the active frame -->
+  <rect x="426" y="212" width="42" height="88" rx="12" fill="#EAB308"/>
+</svg>

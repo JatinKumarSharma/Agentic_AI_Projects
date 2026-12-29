@@ -1,0 +1,260 @@
+{
+  "id": "run",
+  "character": "ravi-the-builder",
+  "fps": 24,
+  "duration": 1.0,
+  "loop": true,
+  "tracks": [
+    {
+      "bone": "l_thigh",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            46.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.5,
+          "value": [
+            -46.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            46.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "r_thigh",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            -46.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.5,
+          "value": [
+            46.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            -46.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "l_shin",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            -10.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.5,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            -10.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "r_shin",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.5,
+          "value": [
+            -10.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "l_upper_arm",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.5,
+          "value": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "r_upper_arm",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.5,
+          "value": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "root",
+      "path": "position",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.25,
+          "value": [
+            0.0,
+            0.05,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.5,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.75,
+          "value": [
+            0.0,
+            0.05,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    }
+  ],
+  "name": "run",
+  "preset": "run"
+}

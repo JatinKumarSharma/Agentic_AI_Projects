@@ -1,0 +1,98 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+env/
+venv/
+.ENV/
+env.bak/
+venv.bak/
+
+# UV
+uv.lock
+
+# Node.js
+renderer/node_modules/
+renderer/package-lock.json
+renderer/.next/
+renderer/out/
+renderer/dist/
+renderer/.remotion/
+renderer/.cache/
+renderer/*.tmp
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Thumbs
+Thumbs.db
+
+# Testing
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+coverage/
+*.cover
+
+# Alembic
+alembic.ini
+
+# Local data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Desktop packaging payloads
+.bundle-cache/
+pvse-studio/bundle/
+pvse-studio/release/win-unpacked/
+pvse-studio/release/linux-unpacked/
+pvse-studio/release/builder-debug.yml
+pvse-studio/installer/branding/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Source folder named "models" (the monorepo root ignores model-weight folders named models/)
+!pvse-studio/src/renderer/components/models/

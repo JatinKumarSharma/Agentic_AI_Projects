@@ -1,0 +1,12 @@
+export { InputProcessorAgent } from './input-processor/InputProcessorAgent';
+export { ScreenwriterAgent } from './screenwriter/ScreenwriterAgent';
+export { DirectorAgent } from './director/DirectorAgent';
+export { CharacterDesignerAgent } from './character-designer/CharacterDesignerAgent';
+export { EnvironmentDesignerAgent } from './environment-designer/EnvironmentDesignerAgent';
+export { AnimationPlannerAgent } from './animation-planner/AnimationPlannerAgent';
+export { StoryboardArtistAgent } from './storyboard-artist/StoryboardArtistAgent';
+export { AudioRecordingAgent } from './audio-recording/AudioRecordingAgent';
+export { AudioProcessingAgent } from './audio-processing/AudioProcessingAgent';
+export { EditorAgent } from './editor/EditorAgent';
+export { EffectsAgent } from './effects/EffectsAgent';
+export { ProducerAgent } from './producer/ProducerAgent';

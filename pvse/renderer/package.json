@@ -1,0 +1,24 @@
+{
+  "name": "@pvse/renderer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion renderer package for PVSE",
+  "scripts": {
+    "build": "tsc",
+    "dev": "remotion dev",
+    "render": "remotion render",
+    "start": "remotion dev",
+    "worker": "node dist/render-worker.js"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@remotion/renderer": "^4.0.0",
+    "@types/react": "^18.2.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

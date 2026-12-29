@@ -1,0 +1,1 @@
+"""Remotion renderer adapter implementation."""

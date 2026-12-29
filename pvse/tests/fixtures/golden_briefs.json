@@ -1,0 +1,362 @@
+{
+  "vector": [
+    {
+      "id": "vec-01",
+      "idea": "A rooftop solar water heater warms a family's bathwater using only sunlight and copper pipes.",
+      "duration_seconds": 20
+    },
+    {
+      "id": "vec-02",
+      "idea": "Rainwater collected from a sloping roof passes through a gravel filter and refills a dry garden pond.",
+      "duration_seconds": 30
+    },
+    {
+      "id": "vec-03",
+      "idea": "Microbes in a clay pot turn kitchen scraps into compost that feeds next season's tomato plants.",
+      "duration_seconds": 15
+    },
+    {
+      "id": "vec-04",
+      "idea": "How tides follow the moon and sweep most coastlines twice a day.",
+      "duration_seconds": 20
+    },
+    {
+      "id": "vec-05",
+      "idea": "A bicycle dynamo spins a small magnet to light a headlamp whenever the wheels turn.",
+      "duration_seconds": 20
+    },
+    {
+      "id": "vec-06",
+      "idea": "Mountains squeeze moist ocean air upward until clouds cool and release rain over the forest.",
+      "duration_seconds": 24
+    },
+    {
+      "id": "vec-07",
+      "idea": "A clay olla buried in soil slowly weeps water to the roots of thirsty plants.",
+      "duration_seconds": 15
+    },
+    {
+      "id": "vec-08",
+      "idea": "Honeybees waggle a figure eight dance that tells the hive exactly where flowers grow.",
+      "duration_seconds": 20
+    },
+    {
+      "id": "vec-09",
+      "idea": "A counterweight trebuchet stores energy in a falling stone and flings it across the field.",
+      "duration_seconds": 24
+    },
+    {
+      "id": "vec-10",
+      "idea": "Glaciers grind valleys slowly as ice slides over bedrock under its own weight.",
+      "duration_seconds": 24
+    },
+    {
+      "id": "vec-11",
+      "idea": "Fireflies flash in rhythm to find a mate and answer only their own species.",
+      "duration_seconds": 15
+    },
+    {
+      "id": "vec-12",
+      "idea": "A simple water filter layers sand charcoal and gravel to clean muddy stream water.",
+      "duration_seconds": 20
+    },
+    {
+      "id": "vec-13",
+      "idea": "Warm air rises inside a tall chimney and pulls fresh air through the cool house below.",
+      "duration_seconds": 24
+    },
+    {
+      "id": "vec-14",
+      "idea": "A handful of seaweed becomes a soft gel that feeds soil and holds moisture in dry farms.",
+      "duration_seconds": 30
+    },
+    {
+      "id": "vec-15",
+      "idea": "Bats map a dark cave by listening to echoes that bounce back from stone walls.",
+      "duration_seconds": 20
+    },
+    {
+      "id": "vec-16",
+      "idea": "A simple pulley lets one person lift a heavy sack of grain up to the loft.",
+      "duration_seconds": 15
+    },
+    {
+      "id": "vec-17",
+      "idea": "Earthworms tunnel through soil and leave air pockets and rich castings behind them.",
+      "duration_seconds": 20
+    },
+    {
+      "id": "vec-18",
+      "idea": "A river delta forms where slow water drops its sand into branching channels by the sea.",
+      "duration_seconds": 24
+    },
+    {
+      "id": "vec-19",
+      "idea": "Salt water freezes first as pure ice while the brine beneath grows colder and saltier.",
+      "duration_seconds": 24
+    },
+    {
+      "id": "vec-20",
+      "idea": "A wind turbine's spinning blades turn a generator that feeds power into homes nearby.",
+      "duration_seconds": 30
+    },
+    {
+      "id": "vec-21",
+      "idea": "Seedlings bend toward a window because light sensors on one side stretch the stem.",
+      "duration_seconds": 15
+    },
+    {
+      "id": "vec-22",
+      "idea": "A mud brick dries in the sun and hardens into a cool wall for the village.",
+      "duration_seconds": 20
+    },
+    {
+      "id": "vec-23",
+      "idea": "A frugal cook keeps a pot warm inside a straw basket and finishes dinner with no flame.",
+      "duration_seconds": 24
+    },
+    {
+      "id": "vec-24",
+      "idea": "Petrels fly long arcs above the ocean without flapping by riding rising air off waves.",
+      "duration_seconds": 24
+    },
+    {
+      "id": "vec-25",
+      "idea": "A tidal mill traps the rising sea behind a gate and releases it through a wooden wheel.",
+      "duration_seconds": 30
+    }
+  ],
+  "building": [
+    {
+      "id": "bld-01",
+      "plot_width_m": 12,
+      "plot_depth_m": 10,
+      "floors": 1,
+      "floor_height_m": 3.0,
+      "structure": "load_bearing",
+      "finish": "plain",
+      "duration_seconds": 10
+    },
+    {
+      "id": "bld-02",
+      "plot_width_m": 12,
+      "plot_depth_m": 12,
+      "floors": 2,
+      "floor_height_m": 3.2,
+      "structure": "rcc_frame",
+      "finish": "plaster",
+      "duration_seconds": 18
+    },
+    {
+      "id": "bld-03",
+      "plot_width_m": 15,
+      "plot_depth_m": 12,
+      "floors": 3,
+      "floor_height_m": 3.1,
+      "structure": "rcc_frame",
+      "finish": "paint",
+      "duration_seconds": 24
+    },
+    {
+      "id": "bld-04",
+      "plot_width_m": 18,
+      "plot_depth_m": 14,
+      "floors": 4,
+      "floor_height_m": 3.2,
+      "structure": "rcc_frame",
+      "finish": "tile",
+      "duration_seconds": 30
+    },
+    {
+      "id": "bld-05",
+      "plot_width_m": 20,
+      "plot_depth_m": 18,
+      "floors": 5,
+      "floor_height_m": 3.0,
+      "structure": "steel_frame",
+      "finish": "plaster",
+      "duration_seconds": 36
+    },
+    {
+      "id": "bld-06",
+      "plot_width_m": 9,
+      "plot_depth_m": 11,
+      "floors": 2,
+      "floor_height_m": 2.8,
+      "structure": "load_bearing",
+      "finish": "paint",
+      "duration_seconds": 16
+    },
+    {
+      "id": "bld-07",
+      "plot_width_m": 14,
+      "plot_depth_m": 9,
+      "floors": 3,
+      "floor_height_m": 3.4,
+      "structure": "rcc_frame",
+      "finish": "plain",
+      "duration_seconds": 20
+    },
+    {
+      "id": "bld-08",
+      "plot_width_m": 16,
+      "plot_depth_m": 16,
+      "floors": 2,
+      "floor_height_m": 3.0,
+      "structure": "steel_frame",
+      "finish": "tile",
+      "palette": "dusk",
+      "xray": true,
+      "ghost": true,
+      "duration_seconds": 22
+    },
+    {
+      "id": "bld-09",
+      "plot_width_m": 10,
+      "plot_depth_m": 15,
+      "floors": 4,
+      "floor_height_m": 3.2,
+      "structure": "rcc_frame",
+      "finish": "paint",
+      "workers": 6,
+      "facing": "E",
+      "sun_time": "afternoon",
+      "duration_seconds": 26
+    },
+    {
+      "id": "bld-10",
+      "plot_width_m": 22,
+      "plot_depth_m": 16,
+      "floors": 3,
+      "floor_height_m": 3.5,
+      "structure": "rcc_frame",
+      "finish": "plaster",
+      "palette": "blueprint",
+      "facing": "W",
+      "sun_time": "evening",
+      "duration_seconds": 24
+    }
+  ],
+  "character": [
+    {
+      "id": "chr-01",
+      "name": "Mira",
+      "height_m": 1.68,
+      "skin_color": "#e0ac69",
+      "shirt_color": "#3b6ea5",
+      "pants_color": "#2d3a4a",
+      "hair_color": "#2b1d14",
+      "animation": "idle",
+      "view": "three_quarter",
+      "duration_seconds": 4
+    },
+    {
+      "id": "chr-02",
+      "name": "Tariq",
+      "height_m": 1.82,
+      "skin_color": "#c68642",
+      "shirt_color": "#c8452b",
+      "pants_color": "#1f2933",
+      "hair_color": "#111111",
+      "animation": "wave",
+      "view": "front",
+      "duration_seconds": 4
+    },
+    {
+      "id": "chr-03",
+      "name": "Lena",
+      "height_m": 1.62,
+      "skin_color": "#f1c27d",
+      "shirt_color": "#2f855a",
+      "pants_color": "#4a5568",
+      "hair_color": "#6b3f1d",
+      "animation": "walk",
+      "view": "side",
+      "duration_seconds": 5
+    },
+    {
+      "id": "chr-04",
+      "name": "Kofi",
+      "height_m": 1.78,
+      "skin_color": "#8d5524",
+      "shirt_color": "#f6e05e",
+      "pants_color": "#2b2b2b",
+      "hair_color": "#0f0f0f",
+      "animation": "idle",
+      "view": "three_quarter",
+      "duration_seconds": 4
+    },
+    {
+      "id": "chr-05",
+      "name": "Sara",
+      "height_m": 1.58,
+      "skin_color": "#f5d0b0",
+      "shirt_color": "#805ad5",
+      "pants_color": "#1a202c",
+      "hair_color": "#b7791f",
+      "animation": "wave",
+      "view": "three_quarter",
+      "duration_seconds": 4
+    },
+    {
+      "id": "chr-06",
+      "name": "Ravi",
+      "height_m": 1.74,
+      "skin_color": "#a86b3c",
+      "shirt_color": "#38a169",
+      "pants_color": "#2d3748",
+      "hair_color": "#1a1a1a",
+      "animation": "walk",
+      "view": "three_quarter",
+      "duration_seconds": 6
+    },
+    {
+      "id": "chr-07",
+      "name": "Aiko",
+      "height_m": 1.6,
+      "skin_color": "#f0c8a0",
+      "shirt_color": "#d53f8c",
+      "pants_color": "#232b3a",
+      "hair_color": "#151515",
+      "animation": "idle",
+      "view": "front",
+      "duration_seconds": 4
+    },
+    {
+      "id": "chr-08",
+      "name": "Omar",
+      "height_m": 1.86,
+      "skin_color": "#7a4a2a",
+      "shirt_color": "#dd6b20",
+      "pants_color": "#171923",
+      "hair_color": "#0a0a0a",
+      "animation": "wave",
+      "view": "side",
+      "duration_seconds": 5
+    },
+    {
+      "id": "chr-09",
+      "name": "Nora",
+      "height_m": 1.7,
+      "skin_color": "#ffdbac",
+      "shirt_color": "#319795",
+      "pants_color": "#3b3b4a",
+      "hair_color": "#8b5a2b",
+      "animation": "walk",
+      "view": "front",
+      "duration_seconds": 5
+    },
+    {
+      "id": "chr-10",
+      "name": "Dev",
+      "height_m": 1.76,
+      "skin_color": "#b56c3a",
+      "shirt_color": "#e2e8f0",
+      "pants_color": "#1a365d",
+      "hair_color": "#211a12",
+      "animation": "idle",
+      "view": "three_quarter",
+      "duration_seconds": 4
+    }
+  ]
+}

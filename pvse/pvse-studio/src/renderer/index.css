@@ -1,0 +1,95 @@
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Assembly Line Mark: warm paper #F6F1E7, ink #1B1A17, golden yellow #EAB308 */
+    --background: 40 45% 94%;
+    --foreground: 45 8% 10%;
+    --card: 42 54% 97%;
+    --card-foreground: 45 8% 10%;
+    --popover: 42 54% 97%;
+    --popover-foreground: 45 8% 10%;
+    --primary: 45 93% 47%;
+    --primary-foreground: 45 20% 6%;
+    --secondary: 40 26% 87%;
+    --secondary-foreground: 45 8% 12%;
+    --muted: 40 26% 88%;
+    --muted-foreground: 40 8% 32%;
+    --accent: 40 26% 88%;
+    --accent-foreground: 45 8% 12%;
+    --destructive: 38 92% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 18% 81%;
+    --input: 40 18% 77%;
+    --ring: 45 93% 47%;
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    --background: 45 8% 7%;
+    --foreground: 40 45% 94%;
+    --card: 45 8% 10%;
+    --card-foreground: 40 45% 94%;
+    --popover: 45 8% 10%;
+    --popover-foreground: 40 45% 94%;
+    --primary: 45 93% 55%;
+    --primary-foreground: 45 20% 6%;
+    --secondary: 45 8% 14%;
+    --secondary-foreground: 40 30% 90%;
+    --muted: 45 8% 14%;
+    --muted-foreground: 40 12% 68%;
+    --accent: 45 8% 15%;
+    --accent-foreground: 40 30% 92%;
+    --destructive: 43 96% 56%;
+    --destructive-foreground: 45 20% 6%;
+    --border: 45 8% 18%;
+    --input: 45 8% 22%;
+    --ring: 45 93% 55%;
+    --radius: 0.375rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  select option,
+  select optgroup {
+    background-color: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+  }
+  select optgroup {
+    color: hsl(var(--muted-foreground));
+    font-weight: 600;
+  }
+  select option:checked {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--locale-font, 'Segoe UI', 'Noto Sans', sans-serif);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  html.dark body {
+    background-image:
+      radial-gradient(1100px 560px at 12% -12%, hsl(45 93% 55% / 0.10), transparent 62%),
+      radial-gradient(900px 520px at 100% 0%, hsl(40 45% 94% / 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  }
+}

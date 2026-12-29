@@ -1,0 +1,4 @@
+name: my_story
+profile: preview
+renderer: remotion
+style_preset: clean_vector

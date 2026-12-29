@@ -1,0 +1,1317 @@
+{
+  "id": "ravi-the-builder",
+  "name": "Ravi the Builder",
+  "units": "meters",
+  "height": 1.8,
+  "parts": [
+    {
+      "id": "pelvis",
+      "primitive": "capsule",
+      "bone": "pelvis",
+      "size": {
+        "radius": 0.15,
+        "length": 0.12
+      },
+      "position": [
+        0.0,
+        0.98,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "pants",
+      "blend": 0.0
+    },
+    {
+      "id": "torso",
+      "primitive": "capsule",
+      "bone": "spine",
+      "size": {
+        "radius": 0.17,
+        "length": 0.28
+      },
+      "position": [
+        0.0,
+        1.22,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "shirt",
+      "blend": 0.0
+    },
+    {
+      "id": "chest",
+      "primitive": "ellipsoid",
+      "bone": "chest",
+      "size": {
+        "rx": 0.2,
+        "ry": 0.13,
+        "rz": 0.12
+      },
+      "position": [
+        0.0,
+        1.42,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "shirt",
+      "blend": 0.0
+    },
+    {
+      "id": "neck",
+      "primitive": "cylinder",
+      "bone": "neck",
+      "size": {
+        "radius": 0.055,
+        "height": 0.12
+      },
+      "position": [
+        0.0,
+        1.55,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "skin",
+      "blend": 0.0
+    },
+    {
+      "id": "head",
+      "primitive": "ellipsoid",
+      "bone": "head",
+      "size": {
+        "rx": 0.105,
+        "ry": 0.13,
+        "rz": 0.115
+      },
+      "position": [
+        0.0,
+        1.68,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "skin",
+      "blend": 0.0
+    },
+    {
+      "id": "hair",
+      "primitive": "ellipsoid",
+      "bone": "head",
+      "size": {
+        "rx": 0.11,
+        "ry": 0.075,
+        "rz": 0.12
+      },
+      "position": [
+        0.0,
+        1.755,
+        -0.01
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "hair",
+      "blend": 0.0
+    },
+    {
+      "id": "nose",
+      "primitive": "cone",
+      "bone": "head",
+      "size": {
+        "radius": 0.015,
+        "height": 0.05
+      },
+      "position": [
+        0.0,
+        1.66,
+        0.11
+      ],
+      "rotation": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "material": "skin",
+      "blend": 0.0
+    },
+    {
+      "id": "eye_l",
+      "primitive": "sphere",
+      "bone": "head",
+      "size": {
+        "radius": 0.02
+      },
+      "position": [
+        0.04,
+        1.7,
+        0.1
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "eye",
+      "blend": 0.0
+    },
+    {
+      "id": "eye_r",
+      "primitive": "sphere",
+      "bone": "head",
+      "size": {
+        "radius": 0.02
+      },
+      "position": [
+        -0.04,
+        1.7,
+        0.1
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "eye",
+      "blend": 0.0
+    },
+    {
+      "id": "l_upper_arm",
+      "primitive": "capsule",
+      "bone": "l_upper_arm",
+      "size": {
+        "radius": 0.05,
+        "length": 0.22
+      },
+      "position": [
+        0.24,
+        1.295,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        15.4
+      ],
+      "material": "shirt",
+      "blend": 0.3
+    },
+    {
+      "id": "r_upper_arm",
+      "primitive": "capsule",
+      "bone": "r_upper_arm",
+      "size": {
+        "radius": 0.05,
+        "length": 0.22
+      },
+      "position": [
+        -0.24,
+        1.295,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -15.4
+      ],
+      "material": "shirt",
+      "blend": 0.3
+    },
+    {
+      "id": "l_forearm",
+      "primitive": "capsule",
+      "bone": "l_forearm",
+      "size": {
+        "radius": 0.04,
+        "length": 0.2
+      },
+      "position": [
+        0.3,
+        1.015,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        8.4
+      ],
+      "material": "skin",
+      "blend": 0.0
+    },
+    {
+      "id": "r_forearm",
+      "primitive": "capsule",
+      "bone": "r_forearm",
+      "size": {
+        "radius": 0.04,
+        "length": 0.2
+      },
+      "position": [
+        -0.3,
+        1.015,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -8.4
+      ],
+      "material": "skin",
+      "blend": 0.0
+    },
+    {
+      "id": "l_hand",
+      "primitive": "ellipsoid",
+      "bone": "l_hand",
+      "size": {
+        "rx": 0.045,
+        "ry": 0.065,
+        "rz": 0.03
+      },
+      "position": [
+        0.33,
+        0.82,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        9.5
+      ],
+      "material": "skin",
+      "blend": 0.0
+    },
+    {
+      "id": "r_hand",
+      "primitive": "ellipsoid",
+      "bone": "r_hand",
+      "size": {
+        "rx": 0.045,
+        "ry": 0.065,
+        "rz": 0.03
+      },
+      "position": [
+        -0.33,
+        0.82,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -9.5
+      ],
+      "material": "skin",
+      "blend": 0.0
+    },
+    {
+      "id": "l_thigh",
+      "primitive": "capsule",
+      "bone": "l_thigh",
+      "size": {
+        "radius": 0.075,
+        "length": 0.28
+      },
+      "position": [
+        0.105,
+        0.735,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "pants",
+      "blend": 0.2
+    },
+    {
+      "id": "r_thigh",
+      "primitive": "capsule",
+      "bone": "r_thigh",
+      "size": {
+        "radius": 0.075,
+        "length": 0.28
+      },
+      "position": [
+        -0.105,
+        0.735,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "pants",
+      "blend": 0.2
+    },
+    {
+      "id": "l_shin",
+      "primitive": "capsule",
+      "bone": "l_shin",
+      "size": {
+        "radius": 0.055,
+        "length": 0.3
+      },
+      "position": [
+        0.11,
+        0.31,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "pants",
+      "blend": 0.0
+    },
+    {
+      "id": "r_shin",
+      "primitive": "capsule",
+      "bone": "r_shin",
+      "size": {
+        "radius": 0.055,
+        "length": 0.3
+      },
+      "position": [
+        -0.11,
+        0.31,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "pants",
+      "blend": 0.0
+    },
+    {
+      "id": "l_foot",
+      "primitive": "box",
+      "bone": "l_foot",
+      "size": {
+        "sx": 0.09,
+        "sy": 0.07,
+        "sz": 0.22
+      },
+      "position": [
+        0.11,
+        0.04,
+        0.05
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "shoe",
+      "blend": 0.0
+    },
+    {
+      "id": "r_foot",
+      "primitive": "box",
+      "bone": "r_foot",
+      "size": {
+        "sx": 0.09,
+        "sy": 0.07,
+        "sz": 0.22
+      },
+      "position": [
+        -0.11,
+        0.04,
+        0.05
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "material": "shoe",
+      "blend": 0.0
+    },
+    {
+      "id": "hard_hat_dome",
+      "primitive": "ellipsoid",
+      "bone": "head",
+      "size": {
+        "rx": 0.128,
+        "ry": 0.078,
+        "rz": 0.138
+      },
+      "position": [
+        0,
+        1.805,
+        -0.005
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "hat",
+      "blend": 0.0
+    },
+    {
+      "id": "hard_hat_brim",
+      "primitive": "cylinder",
+      "bone": "head",
+      "size": {
+        "radius": 0.158,
+        "height": 0.02
+      },
+      "position": [
+        0,
+        1.765,
+        0.035
+      ],
+      "rotation": [
+        0.09,
+        0,
+        0
+      ],
+      "material": "hat_brim",
+      "blend": 0.0
+    },
+    {
+      "id": "hard_hat_ridge",
+      "primitive": "box",
+      "bone": "head",
+      "size": {
+        "sx": 0.032,
+        "sy": 0.028,
+        "sz": 0.27
+      },
+      "position": [
+        0,
+        1.876,
+        -0.005
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "hat_brim",
+      "blend": 0.0
+    },
+    {
+      "id": "vest_body",
+      "primitive": "capsule",
+      "bone": "spine",
+      "size": {
+        "radius": 0.186,
+        "length": 0.3
+      },
+      "position": [
+        0,
+        1.22,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "vest",
+      "blend": 0.0
+    },
+    {
+      "id": "vest_chest",
+      "primitive": "ellipsoid",
+      "bone": "chest",
+      "size": {
+        "rx": 0.218,
+        "ry": 0.148,
+        "rz": 0.138
+      },
+      "position": [
+        0,
+        1.42,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "vest",
+      "blend": 0.0
+    },
+    {
+      "id": "vest_band_low",
+      "primitive": "cylinder",
+      "bone": "spine",
+      "size": {
+        "radius": 0.189,
+        "height": 0.035
+      },
+      "position": [
+        0,
+        1.145,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "stripe",
+      "blend": 0.0
+    },
+    {
+      "id": "vest_band_high",
+      "primitive": "cylinder",
+      "bone": "spine",
+      "size": {
+        "radius": 0.189,
+        "height": 0.035
+      },
+      "position": [
+        0,
+        1.295,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "stripe",
+      "blend": 0.0
+    },
+    {
+      "id": "vest_strap_l",
+      "primitive": "box",
+      "bone": "chest",
+      "size": {
+        "sx": 0.042,
+        "sy": 0.19,
+        "sz": 0.02
+      },
+      "position": [
+        0.095,
+        1.44,
+        0.124
+      ],
+      "rotation": [
+        0.22,
+        0.35,
+        0
+      ],
+      "material": "stripe",
+      "blend": 0.0
+    },
+    {
+      "id": "vest_strap_r",
+      "primitive": "box",
+      "bone": "chest",
+      "size": {
+        "sx": 0.042,
+        "sy": 0.19,
+        "sz": 0.02
+      },
+      "position": [
+        -0.095,
+        1.44,
+        0.124
+      ],
+      "rotation": [
+        0.22,
+        -0.35,
+        0
+      ],
+      "material": "stripe",
+      "blend": 0.0
+    },
+    {
+      "id": "tool_belt",
+      "primitive": "cylinder",
+      "bone": "pelvis",
+      "size": {
+        "radius": 0.176,
+        "height": 0.058
+      },
+      "position": [
+        0,
+        1.02,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "belt",
+      "blend": 0.0
+    },
+    {
+      "id": "belt_buckle",
+      "primitive": "box",
+      "bone": "pelvis",
+      "size": {
+        "sx": 0.075,
+        "sy": 0.052,
+        "sz": 0.022
+      },
+      "position": [
+        0,
+        1.02,
+        0.172
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "buckle",
+      "blend": 0.0
+    },
+    {
+      "id": "tool_pouch_l",
+      "primitive": "box",
+      "bone": "pelvis",
+      "size": {
+        "sx": 0.065,
+        "sy": 0.125,
+        "sz": 0.1
+      },
+      "position": [
+        0.192,
+        0.945,
+        0.015
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "belt",
+      "blend": 0.0
+    },
+    {
+      "id": "tool_pouch_r",
+      "primitive": "box",
+      "bone": "pelvis",
+      "size": {
+        "sx": 0.065,
+        "sy": 0.125,
+        "sz": 0.1
+      },
+      "position": [
+        -0.192,
+        0.945,
+        0.015
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "belt",
+      "blend": 0.0
+    },
+    {
+      "id": "hammer_handle",
+      "primitive": "cylinder",
+      "bone": "pelvis",
+      "size": {
+        "radius": 0.016,
+        "height": 0.3
+      },
+      "position": [
+        0.205,
+        1.1,
+        0.07
+      ],
+      "rotation": [
+        0,
+        0,
+        0.16
+      ],
+      "material": "wood",
+      "blend": 0.0
+    },
+    {
+      "id": "hammer_head",
+      "primitive": "box",
+      "bone": "pelvis",
+      "size": {
+        "sx": 0.12,
+        "sy": 0.045,
+        "sz": 0.045
+      },
+      "position": [
+        0.24,
+        1.255,
+        0.07
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "steel",
+      "blend": 0.0
+    },
+    {
+      "id": "boot_l",
+      "primitive": "box",
+      "bone": "l_foot",
+      "size": {
+        "sx": 0.112,
+        "sy": 0.105,
+        "sz": 0.255
+      },
+      "position": [
+        0.11,
+        0.056,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "boot",
+      "blend": 0.0
+    },
+    {
+      "id": "boot_r",
+      "primitive": "box",
+      "bone": "r_foot",
+      "size": {
+        "sx": 0.112,
+        "sy": 0.105,
+        "sz": 0.255
+      },
+      "position": [
+        -0.11,
+        0.056,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "boot",
+      "blend": 0.0
+    },
+    {
+      "id": "glove_l",
+      "primitive": "ellipsoid",
+      "bone": "l_hand",
+      "size": {
+        "rx": 0.054,
+        "ry": 0.074,
+        "rz": 0.04
+      },
+      "position": [
+        0.33,
+        0.82,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "glove",
+      "blend": 0.0
+    },
+    {
+      "id": "glove_r",
+      "primitive": "ellipsoid",
+      "bone": "r_hand",
+      "size": {
+        "rx": 0.054,
+        "ry": 0.074,
+        "rz": 0.04
+      },
+      "position": [
+        -0.33,
+        0.82,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "glove",
+      "blend": 0.0
+    },
+    {
+      "id": "beard",
+      "primitive": "ellipsoid",
+      "bone": "head",
+      "size": {
+        "rx": 0.092,
+        "ry": 0.06,
+        "rz": 0.09
+      },
+      "position": [
+        0,
+        1.615,
+        0.035
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "material": "hair",
+      "blend": 0.0
+    }
+  ],
+  "skeleton": [
+    {
+      "name": "root",
+      "parent": null,
+      "head": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "head": [
+        0.0,
+        0.95,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        1.05,
+        0.0
+      ]
+    },
+    {
+      "name": "spine",
+      "parent": "pelvis",
+      "head": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        1.3,
+        0.0
+      ]
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "head": [
+        0.0,
+        1.3,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        1.5,
+        0.0
+      ]
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "head": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        1.6,
+        0.0
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "head": [
+        0.0,
+        1.6,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        1.8,
+        0.0
+      ]
+    },
+    {
+      "name": "l_upper_arm",
+      "parent": "chest",
+      "head": [
+        0.2,
+        1.44,
+        0.0
+      ],
+      "tail": [
+        0.28,
+        1.15,
+        0.0
+      ]
+    },
+    {
+      "name": "l_forearm",
+      "parent": "l_upper_arm",
+      "head": [
+        0.28,
+        1.15,
+        0.0
+      ],
+      "tail": [
+        0.32,
+        0.88,
+        0.0
+      ]
+    },
+    {
+      "name": "l_hand",
+      "parent": "l_forearm",
+      "head": [
+        0.32,
+        0.88,
+        0.0
+      ],
+      "tail": [
+        0.34,
+        0.76,
+        0.0
+      ]
+    },
+    {
+      "name": "r_upper_arm",
+      "parent": "chest",
+      "head": [
+        -0.2,
+        1.44,
+        0.0
+      ],
+      "tail": [
+        -0.28,
+        1.15,
+        0.0
+      ]
+    },
+    {
+      "name": "r_forearm",
+      "parent": "r_upper_arm",
+      "head": [
+        -0.28,
+        1.15,
+        0.0
+      ],
+      "tail": [
+        -0.32,
+        0.88,
+        0.0
+      ]
+    },
+    {
+      "name": "r_hand",
+      "parent": "r_forearm",
+      "head": [
+        -0.32,
+        0.88,
+        0.0
+      ],
+      "tail": [
+        -0.34,
+        0.76,
+        0.0
+      ]
+    },
+    {
+      "name": "l_thigh",
+      "parent": "pelvis",
+      "head": [
+        0.1,
+        0.95,
+        0.0
+      ],
+      "tail": [
+        0.11,
+        0.52,
+        0.0
+      ]
+    },
+    {
+      "name": "l_shin",
+      "parent": "l_thigh",
+      "head": [
+        0.11,
+        0.52,
+        0.0
+      ],
+      "tail": [
+        0.11,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "name": "l_foot",
+      "parent": "l_shin",
+      "head": [
+        0.11,
+        0.1,
+        0.0
+      ],
+      "tail": [
+        0.11,
+        0.02,
+        0.16
+      ]
+    },
+    {
+      "name": "r_thigh",
+      "parent": "pelvis",
+      "head": [
+        -0.1,
+        0.95,
+        0.0
+      ],
+      "tail": [
+        -0.11,
+        0.52,
+        0.0
+      ]
+    },
+    {
+      "name": "r_shin",
+      "parent": "r_thigh",
+      "head": [
+        -0.11,
+        0.52,
+        0.0
+      ],
+      "tail": [
+        -0.11,
+        0.1,
+        0.0
+      ]
+    },
+    {
+      "name": "r_foot",
+      "parent": "r_shin",
+      "head": [
+        -0.11,
+        0.1,
+        0.0
+      ],
+      "tail": [
+        -0.11,
+        0.02,
+        0.16
+      ]
+    }
+  ],
+  "materials": {
+    "skin": {
+      "color": "#e0ac69",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "shirt": {
+      "color": "#2c4a6e",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "pants": {
+      "color": "#3f4a36",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "shoe": {
+      "color": "#3b2a1c",
+      "roughness": 0.8,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "hair": {
+      "color": "#2b1d14",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "eye": {
+      "color": "#1b1b1f",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "hat": {
+      "color": "#f2b705",
+      "roughness": 0.45,
+      "metallic": 0.05,
+      "opacity": 1.0
+    },
+    "hat_brim": {
+      "color": "#d99a00",
+      "roughness": 0.5,
+      "metallic": 0.05,
+      "opacity": 1.0
+    },
+    "vest": {
+      "color": "#ff6a13",
+      "roughness": 0.7,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "stripe": {
+      "color": "#e8eef2",
+      "roughness": 0.3,
+      "metallic": 0.5,
+      "opacity": 1.0
+    },
+    "belt": {
+      "color": "#3a2a1c",
+      "roughness": 0.8,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "buckle": {
+      "color": "#c9ccd1",
+      "roughness": 0.3,
+      "metallic": 0.8,
+      "opacity": 1.0
+    },
+    "boot": {
+      "color": "#4a3220",
+      "roughness": 0.8,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "glove": {
+      "color": "#e0a800",
+      "roughness": 0.8,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "wood": {
+      "color": "#9c6b3c",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "opacity": 1.0
+    },
+    "steel": {
+      "color": "#8a9099",
+      "roughness": 0.35,
+      "metallic": 0.75,
+      "opacity": 1.0
+    }
+  },
+  "poses": {
+    "rest": {
+      "bones": {},
+      "root_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "arms_out": {
+      "bones": {
+        "l_upper_arm": [
+          0.0,
+          0.0,
+          75.0
+        ],
+        "r_upper_arm": [
+          0.0,
+          0.0,
+          -75.0
+        ]
+      },
+      "root_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "wave": {
+      "bones": {
+        "r_upper_arm": [
+          0.0,
+          0.0,
+          -150.0
+        ],
+        "r_forearm": [
+          0.0,
+          0.0,
+          -30.0
+        ]
+      },
+      "root_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "sit": {
+      "bones": {
+        "l_thigh": [
+          -85.0,
+          0.0,
+          0.0
+        ],
+        "r_thigh": [
+          -85.0,
+          0.0,
+          0.0
+        ],
+        "l_shin": [
+          85.0,
+          0.0,
+          0.0
+        ],
+        "r_shin": [
+          85.0,
+          0.0,
+          0.0
+        ]
+      },
+      "root_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

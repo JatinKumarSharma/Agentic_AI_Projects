@@ -1,0 +1,68 @@
+{
+  "id": "turn",
+  "character": "ravi-the-builder",
+  "fps": 24,
+  "duration": 1.0,
+  "loop": false,
+  "tracks": [
+    {
+      "bone": "root",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            0.0,
+            180.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "head",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            -30.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.4,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    }
+  ],
+  "name": "turn",
+  "preset": "turn"
+}

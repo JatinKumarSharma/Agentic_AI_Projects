@@ -1,0 +1,20 @@
+{
+  "id": "3f718c6bc2e0",
+  "status": "completed",
+  "created_at": "2026-12-29T05:46:32.060138+00:00",
+  "updated_at": "2026-12-29T05:46:41.349662+00:00",
+  "kind": "video",
+  "character": "ravi-the-builder",
+  "animation": "idle",
+  "camera": "three_quarter",
+  "profile": "1080p",
+  "duration": 2.0,
+  "pose": null,
+  "frames": 48,
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "seconds": 9.25,
+  "video_path": "/vercel/sandbox/repo/data/studio3d/aa9d4f0dbfc5/renders/3f718c6bc2e0/video.mp4",
+  "backend": "local"
+}

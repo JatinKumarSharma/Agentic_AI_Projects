@@ -1,0 +1,8 @@
+{
+  "name": "pvse",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix pvse-studio run dev",
+    "build": "npm --prefix pvse-studio run build:web"
+  }
+}

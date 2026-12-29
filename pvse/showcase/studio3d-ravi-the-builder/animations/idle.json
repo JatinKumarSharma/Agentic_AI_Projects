@@ -1,0 +1,176 @@
+{
+  "id": "idle",
+  "character": "ravi-the-builder",
+  "fps": 24,
+  "duration": 2.0,
+  "loop": true,
+  "tracks": [
+    {
+      "bone": "spine",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            2.0,
+            0.0,
+            1.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 2.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "chest",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            -1.5,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 2.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "head",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            0.0,
+            4.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 2.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "l_upper_arm",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            0.0,
+            0.0,
+            3.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 2.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "r_upper_arm",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.0,
+          "value": [
+            0.0,
+            0.0,
+            -3.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 2.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    }
+  ],
+  "name": "idle",
+  "preset": "idle"
+}

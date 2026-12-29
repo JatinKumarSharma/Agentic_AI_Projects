@@ -1,0 +1,36 @@
+appId: com.pvse.studio
+productName: PVSE Studio
+copyright: PVSE
+artifactName: PVSE Studio Setup ${version}.${ext}
+publish: null
+protocols:
+  - name: PVSE Studio Link
+    schemes:
+      - pvse
+directories:
+  output: release
+files:
+  - dist/main/**/*
+  - dist/preload/**/*
+  - dist/renderer/**/*
+  - "!node_modules/**/*"
+extraResources:
+  - from: bundle/engine
+    to: engine
+extraMetadata:
+  main: dist/main/index.js
+npmRebuild: false
+nodeGypRebuild: false
+asar: false
+win:
+  target:
+    - dir
+  icon: src/renderer/assets/icon.ico
+  forceCodeSigning: false
+  signAndEditExecutable: false
+mac:
+  icon: src/renderer/assets/icon.icns
+linux:
+  icon: build/icons
+  category: AudioVideo
+  synopsis: AI video production studio

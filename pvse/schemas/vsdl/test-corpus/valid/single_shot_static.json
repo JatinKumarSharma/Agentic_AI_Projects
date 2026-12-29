@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "proj_static",
+  "scene_id": "scene_static_001",
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "frame_rate": 24,
+    "background_color": "#F6F1E7"
+  },
+  "duration_frames": 120,
+  "shots": [
+    {
+      "shot_id": "shot_static",
+      "start_frame": 0,
+      "end_frame": 120,
+      "camera": {
+        "type": "perspective",
+        "movement": {
+          "type": "static"
+        },
+        "field_of_view": 50.0
+      },
+      "layers": [
+        {
+          "layer_id": "layer_title",
+          "asset_ref": {
+            "asset_id": "asset_title_card",
+            "version": "v2.1.0",
+            "z_index": 0,
+            "opacity": 1.0,
+            "blend_mode": "normal"
+          },
+          "animations": [
+            {
+              "property": "opacity",
+              "keyframes": [
+                { "frame": 0, "value": 0.0 },
+                { "frame": 30, "value": 1.0 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

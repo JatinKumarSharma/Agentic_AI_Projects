@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "scene_missing_001",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": 30
+  },
+  "shots": [
+    {
+      "shot_id": "shot_001",
+      "start_frame": 0,
+      "end_frame": 90,
+      "camera": { "type": "orthographic" },
+      "layers": [
+        {
+          "layer_id": "layer_bg",
+          "asset_ref": { "asset_id": "asset_background", "version": "v1.0.0" }
+        }
+      ]
+    }
+  ]
+}
