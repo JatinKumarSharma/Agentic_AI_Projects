@@ -1,0 +1,43 @@
+FROM python:3.13-slim AS builder
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# Copy dependency files
+COPY pyproject.toml uv.lock ./
+
+# Create venv and install dependencies
+RUN uv venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+RUN uv pip install --system -e ".[dev,test]"
+
+FROM python:3.13-slim AS runtime
+
+WORKDIR /app
+
+# Copy venv from builder
+COPY --from=builder /opt/venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Copy application code
+COPY src/ ./src/
+COPY schemas/ ./schemas/
+COPY docker/ ./docker/
+
+# Create non-root user
+RUN groupadd -g 1000 pvse && useradd -u 1000 -g pvse pvse
+RUN mkdir -p /app/data/storage && chown -R pvse:pvse /app
+USER pvse
+
+EXPOSE 8000 9090
+
+CMD ["uvicorn", "pvse.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

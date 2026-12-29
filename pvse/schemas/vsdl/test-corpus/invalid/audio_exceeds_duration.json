@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "proj_audio",
+  "scene_id": "scene_audio_001",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": 30
+  },
+  "duration_frames": 60,
+  "shots": [
+    {
+      "shot_id": "shot_audio",
+      "start_frame": 0,
+      "end_frame": 60,
+      "camera": { "type": "orthographic" },
+      "layers": [
+        {
+          "layer_id": "layer_bg",
+          "asset_ref": { "asset_id": "asset_background", "version": "v1.0.0" }
+        }
+      ]
+    }
+  ],
+  "audio_cues": [
+    {
+      "asset_id": "audio_narration",
+      "start_frame": 30,
+      "duration_frames": 60,
+      "volume": 0.9
+    }
+  ]
+}

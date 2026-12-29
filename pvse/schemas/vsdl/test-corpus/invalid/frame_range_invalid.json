@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "proj_framerange",
+  "scene_id": "scene_framerange_001",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": 30
+  },
+  "duration_frames": 90,
+  "shots": [
+    {
+      "shot_id": "shot_bad_range",
+      "start_frame": 90,
+      "end_frame": 90,
+      "camera": { "type": "orthographic" },
+      "layers": [
+        {
+          "layer_id": "layer_bg",
+          "asset_ref": { "asset_id": "asset_background", "version": "v1.0.0" }
+        }
+      ]
+    }
+  ]
+}

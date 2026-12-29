@@ -1,0 +1,29 @@
+FROM node:20-alpine AS base
+
+# Install system dependencies for Chromium (Remotion uses Puppeteer)
+RUN apk add --no-cache \
+    chromium \
+    nss \
+    freetype \
+    harfbuzz \
+    ca-certificates \
+    ttf-freefont \
+    fontconfig \
+    && rm -rf /var/cache/apk/*
+
+# Tell Puppeteer to skip Chrome download
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+
+WORKDIR /app
+
+# Copy renderer package files
+COPY renderer/package*.json ./
+RUN npm ci --omit=dev --ignore-scripts
+
+# Create non-root user
+RUN addgroup -S pvse && adduser -S pvse -G pvse
+USER pvse
+
+# Entry point: render-worker.js receives job via stdin/message
+ENTRYPOINT ["node", "src/render-worker.js"]

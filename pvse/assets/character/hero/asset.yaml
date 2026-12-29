@@ -1,0 +1,11 @@
+name: hero
+style: clean_vector
+type: character
+variants:
+  default:
+    expressions:
+    - neutral
+    - happy
+    - sad
+    - angry
+    rig: simple

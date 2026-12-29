@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "00000000-0000-0000-0000-000000000001",
+  "sequence_id": "00000000-0000-0000-0000-000000000002",
+  "scene_id": "00000000-0000-0000-0000-000000000003",
+  "canvas": {
+    "width": 3840,
+    "height": 2160,
+    "frame_rate": 30,
+    "background_color": "#000000"
+  },
+  "duration_frames": 1800,
+  "environment": {
+    "asset_ref": {
+      "asset_id": "env-kurukshetra",
+      "version": "v1.0.0"
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "shot-001",
+      "start_frame": 0,
+      "end_frame": 1799,
+      "camera": {
+        "type": "orthographic",
+        "movement": {
+          "type": "push_in",
+          "keyframes": [
+            {
+              "frame": 0,
+              "transform": {
+                "position": {"x": 0.5, "y": 0.5},
+                "scale": {"x": 1.0, "y": 1.0}
+              }
+            },
+            {
+              "frame": 1799,
+              "transform": {
+                "position": {"x": 0.5, "y": 0.5},
+                "scale": {"x": 1.15, "y": 1.15}
+              }
+            }
+          ]
+        }
+      },
+      "layers": [
+        {
+          "layer_id": "bg",
+          "asset_ref": {
+            "asset_id": "env-kurukshetra-bg",
+            "version": "v1.0.0"
+          },
+          "z_index": 0
+        },
+        {
+          "layer_id": "armies",
+          "asset_ref": {
+            "asset_id": "env-kurukshetra-armies",
+            "version": "v1.0.0"
+          },
+          "z_index": 2
+        },
+        {
+          "layer_id": "arjuna",
+          "asset_ref": {
+            "asset_id": "char-arjuna",
+            "version": "v1.0.0"
+          },
+          "z_index": 5,
+          "transform": {
+            "position": {"x": 0.48, "y": 0.72},
+            "rotation": 0,
+            "scale": {"x": 1.0, "y": 1.0}
+          },
+          "animations": [
+            {
+              "property": "transform.position.x",
+              "keyframes": [
+                {"frame": 0, "value": 0.48},
+                {"frame": 900, "value": 0.45}
+              ]
+            },
+            {
+              "property": "opacity",
+              "keyframes": [
+                {"frame": 0, "value": 0},
+                {"frame": 60, "value": 1}
+              ]
+            }
+          ]
+        },
+        {
+          "layer_id": "krishna",
+          "asset_ref": {
+            "asset_id": "char-krishna",
+            "version": "v1.0.0"
+          },
+          "z_index": 5,
+          "transform": {
+            "position": {"x": 0.52, "y": 0.72},
+            "rotation": 0,
+            "scale": {"x": 1.0, "y": 1.0}
+          }
+        }
+      ]
+    }
+  ],
+  "audio_cues": [
+    {
+      "asset_id": "audio-narration-intro",
+      "start_frame": 30,
+      "duration_frames": 1700,
+      "volume": 1.0
+    }
+  ]
+}

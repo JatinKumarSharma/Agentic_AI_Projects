@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-labelledby="pvse-icon-title pvse-icon-desc">
+  <title id="pvse-icon-title">PVSE Studio</title>
+  <desc id="pvse-icon-desc">Pixel-tuned 16 px line mark: a serif P cut into three stacked film frames on warm paper, with one golden yellow station tick on the active frame.</desc>
+
+  <!-- warm paper tile with a quiet ink edge so it holds on light desktops and dark taskbars -->
+  <rect x="0" y="0" width="16" height="16" rx="3" fill="#F6F1E7"/>
+  <rect x="0.5" y="0.5" width="15" height="15" rx="2.5" fill="none" stroke="#1B1A17" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- serif P cut into three stacked frames (rows 2-4, 6-9, 11-14) on the 16 px grid -->
+  <g fill="#1B1A17">
+    <!-- frame 1: top serif, bowl top and right shoulder -->
+    <rect x="3" y="2" width="3" height="2"/>
+    <rect x="4" y="4" width="2" height="1"/>
+    <rect x="6" y="2" width="4" height="2"/>
+    <rect x="10" y="2" width="2" height="3"/>
+    <!-- frame 2: stem, bowl right and bottom -->
+    <rect x="4" y="6" width="2" height="4"/>
+    <rect x="10" y="6" width="2" height="2"/>
+    <rect x="6" y="7" width="4" height="2"/>
+    <!-- frame 3: stem and foot -->
+    <rect x="4" y="11" width="2" height="4"/>
+    <rect x="3" y="14" width="5" height="1"/>
+    <!-- one golden yellow station tick marking the active frame -->
+    <rect x="13" y="6" width="2" height="4" fill="#EAB308"/>
+  </g>
+</svg>

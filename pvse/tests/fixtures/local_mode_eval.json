@@ -1,0 +1,115 @@
+{
+  "description": "Golden scenarios for engine local-mode auth: with PVSE_API_KEY unset, loopback callers are the owner without any key and env provider keys are active; with an owner key set, every caller must present it; callers from other machines are refused in local mode.",
+  "cases": [
+    {
+      "name": "loopback_no_pvse_key_no_header_uses_omnirouter_env",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "testclient",
+      "owner_key": null,
+      "headers": {},
+      "expected": {
+        "providers_status": 200,
+        "authenticated": true,
+        "active": "omnirouter",
+        "setup_status": 200,
+        "local_mode": true,
+        "needs_setup": false,
+        "questions_exclude": ["connect:omnirouter", "enable_env:omnirouter"]
+      }
+    },
+    {
+      "name": "loopback_no_pvse_key_legacy_local_header",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "testclient",
+      "owner_key": null,
+      "headers": {"X-API-Key": "local"},
+      "expected": {
+        "providers_status": 200,
+        "authenticated": true,
+        "active": "omnirouter",
+        "setup_status": 200,
+        "local_mode": true,
+        "needs_setup": false,
+        "questions_exclude": ["connect:omnirouter"]
+      }
+    },
+    {
+      "name": "loopback_no_pvse_key_no_models_asks_for_omnirouter",
+      "env": {},
+      "client_host": "testclient",
+      "owner_key": null,
+      "headers": {},
+      "expected": {
+        "providers_status": 200,
+        "authenticated": true,
+        "active": "template",
+        "setup_status": 200,
+        "local_mode": true,
+        "needs_setup": true,
+        "questions_include": ["connect:omnirouter", "connect:unorouter"]
+      }
+    },
+    {
+      "name": "remote_no_pvse_key_denied_without_header",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "203.0.113.7",
+      "owner_key": null,
+      "headers": {},
+      "expected": {"providers_status": 401, "setup_status": 401}
+    },
+    {
+      "name": "remote_no_pvse_key_denied_with_legacy_header",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "203.0.113.7",
+      "owner_key": null,
+      "headers": {"X-API-Key": "local"},
+      "expected": {"providers_status": 401, "setup_status": 401}
+    },
+    {
+      "name": "owner_key_set_loopback_without_header_denied",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "testclient",
+      "owner_key": "owner-eval-value",
+      "headers": {},
+      "expected": {"providers_status": 401, "setup_status": 401}
+    },
+    {
+      "name": "owner_key_set_loopback_with_key_allowed",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "testclient",
+      "owner_key": "owner-eval-value",
+      "headers": {"X-API-Key": "owner-eval-value"},
+      "expected": {
+        "providers_status": 200,
+        "authenticated": true,
+        "active": "omnirouter",
+        "setup_status": 200,
+        "local_mode": false,
+        "needs_setup": false
+      }
+    },
+    {
+      "name": "owner_key_set_remote_with_key_allowed",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "203.0.113.7",
+      "owner_key": "owner-eval-value",
+      "headers": {"X-API-Key": "owner-eval-value"},
+      "expected": {
+        "providers_status": 200,
+        "authenticated": true,
+        "active": "omnirouter",
+        "setup_status": 200,
+        "local_mode": false,
+        "needs_setup": false
+      }
+    },
+    {
+      "name": "owner_key_set_remote_with_wrong_key_denied",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "203.0.113.7",
+      "owner_key": "owner-eval-value",
+      "headers": {"X-API-Key": "wrong-owner-value"},
+      "expected": {"providers_status": 401, "setup_status": 401}
+    }
+  ]
+}

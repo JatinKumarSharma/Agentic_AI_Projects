@@ -1,0 +1,332 @@
+{
+  "id": "jump",
+  "character": "ravi-the-builder",
+  "fps": 24,
+  "duration": 1.2,
+  "loop": true,
+  "tracks": [
+    {
+      "bone": "root",
+      "path": "position",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.3,
+          "value": [
+            0.0,
+            -0.12,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.6,
+          "value": [
+            0.0,
+            0.35,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.8999999999999999,
+          "value": [
+            0.0,
+            -0.1,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "l_thigh",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.3,
+          "value": [
+            -45.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.6,
+          "value": [
+            -10.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.8999999999999999,
+          "value": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "r_thigh",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.3,
+          "value": [
+            -45.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.6,
+          "value": [
+            -10.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.8999999999999999,
+          "value": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "l_shin",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.3,
+          "value": [
+            70.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.6,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.8999999999999999,
+          "value": [
+            60.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "r_shin",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.3,
+          "value": [
+            70.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.6,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.8999999999999999,
+          "value": [
+            60.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "l_upper_arm",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.6,
+          "value": [
+            0.0,
+            0.0,
+            120.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "r_upper_arm",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.6,
+          "value": [
+            0.0,
+            0.0,
+            -120.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    }
+  ],
+  "name": "jump",
+  "preset": "jump"
+}

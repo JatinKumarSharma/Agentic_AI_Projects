@@ -1,0 +1,104 @@
+{
+  "id": "wave",
+  "character": "ravi-the-builder",
+  "fps": 24,
+  "duration": 1.5,
+  "loop": true,
+  "tracks": [
+    {
+      "bone": "r_upper_arm",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.375,
+          "value": [
+            0.0,
+            0.0,
+            -150.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.125,
+          "value": [
+            0.0,
+            0.0,
+            -150.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.5,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    },
+    {
+      "bone": "r_forearm",
+      "path": "rotation",
+      "keys": [
+        {
+          "t": 0.375,
+          "value": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.5625,
+          "value": [
+            0.0,
+            0.0,
+            -55.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.75,
+          "value": [
+            0.0,
+            0.0,
+            -10.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 0.9375,
+          "value": [
+            0.0,
+            0.0,
+            -55.0
+          ],
+          "ease": "inout"
+        },
+        {
+          "t": 1.125,
+          "value": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "ease": "inout"
+        }
+      ]
+    }
+  ],
+  "name": "wave",
+  "preset": "wave"
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "proj_multi",
+  "sequence_id": "seq_001",
+  "scene_id": "scene_multi_001",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": 30
+  },
+  "duration_frames": 240,
+  "shots": [
+    {
+      "shot_id": "shot_orbit",
+      "start_frame": 0,
+      "end_frame": 120,
+      "camera": {
+        "type": "perspective",
+        "movement": {
+          "type": "orbit",
+          "target_layer_id": "layer_house"
+        }
+      },
+      "layers": [
+        {
+          "layer_id": "layer_house",
+          "asset_ref": {
+            "asset_id": "asset_house_model",
+            "version": "v1.2.0",
+            "z_index": 1
+          }
+        },
+        {
+          "layer_id": "layer_ground",
+          "asset_ref": {
+            "asset_id": "asset_ground_plane",
+            "version": "v1.0.0",
+            "z_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "shot_id": "shot_zoom",
+      "start_frame": 120,
+      "end_frame": 240,
+      "camera": {
+        "type": "perspective",
+        "movement": {
+          "type": "push_in"
+        }
+      },
+      "layers": [
+        {
+          "layer_id": "layer_house_detail",
+          "asset_ref": {
+            "asset_id": "asset_house_model",
+            "version": "v1.2.0",
+            "z_index": 1
+          }
+        },
+        {
+          "layer_id": "layer_house",
+          "asset_ref": {
+            "asset_id": "asset_house_model",
+            "version": "v1.2.0",
+            "z_index": 2
+          }
+        },
+        {
+          "layer_id": "layer_ground",
+          "asset_ref": {
+            "asset_id": "asset_ground_plane",
+            "version": "v1.0.0",
+            "z_index": 0
+          }
+        }
+      ]
+    }
+  ],
+  "audio_cues": [
+    {
+      "asset_id": "audio_narration",
+      "start_frame": 0,
+      "duration_frames": 240,
+      "volume": 0.8
+    }
+  ],
+  "constraints": [
+    {
+      "type": "ground",
+      "source_layer_id": "layer_house",
+      "target_layer_id": "layer_ground",
+      "enabled": true
+    }
+  ]
+}

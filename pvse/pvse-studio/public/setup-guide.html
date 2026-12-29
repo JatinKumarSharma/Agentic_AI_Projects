@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PVSE Studio — Setup, Models &amp; Kaggle Guide</title>
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --card: #fffdf8;
+    --ink: #1b1a17;
+    --muted: #5c574e;
+    --line: #ded5c4;
+    --accent: #e0a800;
+    --accent-ink: #3a2b00;
+    --ok: #1f7a4d;
+    --warn: #a45a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #161512;
+      --card: #1f1d19;
+      --ink: #f1ece1;
+      --muted: #b3ab9c;
+      --line: #3a362e;
+      --accent: #f2c230;
+      --accent-ink: #201800;
+      --ok: #6fd39b;
+      --warn: #f0b35c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    display: flex; align-items: center; gap: 14px;
+    padding-bottom: 18px; border-bottom: 2px solid var(--ink); margin-bottom: 26px;
+  }
+  .mark {
+    width: 44px; height: 44px; border-radius: 10px; background: var(--ink); color: var(--paper);
+    display: grid; place-items: center; font: 700 24px/1 Georgia, serif; flex: none;
+  }
+  h1 { font: 600 26px/1.2 Georgia, serif; margin: 0; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  h2 {
+    font: 600 20px/1.25 Georgia, serif; margin: 36px 0 10px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--line);
+  }
+  h3 { font-size: 15px; margin: 20px 0 6px; }
+  p, li { color: var(--ink); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin: 12px 0;
+  }
+  .quick { border-left: 5px solid var(--accent); }
+  .quick ul { margin: 6px 0 0; padding-left: 20px; }
+  .table-wrap { overflow-x: auto; margin: 10px 0; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13.5px; }
+  .table-wrap table { min-width: 520px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: rgba(127, 110, 70, 0.12); font-weight: 600; }
+  code, kbd {
+    font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: rgba(127, 110, 70, 0.14); padding: 1px 5px; border-radius: 4px;
+  }
+  strong, code { display: inline-block; max-width: 100%; vertical-align: baseline; overflow-wrap: anywhere; }
+  pre {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; overflow-x: auto; font-size: 12.5px;
+  }
+  a { color: #8a6000; }
+  @media (prefers-color-scheme: dark) { a { color: var(--accent); } }
+  .pill {
+    display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps > li { position: relative; padding-left: 40px; margin: 12px 0; }
+  .steps > li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 1px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--ink); color: var(--paper);
+    display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .ok { color: var(--ok); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  @media print { body { background: #fff; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">P</div>
+    <div>
+      <h1>PVSE Studio — Setup, Models &amp; Kaggle Guide</h1>
+      <p>Everything you need before producing your first video: which model to connect, the minimum computer specs, and how to create a Kaggle GPU key.</p>
+    </div>
+  </header>
+
+  <div class="card quick">
+    <strong>Quick answers</strong>
+    <ul>
+      <li><strong>One model is enough.</strong> A single API model or a single local model can run every task (plan, script, storyboard, review).</li>
+      <li><strong>Two models are optional.</strong> Connect two if you want speed or lower cost — put a small fast model on planning and a stronger one on scripts in <em>Settings → Routing</em>.</li>
+      <li><strong>API model:</strong> any 64-bit PC with 4 GB RAM and internet. <strong>No GPU needed.</strong></li>
+      <li><strong>Local model:</strong> 8 GB RAM minimum (3–4 B model). 16 GB RAM + 8 GB VRAM recommended (7–8 B dense). 32 GB RAM for 30 B sparse/MoE.</li>
+      <li><strong>Dense or sparse (MoE)?</strong> 8–16 GB → 7–8 B dense Q4; 32 GB RAM CPU → 30 B MoE Q4; 12+ GB VRAM → 8–14 B dense Q4.</li>
+      <li><strong>Rendering</strong> uses the CPU by default and needs no key. A free <strong>Kaggle GPU key</strong> offloads long renders (about 30 GPU hours per account per week).</li>
+      <li><strong>No model at all?</strong> PVSE still runs with built-in templates; a model simply writes better scripts and stories.</li>
+    </ul>
+  </div>
+
+  <h2>1. Two ways to connect a model</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Option A — API key (cloud)</th><th>Option B — Local model</th></tr></thead>
+    <tbody>
+      <tr><th>Needs internet</th><td>Yes</td><td>No (only to download the model once)</td></tr>
+      <tr><th>Computer</th><td>Any modern Windows / macOS / Linux PC, 4 GB RAM</td><td>Depends on model size — see table below</td></tr>
+      <tr><th>GPU</th><td>Not needed</td><td>Optional; helps a lot on 8 B+ models</td></tr>
+      <tr><th>Cost</th><td>Free tiers on many providers, or pay per use</td><td>Free — uses your own hardware</td></tr>
+      <tr><th>Privacy</th><td>Text prompts go to the provider</td><td>Everything stays on this computer</td></tr>
+      <tr><th>Best for</th><td>Low-spec laptops, best writing quality</td><td>Offline work, private projects, no billing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>2. Option A — connect a model with an API key</h2>
+  <ol class="steps">
+    <li>Open <strong>Settings → Models &amp; API keys</strong>.</li>
+    <li>Paste the key in the provider box and press <strong>Save key</strong>.
+      <div class="note">Free and low-cost options shown in the app: OmniRouter, OpenRouter (free models), Groq, SambaNova, Google Gemini, Cerebras, GitHub Models, Hugging Face, NVIDIA NIM. Paid options: OpenAI, Anthropic, DeepSeek, Mistral, Together, Fireworks, xAI, Cohere, Azure OpenAI.</div>
+    </li>
+    <li>Press <strong>Test connection</strong> (or pick a model from the list) — the active model is shown at the top of the page.</li>
+    <li>Optional: open <strong>Routing</strong> and choose which model handles planning, scripts and review.</li>
+  </ol>
+  <div class="card">
+    <h3 style="margin-top:0">Minimum computer for API use</h3>
+    <p class="small" style="margin:0">Windows 10/11, macOS 12+ or a modern Linux desktop · 64-bit CPU · 4 GB RAM · 1 GB free disk · internet connection. Video rendering is CPU work on this computer; a Kaggle key (section 4) gives it a GPU.</p>
+  </div>
+
+  <h2>3. Option B — run a local model</h2>
+  <p>Install a local runtime first. <strong>Ollama</strong> is the easiest: download it from <a href="https://ollama.com/download">ollama.com/download</a>, install it and leave it running. PVSE also detects LM Studio, llama.cpp, vLLM, Jan, KoboldCpp, text-generation-webui, GPT4All and local GGUF files you already downloaded.</p>
+  <p>Then open <strong>Settings → Local runs</strong>, check the runtime shows <em>running</em>, pick or pull a model, and press <strong>Use this model</strong>. You can also download a model straight from <strong>Settings → Models &amp; API keys → Model downloads</strong>.</p>
+
+  <h3>Minimum specs by model size</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Model</th><th>RAM</th><th>GPU (VRAM)</th><th>Disk</th><th>What to expect</th></tr></thead>
+    <tbody>
+      <tr><td><strong>3–4 B dense</strong> (Q4 GGUF)</td><td>8 GB, CPU is fine</td><td>4 GB optional</td><td>~2.5 GB</td><td>Runs on most laptops; short simple scripts, slow on CPU.</td></tr>
+      <tr><td><strong>7–8 B dense</strong> (Q4 GGUF)</td><td>16 GB</td><td>8 GB recommended</td><td>~5 GB</td><td><span class="ok">Recommended minimum</span> for good scripts on this computer.</td></tr>
+      <tr><td><strong>14 B dense</strong> (Q4 GGUF)</td><td>24–32 GB</td><td>12–16 GB</td><td>~9 GB</td><td>Better writing and reasoning; needs a capable GPU.</td></tr>
+      <tr><td><strong>30–32 B sparse / MoE</strong> (Q4 GGUF)</td><td>32 GB, CPU friendly</td><td>16 GB</td><td>~18 GB</td><td>Only a few experts run per token — fast for its size.</td></tr>
+      <tr><td><strong>70 B dense</strong> (Q4 GGUF)</td><td>64 GB</td><td>48 GB</td><td>~40 GB</td><td>Highest local quality, workstation class.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Q4 (4-bit GGUF, for example <code>Q4_K_M</code>) is the best quality-per-GB choice for most machines. Apple Silicon Macs share RAM and VRAM — count the unified memory as both.</p>
+
+  <h3>Dense vs sparse (MoE)</h3>
+  <div class="grid">
+    <div class="card">
+      <span class="pill">Dense</span>
+      <p class="small" style="margin-bottom:0">Every parameter is used for every token. Predictable quality, simple to run, but heavier for the same size. Examples: Llama 3.1 8 B, Qwen2.5 7 B, Gemma 3 4 B / 12 B, Mistral 7 B, Phi-4 14 B.</p>
+    </div>
+    <div class="card">
+      <span class="pill">Sparse / MoE</span>
+      <p class="small" style="margin-bottom:0">Many parameters in total, but only a few experts are active per token. Much faster than its size suggests on CPU or small VRAM; needs more RAM and disk. Examples: Qwen3-30B-A3B, Granite 4, Mixtral 8x7B, DeepSeek-MoE.</p>
+    </div>
+  </div>
+  <p><strong>Rule of thumb:</strong> 8–16 GB machine → 7–8 B dense Q4 · 32 GB RAM on CPU → 30 B sparse/MoE Q4 · 12+ GB VRAM GPU → 8–14 B dense Q4 · 64 GB RAM → 70 B dense Q4.</p>
+
+  <h3>One model or two?</h3>
+  <p>One model (API or local) can run every PVSE station. Add a second only when you want a fast cheap model for planning and a stronger one for scripts — connect both and assign them in <strong>Settings → Routing</strong>. You can also mix: a cloud model for text and no local model, or local only for fully offline work.</p>
+
+  <h2 id="kaggle">4. Kaggle GPU offload — make the key</h2>
+  <p>Rendering a long video on a CPU takes minutes per minute of video. Kaggle gives every account about <strong>30 free GPU hours each week</strong> (T4 or P100, 16 GB VRAM). PVSE uploads the render job, runs it there and downloads the finished video. This is optional — without it, videos render on this computer.</p>
+  <ol class="steps">
+    <li><strong>Create a Kaggle account</strong> at <a href="https://www.kaggle.com">kaggle.com</a>. Open <em>Account → Settings</em> and verify your phone number — Kaggle asks once before it allows GPU runs.</li>
+    <li><strong>Open the API page:</strong> <a href="https://www.kaggle.com/settings/api">kaggle.com/settings/api</a> (profile menu → Settings → API).</li>
+    <li><strong>Press “Create New Token”.</strong> Your browser downloads <code>kaggle.json</code>. It contains two values:
+      <pre>{
+  "username": "your-kaggle-username",
+  "key": "a long hex string (legacy API key)"
+}</pre>
+      Modern Kaggle accounts can also create an API token with the same button — the username is your profile handle and the key is the value shown next to “Create New Token”. Use <strong>credential type “Legacy API key”</strong> for the <code>key</code> from <code>kaggle.json</code>, or <strong>“API token”</strong> for the newer token string.
+    </li>
+    <li><strong>Add it to PVSE:</strong> open <strong>Settings → GPU &amp; offload</strong>, choose the credential type, paste your username and key, and press <strong>Add Kaggle account</strong>.</li>
+    <li><strong>Check connection.</strong> The GPU card turns green when the key is valid. Leave render mode on <strong>Auto</strong> to use Kaggle when available and fall back to this computer on failure.</li>
+    <li><strong>Optional other ways to supply the key:</strong> save the downloaded file as <code>%USERPROFILE%\.kaggle\kaggle.json</code> (Windows) or <code>~/.kaggle/kaggle.json</code> (macOS/Linux), or set the environment variables <code>KAGGLE_USERNAME</code> and <code>KAGGLE_KEY</code> before starting PVSE.</li>
+  </ol>
+  <div class="card">
+    <h3 style="margin-top:0">Using Kaggle well</h3>
+    <ul class="small" style="margin-bottom:0">
+      <li><strong>Quota:</strong> about 30 GPU hours per account per week. Check the remaining hours in the GPU card. Add more Kaggle accounts to add more hours — each account has its own quota.</li>
+      <li><strong>Render modes:</strong> <em>Auto</em> (Kaggle, fall back to this computer), <em>Kaggle only</em> (fails instead of rendering slowly here), <em>This computer only</em> (CPU, no Kaggle).</li>
+      <li><strong>Kernel slug:</strong> keep the default unless you already published the PVSE render kernel under your account.</li>
+      <li><strong>Long videos:</strong> renders split into segments, each runs on the GPU, then the video is assembled. Pausing and resuming works the same with Kaggle.</li>
+      <li><strong>Internet:</strong> Kaggle needs internet to upload the job and fetch the result. Private projects stay in your own Kaggle account.</li>
+      <li><strong>Errors:</strong> “quota exceeded” means the weekly 30 h are used — wait for reset, add another account, or switch mode to this computer. “Invalid key” means re-copy the <code>key</code> from <code>kaggle.json</code> or regenerate the token.</li>
+    </ul>
+  </div>
+
+  <h2>5. Settings page reference</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tab</th><th>What is there</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Everyday</strong></td><td>Video resolution preset or custom size, display language, storage folder (data root) with a folder browser.</td></tr>
+      <tr><td><strong>Models &amp; API keys</strong></td><td>Active model, first-run setup, local runtimes, the model catalog and one-click downloads, router and provider API key forms, saved connections, model routing (planning / script / review model), and this guide.</td></tr>
+      <tr><td><strong>Routing</strong></td><td>Per-task model choice: planning, script, review, fallback order and provider priority.</td></tr>
+      <tr><td><strong>GPU &amp; offload</strong></td><td>Kaggle accounts, quota, render mode, connection check, and the Kaggle walkthrough.</td></tr>
+      <tr><td><strong>Local runs</strong></td><td>Detected runtimes (Ollama, LM Studio, llama.cpp, …), running state, detected local model files, and engine environment variables.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>6. Where the files are</h2>
+  <ul>
+    <li><strong>Rendered videos:</strong> inside the data folder at <code>runs/&lt;run-id&gt;/output/video.mp4</code>. The data folder is shown in <strong>Settings → Everyday → Storage location</strong>. In the installed Windows app the default is <code>%APPDATA%\PVSE Studio\data</code>; when running from source it is <code>&lt;project&gt;\data</code>.</li>
+    <li><strong>Building Studio and 3D Studio renders:</strong> <code>build3d/&lt;id&gt;/build.mp4</code> and <code>studio3d/&lt;id&gt;/renders/…/video.mp4</code> in the same data folder.</li>
+    <li><strong>Saved provider keys and Kaggle accounts:</strong> <code>provider_connection.json</code> and <code>gpu/accounts.json</code> in the data folder, plus <code>~/.pvse/settings.json</code> (chosen data folder and display settings). Never share these files.</li>
+    <li><strong>Demo videos:</strong> shipped with the app under <code>resources\app\dist\renderer\demos</code> (installed) or <code>pvse-studio\public\demos</code> (source) and listed on the app’s Home page under <em>Demo videos</em>.</li>
+  </ul>
+
+  <h2>7. Troubleshooting</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Settings tabs say “could not be loaded from the engine”</td><td>The engine is not answering. Close other copies of PVSE, restart the app, then press <strong>Retry</strong>.</td></tr>
+      <tr><td>401 / owner key required</td><td>If you set <code>PVSE_API_KEY</code>, put the same value in the app’s <code>VITE_PVSE_API_KEY</code> or clear the variable for local use.</td></tr>
+      <tr><td>“Invalid host header”</td><td>Open the engine only through <code>127.0.0.1</code> / <code>localhost</code>.</td></tr>
+      <tr><td>Ollama not listed</td><td>Start the Ollama app (or <code>ollama serve</code>), then press Re-scan. It listens on <code>127.0.0.1:11434</code>.</td></tr>
+      <tr><td>Model answers very slowly on CPU</td><td>Use a smaller Q4 model (3–4 B) or a sparse/MoE model, or connect a cloud API key instead.</td></tr>
+      <tr><td>Kaggle says quota exceeded</td><td>You used the weekly 30 h for that account. Wait for reset, add another account, or render on this computer.</td></tr>
+      <tr><td>Video renders but no sound</td><td>Vector videos are silent by default; add narration/audio in the run or use the audio options.</td></tr>
+    </tbody>
+  </table></div>
+
+  <footer>
+    PVSE Studio 1.0.0 — Setup, Models &amp; Kaggle Guide. Also available inside the app: Settings → Models &amp; API keys and Settings → GPU &amp; offload.
+  </footer>
+</div>
+</body>
+</html>

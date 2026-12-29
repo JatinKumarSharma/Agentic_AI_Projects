@@ -1,8 +1,8 @@
 # Agentic AI Projects
 
-Four applied AI projects in one monorepo. Each folder is self-contained with
-its own dependencies, tests and evaluation evidence — and each records what
-worked, what did not, and what the numbers do not claim.
+Five projects in one monorepo. Each folder is self-contained with its own
+dependencies, tests and evaluation evidence — and each records what worked,
+what did not, and what the numbers do not claim.
 
 [![financial offline checks](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/financial-offline-checks.yml/badge.svg?branch=main)](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/financial-offline-checks.yml)
 [![cvi tests](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/cvi-tests.yml/badge.svg?branch=main)](https://github.com/JatinKumarSharma/Agentic_AI_Projects/actions/workflows/cvi-tests.yml)
@@ -63,6 +63,26 @@ checklist is in the tracker.
 - **Why it stands apart:** a survey of the market (ClearTax, TallyPrime, Zoho, GST Copilot, Xegality, Filtax, InLedge, Greyquill, CORAA and ~600 GitHub repos) found one standard pattern — code matching plus an LLM layer with human approval — and no product publishing an eval set or measured accuracy. TaxRecon answers with a deterministic, auditable engine, a frozen gold set and committed reports, and a plan for evidence-cited diagnosis, cross-month exception tracking, deadline and interest maths, and approval-gated drafts. Survey with sources: [`docs/01-problem-landscape-and-differentiation.md`](TaxRecon/docs/01-problem-landscape-and-differentiation.md).
 - **Engine eval:** 39/39 expected pairs matched on gold-v0, precision 1.0, recall 1.0, 0 false matches (deterministic engine; LLM layer not built yet) — report at [`evals/reports/engine-spike.json`](TaxRecon/evals/reports/engine-spike.json).
 
+### PVSE — Programmatic Visual Storytelling Engine
+
+[`pvse/`](pvse/) — a local-first production studio: a FastAPI engine
+(`pvse/src/pvse/`) and a React/Electron app (`pvse/pvse-studio/`) for three
+production lines — vector animation (idea → script → storyboard → VSDL → MP4,
+26 style presets, videos up to 3 hours with pause/resume), Building Studio
+(plot/floor form → day-by-day construction video and a first-person 3D
+walkthrough) and 3D characters (assemble, rig, animate, render or export glTF).
+Planning is separated from deterministic rendering (Remotion + ffmpeg for
+vector; a shared 3D rasterizer for building and characters).
+
+- **No hosted demo** — runs on your own computer. Demo videos and the two
+  render works: [`pvse/pvse-studio/public/demos/`](pvse/pvse-studio/public/demos/)
+  (7 language demos, Building Studio and 3D Studio showcases) and
+  [`pvse/showcase/`](pvse/showcase/) (project files for the Building Studio and
+  3D Studio renders).
+- **Docs:** [`README.md`](pvse/README.md) · [`docs/README.md`](pvse/docs/README.md) · [`docs/guides/`](pvse/docs/guides/) · [`docs/api/openapi.yaml`](pvse/docs/api/openapi.yaml)
+- **Checks:** 832 Python tests, 90% coverage gate reached (90.58%), mypy
+  `--strict` clean (213 files), Studio `tsc --noEmit` clean.
+
 ## Verify locally
 
 Run each command from the project folder. The checks themselves need no API
@@ -95,13 +115,21 @@ uv run python evals/validate_gold_set.py         # GOLD SET OK (50 cases)
 uv run python -m evals.run_engine_eval --gate    # 39/39 pairs, precision 1.0, recall 1.0
 node scripts/check_docs.mjs                      # DOC CHECKS OK
 cd frontend && npm ci && npm run lint && npm run typecheck && npm run build
+
+# PVSE (Python 3.13 + Node 20+)
+cd ../../pvse
+python3.13 -m venv .venv && .venv/bin/pip install -e .
+.venv/bin/python -m pytest tests/unit tests/integration tests/schemas -q -p no:cacheprovider
+.venv/bin/python -m mypy --strict src/pvse
+npm --prefix pvse-studio ci && npm --prefix pvse-studio run type-check
 ```
 
 CI runs the same offline checks on every push touching a project folder:
 [financial](.github/workflows/financial-offline-checks.yml),
 [CVI](.github/workflows/cvi-tests.yml),
 [sovereign-ai](.github/workflows/sovereign-ai-tests.yml) and
-[taxrecon](.github/workflows/taxrecon-ci.yml).
+[taxrecon](.github/workflows/taxrecon-ci.yml). PVSE checks run locally as
+listed above (its CI recipe is in [`pvse/.github/workflows/ci.yml`](pvse/.github/workflows/ci.yml)).
 
 ## Repository layout
 
@@ -111,7 +139,8 @@ Agentic_AI_Projects/
 ├── adaptive-customer-voice-interviewer/ # LangGraph voice platform + tests + eval log
 ├── sovereign-ai/                        # CPU LLM lifecycle + raw eval reports + tests
 ├── TaxRecon/                            # GST ITC reconciliation engine, docs, gold set, eval report + React UI scaffold
-├── .github/workflows/                   # path-filtered offline CI for all four projects
+├── pvse/                                # local video studio: vector animation, Building Studio, 3D characters + demo videos
+├── .github/workflows/                   # path-filtered offline CI for the four hosted projects
 ├── main.py, requirements.txt            # Render shims for financial-research-assistant
 ├── render.yaml
 ├── LICENSE

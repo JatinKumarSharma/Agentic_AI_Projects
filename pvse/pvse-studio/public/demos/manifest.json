@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "file": "es-solar-school-spanish.mp4",
+      "title": "The school that runs on solar power",
+      "badge": "Spanish",
+      "description": "Vector animation · Bold Flat Action · 8.0 s · 1920×1080"
+    },
+    {
+      "file": "fr-solar-school-french.mp4",
+      "title": "The school that runs on solar power",
+      "badge": "French",
+      "description": "Vector animation · Glass Morphism · 8.0 s · 1920×1080"
+    },
+    {
+      "file": "ja-solar-school-japanese.mp4",
+      "title": "The school that runs on solar power",
+      "badge": "Japanese",
+      "description": "Vector animation · Liquid Gradient · 8.0 s · 1920×1080"
+    },
+    {
+      "file": "hi-solar-school-hindi.mp4",
+      "title": "The school that runs on solar power",
+      "badge": "Hindi",
+      "description": "Vector animation · Cosmic Nebula · 8.0 s · 1920×1080"
+    },
+    {
+      "file": "bn-solar-school-bengali.mp4",
+      "title": "The school that runs on solar power",
+      "badge": "Bengali",
+      "description": "Vector animation · Grainy Risograph · 8.0 s · 1920×1080"
+    },
+    {
+      "file": "ta-solar-school-tamil.mp4",
+      "title": "The school that runs on solar power",
+      "badge": "Tamil",
+      "description": "Vector animation · Claymation · 8.0 s · 1920×1080"
+    },
+    {
+      "file": "mr-solar-school-marathi.mp4",
+      "title": "The school that runs on solar power",
+      "badge": "Marathi",
+      "description": "Vector animation · Paper Craft · 8.0 s · 1920×1080"
+    },
+    {
+      "file": "building-l-house-build.mp4",
+      "title": "L-Plot G+3 Family Duplex — Full Build",
+      "badge": "Building Studio",
+      "poster": "building-l-house-build-poster.png",
+      "description": "4-floor house on a 12×12 m L-plot, 17 stages, 6 workers · 16.0 s · 1280×720"
+    },
+    {
+      "file": "studio3d-character-showcase.mp4",
+      "title": "Ravi the Builder — Character Showcase",
+      "badge": "3D Studio",
+      "poster": "studio3d-character-showcase-poster.png",
+      "description": "41-part character on an 18-bone rig, 8 animation clips · 12.7 s · 1920×1080"
+    }
+  ]
+}

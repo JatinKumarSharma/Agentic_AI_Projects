@@ -1,0 +1,899 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "pvse.studio3d"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Ravi the Builder",
+      "mesh": 0,
+      "skin": 0
+    },
+    {
+      "name": "root",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "children": [
+        2
+      ]
+    },
+    {
+      "name": "pelvis",
+      "translation": [
+        0.0,
+        0.95,
+        0.0
+      ],
+      "children": [
+        3,
+        13,
+        16
+      ]
+    },
+    {
+      "name": "spine",
+      "translation": [
+        0.0,
+        0.10000000000000009,
+        0.0
+      ],
+      "children": [
+        4
+      ]
+    },
+    {
+      "name": "chest",
+      "translation": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "children": [
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "name": "neck",
+      "translation": [
+        0.0,
+        0.19999999999999996,
+        0.0
+      ],
+      "children": [
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "translation": [
+        0.0,
+        0.10000000000000009,
+        0.0
+      ]
+    },
+    {
+      "name": "l_upper_arm",
+      "translation": [
+        0.2,
+        0.1399999999999999,
+        0.0
+      ],
+      "children": [
+        8
+      ]
+    },
+    {
+      "name": "l_forearm",
+      "translation": [
+        0.08000000000000002,
+        -0.29000000000000004,
+        0.0
+      ],
+      "children": [
+        9
+      ]
+    },
+    {
+      "name": "l_hand",
+      "translation": [
+        0.03999999999999998,
+        -0.2699999999999999,
+        0.0
+      ]
+    },
+    {
+      "name": "r_upper_arm",
+      "translation": [
+        -0.2,
+        0.1399999999999999,
+        0.0
+      ],
+      "children": [
+        11
+      ]
+    },
+    {
+      "name": "r_forearm",
+      "translation": [
+        -0.08000000000000002,
+        -0.29000000000000004,
+        0.0
+      ],
+      "children": [
+        12
+      ]
+    },
+    {
+      "name": "r_hand",
+      "translation": [
+        -0.03999999999999998,
+        -0.2699999999999999,
+        0.0
+      ]
+    },
+    {
+      "name": "l_thigh",
+      "translation": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "children": [
+        14
+      ]
+    },
+    {
+      "name": "l_shin",
+      "translation": [
+        0.009999999999999995,
+        -0.42999999999999994,
+        0.0
+      ],
+      "children": [
+        15
+      ]
+    },
+    {
+      "name": "l_foot",
+      "translation": [
+        0.0,
+        -0.42000000000000004,
+        0.0
+      ]
+    },
+    {
+      "name": "r_thigh",
+      "translation": [
+        -0.1,
+        0.0,
+        0.0
+      ],
+      "children": [
+        17
+      ]
+    },
+    {
+      "name": "r_shin",
+      "translation": [
+        -0.009999999999999995,
+        -0.42999999999999994,
+        0.0
+      ],
+      "children": [
+        18
+      ]
+    },
+    {
+      "name": "r_foot",
+      "translation": [
+        0.0,
+        -0.42000000000000004,
+        0.0
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "ravi-the-builder",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 4,
+          "material": 0,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 5,
+          "material": 1,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 6,
+          "material": 2,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 7,
+          "material": 3,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 8,
+          "material": 4,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 9,
+          "material": 5,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 10,
+          "material": 6,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 11,
+          "material": 7,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 12,
+          "material": 8,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 13,
+          "material": 9,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 14,
+          "material": 10,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 15,
+          "material": 11,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 16,
+          "material": 12,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 17,
+          "material": 13,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 18,
+          "material": 14,
+          "mode": 4
+        },
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "JOINTS_0": 2,
+            "WEIGHTS_0": 3
+          },
+          "indices": 19,
+          "material": 15,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "skins": [
+    {
+      "joints": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "inverseBindMatrices": 20,
+      "skeleton": 1
+    }
+  ],
+  "materials": [
+    {
+      "name": "pants",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.24705882352941178,
+          0.2901960784313726,
+          0.21176470588235294,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "shirt",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.17254901960784313,
+          0.2901960784313726,
+          0.43137254901960786,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "skin",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8784313725490196,
+          0.6745098039215687,
+          0.4117647058823529,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "hair",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.16862745098039217,
+          0.11372549019607843,
+          0.0784313725490196,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "eye",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.10588235294117647,
+          0.10588235294117647,
+          0.12156862745098039,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "shoe",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.23137254901960785,
+          0.16470588235294117,
+          0.10980392156862745,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.8
+      }
+    },
+    {
+      "name": "hat",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9490196078431372,
+          0.7176470588235294,
+          0.0196078431372549,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.45
+      }
+    },
+    {
+      "name": "hat_brim",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8509803921568627,
+          0.6039215686274509,
+          0.0,
+          1.0
+        ],
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "vest",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          0.41568627450980394,
+          0.07450980392156863,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.7
+      }
+    },
+    {
+      "name": "stripe",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9098039215686274,
+          0.9333333333333333,
+          0.9490196078431372,
+          1.0
+        ],
+        "metallicFactor": 0.5,
+        "roughnessFactor": 0.3
+      }
+    },
+    {
+      "name": "belt",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.22745098039215686,
+          0.16470588235294117,
+          0.10980392156862745,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.8
+      }
+    },
+    {
+      "name": "buckle",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.788235294117647,
+          0.8,
+          0.8196078431372549,
+          1.0
+        ],
+        "metallicFactor": 0.8,
+        "roughnessFactor": 0.3
+      }
+    },
+    {
+      "name": "wood",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.611764705882353,
+          0.4196078431372549,
+          0.23529411764705882,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    },
+    {
+      "name": "steel",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.5411764705882353,
+          0.5647058823529412,
+          0.6,
+          1.0
+        ],
+        "metallicFactor": 0.75,
+        "roughnessFactor": 0.35
+      }
+    },
+    {
+      "name": "boot",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.2901960784313726,
+          0.19607843137254902,
+          0.12549019607843137,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.8
+      }
+    },
+    {
+      "name": "glove",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8784313725490196,
+          0.6588235294117647,
+          0.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.8
+      }
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 2656,
+      "type": "VEC3",
+      "min": [
+        -0.384,
+        0.003500000000000003,
+        -0.189
+      ],
+      "max": [
+        0.384,
+        1.89,
+        0.19301551303216147
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 2656,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5121,
+      "count": 2656,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 2656,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5125,
+      "count": 2880,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5125,
+      "count": 2376,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5125,
+      "count": 3312,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5125,
+      "count": 1296,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5125,
+      "count": 1296,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5125,
+      "count": 72,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5125,
+      "count": 648,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 11,
+      "componentType": 5125,
+      "count": 180,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 12,
+      "componentType": 5125,
+      "count": 1224,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 13,
+      "componentType": 5125,
+      "count": 360,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 14,
+      "componentType": 5125,
+      "count": 216,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 15,
+      "componentType": 5125,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 16,
+      "componentType": 5125,
+      "count": 144,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 17,
+      "componentType": 5125,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 18,
+      "componentType": 5125,
+      "count": 72,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 19,
+      "componentType": 5125,
+      "count": 1296,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 20,
+      "componentType": 5126,
+      "count": 18,
+      "type": "MAT4"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 31872,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 31872,
+      "byteLength": 31872,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 63744,
+      "byteLength": 10624,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 74368,
+      "byteLength": 42496,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 116864,
+      "byteLength": 11520,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 128384,
+      "byteLength": 9504,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 137888,
+      "byteLength": 13248,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 151136,
+      "byteLength": 5184,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 156320,
+      "byteLength": 5184,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 161504,
+      "byteLength": 288,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 161792,
+      "byteLength": 2592,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 164384,
+      "byteLength": 720,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 165104,
+      "byteLength": 4896,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 170000,
+      "byteLength": 1440,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 171440,
+      "byteLength": 864,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 172304,
+      "byteLength": 144,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 172448,
+      "byteLength": 576,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 173024,
+      "byteLength": 144,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 173168,
+      "byteLength": 288,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 173456,
+      "byteLength": 5184,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 178640,
+      "byteLength": 1152
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "ravi-the-builder.bin",
+      "byteLength": 179792
+    }
+  ]
+}

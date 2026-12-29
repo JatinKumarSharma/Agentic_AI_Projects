@@ -1,0 +1,51 @@
+
+name: "Story to Video"
+version: "1.0"
+description: "Convert script to complete video with audio"
+triggers:
+  - type: "script_uploaded"
+variables:
+  style_preset: "clean_vector"
+  renderer: "remotion"
+  profile: "preview"
+stages:
+  - name: "parse_script"
+    plugin: "script_parser"
+    config:
+      script: "{{ script }}"
+    outputs: ["script_elements", "scenes"]
+  
+  - name: "generate_storyboard"
+    plugin: "storyboard_generator"
+    depends_on: ["parse_script"]
+    config:
+      style_preset: "{{ style_preset }}"
+    outputs: ["storyboard_plan"]
+  
+  - name: "compile_vsdl"
+    plugin: "vsdl_compiler"
+    depends_on: ["generate_storyboard"]
+    outputs: ["vsdl_document"]
+  
+  - name: "render"
+    plugin: "renderer_dispatcher"
+    depends_on: ["compile_vsdl"]
+    config:
+      profile: "{{ profile }}"
+      renderer: "{{ renderer }}"
+    outputs: ["rendered_frames"]
+  
+  - name: "generate_audio"
+    plugin: "audio_generator"
+    depends_on: ["parse_script"]
+    config:
+      script: "{{ script }}"
+    outputs: ["audio_path", "lip_sync"]
+  
+  - name: "encode_video"
+    plugin: "video_encoder"
+    depends_on: ["render", "generate_audio"]
+    config:
+      frames_dir: "{{ rendered_frames }}"
+      audio_path: "{{ audio_path }}"
+    outputs: ["final_video"]

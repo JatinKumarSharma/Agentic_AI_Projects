@@ -1,0 +1,235 @@
+# PVSE Studio engine API — endpoint index
+#
+# This is a readable INDEX of every endpoint (86 paths, 105 method routes),
+# not an OpenAPI document. The full machine-readable OpenAPI 3.1 specification is generated
+# live from the running FastAPI app and served at:
+#
+#     GET /api/v1/openapi.json
+#
+# Regenerate this index from the app when routes change; the JSON endpoint
+# above is always authoritative.
+#
+# Auth: with PVSE_API_KEY unset the engine is in local mode — loopback callers
+# are the owner and need no header; non-loopback callers get 401. When set,
+# every request needs the X-API-Key header.
+
+endpoint_index:
+  title: PVSE API
+  base_url: http://127.0.0.1:8000
+  description: >-
+    PVSE Studio engine API — the vector production line, Building Studio
+    (build3d), Character Studio (studio3d), model routing (providers), GPU
+    render offload (gpu), storage and the platform/core resources.
+
+paths:
+  /api/v1/health:
+    get: Health check
+  /api/v1/version:
+    get: Version info
+
+  # — Core production objects (VSDL pipeline) —
+  /api/v1/projects:
+    get: List projects
+    post: Create project
+  /api/v1/projects/{project_id}:
+    get: Get project
+    patch: Update project
+    delete: Archive project
+  /api/v1/sequences:
+    post: Create sequence
+  /api/v1/sequences/{sequence_id}:
+    get: Get sequence
+  /api/v1/scenes:
+    post: Create scene
+  /api/v1/scenes/{scene_id}:
+    get: Get scene
+  /api/v1/scenes/{scene_id}/validate:
+    post: Validate scene VSDL
+  /api/v1/shots:
+    post: Create shot
+  /api/v1/render-jobs/{scene_id}:
+    post: Queue render
+  /api/v1/render-jobs/{job_id}:
+    get: Get render status
+  /api/v1/render-jobs/{job_id}/cancel:
+    post: Cancel render
+
+  # — Assets —
+  /api/v1/assets:
+    post: Create asset
+  /api/v1/assets/{asset_id}:
+    get: Get asset
+  /api/v1/assets/{asset_id}/versions:
+    post: Create version
+  /api/v1/assets/{asset_id}/versions/{version}/approve:
+    post: Approve version
+  /api/v1/assets/{asset_id}/versions/{version}/files:
+    post: Add file
+
+  # — Production line (vector movies) —
+  /api/v1/productions:
+    get: List productions
+    post: Create production
+  /api/v1/productions/{production_id}:
+    get: Get production
+  /api/v1/productions/{production_id}/download:
+    get: Download produced MP4
+  /api/v1/productions/{production_id}/output:
+    get: Production output files
+  /api/v1/productions/{production_id}/scenes/{index}/preview:
+    get: Scene preview image
+
+  # — Assembly-line runs (all three lines) —
+  /api/v1/runs:
+    get: List runs
+    post: Create run
+  /api/v1/runs/lines:
+    get: List line definitions
+  /api/v1/runs/{run_id}:
+    get: Get run
+    delete: Delete run
+  /api/v1/runs/{run_id}/artifact/{station_id}:
+    get: Station artifact
+  /api/v1/runs/{run_id}/decide:
+    post: Approve / change at a checkpoint
+  /api/v1/runs/{run_id}/file/{path:path}:
+    get: Run working file
+  /api/v1/runs/{run_id}/regenerate:
+    post: Regenerate a colony unit
+  /api/v1/runs/{run_id}/retry:
+    post: Retry failed run
+  /api/v1/runs/{run_id}/pause:
+    post: Pause a running render between chunks (stays paused after restart)
+  /api/v1/runs/{run_id}/resume:
+    post: Resume a paused run from its next unfinished segment
+  /api/v1/approvals:
+    post: Request approval
+  /api/v1/approvals/{approval_id}/decide:
+    post: Decide approval
+
+  # — Settings and style presets —
+  /api/v1/settings/video:
+    get: Read saved video resolution (preset + width/height)
+    put: Save video resolution (preset 480p/720p/1080p/1440p/2160p/custom, even sides 240-4320)
+  /api/v1/vector-styles:
+    get: List the 26 vector animation style presets, effect tags and scene kinds
+  /api/v1/languages:
+    get: List supported UI and video languages (code, name, native name, script, direction, fonts, requested flag)
+  /api/v1/settings/preferences:
+    get: Read saved UI and video language preferences
+    put: Save UI (language) and video (video_language) language preferences
+
+  # — Building Studio (build3d) —
+  /api/v1/build3d/catalog:
+    get: Catalog of presets/options (services, colours, swatches, swatch_options, material_presets, facings, sun times)
+  /api/v1/build3d/plan:
+    post: Create building plan
+  /api/v1/build3d/projects:
+    get: List projects
+  /api/v1/build3d/projects/{project_id}:
+    get: Get project
+    delete: Delete project
+  /api/v1/build3d/projects/{project_id}/preview.svg:
+    get: Elevation preview (SVG)
+  /api/v1/build3d/projects/{project_id}/render:
+    post: Start construction video render
+    get: Render status
+  /api/v1/build3d/projects/{project_id}/render/cancel:
+    post: Cancel render
+  /api/v1/build3d/projects/{project_id}/stills:
+    post: Render stage stills
+  /api/v1/build3d/projects/{project_id}/stills/{name}:
+    get: Stage still image
+  /api/v1/build3d/projects/{project_id}/video:
+    get: Construction video
+  /api/v1/build3d/projects/{project_id}/world:
+    get: Walkable 3D world (Explore in 3D)
+
+  # — Character Studio (studio3d) —
+  /api/v1/studio3d/projects:
+    get: List projects
+    post: Create project
+  /api/v1/studio3d/projects/{project}:
+    get: Get project
+    delete: Delete project
+  /api/v1/studio3d/projects/{project}/characters:
+    get: List characters
+    post: Create character
+  /api/v1/studio3d/projects/{project}/characters/{character}:
+    get: Get character
+    put: Save character
+  /api/v1/studio3d/projects/{project}/characters/{character}/parts:
+    post: Add part
+  /api/v1/studio3d/projects/{project}/characters/{character}/parts/{part_id}:
+    delete: Remove part
+  /api/v1/studio3d/projects/{project}/characters/{character}/export:
+    post: Export character as glTF
+  /api/v1/studio3d/projects/{project}/animations:
+    get: List animations
+    post: Create animation
+  /api/v1/studio3d/projects/{project}/renders:
+    get: List renders
+    post: Create render
+  /api/v1/studio3d/projects/{project}/renders/{render_id}:
+    get: Get render
+  /api/v1/studio3d/projects/{project}/renders/{render_id}/still:
+    get: Render still image
+  /api/v1/studio3d/projects/{project}/renders/{render_id}/video:
+    get: Render video
+
+  # — Model routing, keys and setup (providers) —
+  /api/v1/model-guide:
+    get: Computer specs, local/API model guidance, dense vs sparse and Kaggle key steps
+  /api/v1/providers:
+    get: List providers and detected keys
+  /api/v1/providers/connect:
+    post: Connect provider key
+    delete: Disconnect provider
+  /api/v1/providers/connect-batch:
+    post: Connect several keys at once
+  /api/v1/providers/model:
+    post: Select provider model
+  /api/v1/providers/model-catalog:
+    get: Curated small-model catalogue per task
+  /api/v1/providers/onboarding/complete:
+    post: Complete first-open key setup
+  /api/v1/providers/routing:
+    get: Get task routing
+    post: Set task routing
+  /api/v1/providers/routing/plan:
+    post: Plan routing for a task
+  /api/v1/providers/setup:
+    get: Setup status (keys, local models)
+  /api/v1/providers/setup/connect:
+    post: Connect during setup
+  /api/v1/providers/setup/disconnect:
+    post: Disconnect during setup
+  /api/v1/providers/setup/install:
+    post: Install a local model
+  /api/v1/providers/{provider_id}/models:
+    get: Models offered by a provider
+
+  # — Kaggle GPU render offload —
+  /api/v1/gpu/accounts:
+    post: Add Kaggle account
+  /api/v1/gpu/accounts/{username}:
+    delete: Remove Kaggle account
+  /api/v1/gpu/accounts/{username}/verify:
+    post: Verify a saved account
+  /api/v1/gpu/settings:
+    post: Set render mode (auto / kaggle / off) and kernel slug
+  /api/v1/gpu/status:
+    get: Quota ledger and account status
+  /api/v1/gpu/verify:
+    post: Verify environment credentials
+
+  # — Storage and platform advice —
+  /api/v1/storage:
+    get: Get data-root setting
+    put: Set data-root setting
+  /api/v1/storage/browse:
+    get: Browse data-root folders
+  /api/v1/platforms:
+    get: List platform profiles
+  /api/v1/platforms/recommend:
+    post: Recommend platform for a brief

@@ -1,0 +1,1 @@
+"""VSDL (Visual Scene Description Language) validator and compiler."""

@@ -1,0 +1,39 @@
+BEFORE YOU START - CHOOSING A MODEL
+
+One model is enough for every task (plan, script, storyboard, review).
+A second model is optional: a fast one for planning, a stronger one for scripts (Settings > Routing).
+
+OPTION A - CLOUD API KEY (no GPU needed)
+  Computer: any 64-bit Windows 10/11 PC, 4 GB RAM, 1 GB free disk, internet.
+  Paste a key in Settings > Models & API keys.
+  Free: OmniRouter, OpenRouter free models, Groq, SambaNova, Google Gemini, Cerebras,
+        GitHub Models, Hugging Face, NVIDIA NIM.
+  Paid: OpenAI, Anthropic, DeepSeek, Mistral, Together, Fireworks, xAI, Cohere.
+
+OPTION B - LOCAL MODEL (Ollama, LM Studio, llama.cpp, ...)
+  3-4B dense Q4  : 8 GB RAM (CPU ok)                    ~2.5 GB disk
+  7-8B dense Q4  : 16 GB RAM, 8 GB VRAM                 ~5 GB disk   (recommended minimum)
+  14B dense Q4   : 24-32 GB RAM, 12-16 GB VRAM          ~9 GB disk
+  30-32B MoE Q4  : 32 GB RAM (CPU ok), 16 GB VRAM       ~18 GB disk
+  70B dense Q4   : 64 GB RAM, 48 GB VRAM                ~40 GB disk
+  DENSE uses every parameter per token: simple, needs more CPU/VRAM for its size.
+  SPARSE (MoE) activates a few experts per token: much faster than its size suggests
+  on CPU or small VRAM, but needs more RAM and disk (Qwen3-30B-A3B, Granite 4, Mixtral).
+  Rule: 8-16 GB RAM -> 7-8B dense Q4; 32 GB RAM on CPU -> 30B MoE Q4; 12+ GB VRAM -> 8-14B dense.
+
+OPTION C - FREE KAGGLE GPU FOR RENDERING (optional)
+  1. Create an account at kaggle.com and verify your phone number.
+  2. Open kaggle.com/settings/api and press "Create New Token" - this downloads kaggle.json
+     with "username" and "key".
+  3. In PVSE: Settings > GPU & offload, pick "Legacy API key" (the key from kaggle.json) or
+     "API token", paste username + key, press "Add Kaggle account", then "Check connection".
+     Also accepted: ~/.kaggle/kaggle.json, or KAGGLE_USERNAME and KAGGLE_KEY variables.
+  4. Each account gives about 30 GPU hours per week; add more accounts for more hours.
+     Render mode "Auto" uses Kaggle and falls back to this PC; with no Kaggle, videos render on CPU.
+
+WHERE FILES GO
+  Videos are saved in the data folder from Settings > Everyday > Storage location
+  (default %APPDATA%\PVSE Studio\data\runs\<id>\output\video.mp4).
+  Demo videos are listed on the Home page inside the app.
+
+The full guide opens at the end of setup and stays available from the Start Menu and Settings.

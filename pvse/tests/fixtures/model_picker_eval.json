@@ -1,0 +1,144 @@
+{
+  "description": "Golden HTTP scenarios for the model picker: list live models for the active provider, switch to a model id, reset to default, reject bad input, and refuse callers from other machines.",
+  "cases": [
+    {
+      "name": "list_custom_endpoint_models",
+      "env": {
+        "PVSE_LLM_BASE_URL": "http://127.0.0.1:8099/v1",
+        "PVSE_LLM_MODEL": "stub-a",
+        "PVSE_LLM_API_KEY": "stub-eval-value"
+      },
+      "request": {"method": "GET", "path": "/api/v1/providers/custom/models"},
+      "upstream_models": ["stub-a", "stub-b"],
+      "expected": {
+        "status": 200,
+        "models": ["stub-a", "stub-b"],
+        "current": "stub-a"
+      }
+    },
+    {
+      "name": "list_omnirouter_models_with_env_key",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "request": {"method": "GET", "path": "/api/v1/providers/omnirouter/models"},
+      "upstream_models": ["openai/gpt-6-luna", "XenApi/deepseek/deepseek-v4.1-flash", "text-embedding-3-small"],
+      "expected": {
+        "status": 200,
+        "models": ["XenApi/deepseek/deepseek-v4.1-flash", "openai/gpt-6-luna"],
+        "current": "openai/gpt-6-luna"
+      }
+    },
+    {
+      "name": "list_saved_local_connection_models",
+      "env": {},
+      "saved_connection": {
+        "provider": "llamacpp",
+        "label": "llama.cpp server",
+        "base_url": "http://127.0.0.1:8089/v1",
+        "model": "qwen2.5-3b",
+        "api_key": "local",
+        "local_consent": true
+      },
+      "request": {"method": "GET", "path": "/api/v1/providers/llamacpp/models"},
+      "upstream_models": ["qwen3-8b", "qwen2.5-3b"],
+      "expected": {
+        "status": 200,
+        "models": ["qwen2.5-3b", "qwen3-8b"],
+        "current": "qwen2.5-3b"
+      }
+    },
+    {
+      "name": "switch_omnirouter_model_saves_override",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/providers/model",
+        "json": {"provider": "omnirouter", "model": "XenApi/deepseek/deepseek-v4.1-flash"}
+      },
+      "expected": {
+        "status": 200,
+        "then_active_model": "XenApi/deepseek/deepseek-v4.1-flash",
+        "override_file": {"omnirouter": "XenApi/deepseek/deepseek-v4.1-flash"}
+      }
+    },
+    {
+      "name": "reset_omnirouter_model_to_default",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "model_overrides": {"omnirouter": "XenApi/deepseek/deepseek-v4.1-flash"},
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/providers/model",
+        "json": {"provider": "omnirouter", "model": null}
+      },
+      "expected": {
+        "status": 200,
+        "then_active_model": "openai/gpt-6-luna",
+        "override_file": {}
+      }
+    },
+    {
+      "name": "switch_saved_connection_model_updates_connection",
+      "env": {},
+      "saved_connection": {
+        "provider": "omnirouter",
+        "label": "OmniRouter",
+        "base_url": "https://omnirouter.app/api/v1",
+        "model": "openai/gpt-6-luna",
+        "api_key": "sk-omni-eval-dummy"
+      },
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/providers/model",
+        "json": {"provider": "omnirouter", "model": "XenApi/deepseek/deepseek-v4.1-flash"}
+      },
+      "expected": {
+        "status": 200,
+        "then_active_model": "XenApi/deepseek/deepseek-v4.1-flash",
+        "connection_model": "XenApi/deepseek/deepseek-v4.1-flash"
+      }
+    },
+    {
+      "name": "reject_invalid_model_id",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/providers/model",
+        "json": {"provider": "omnirouter", "model": "bad model"}
+      },
+      "expected": {"status": 400, "error_contains": "not valid"}
+    },
+    {
+      "name": "reject_unknown_provider",
+      "env": {},
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/providers/model",
+        "json": {"provider": "nope", "model": "x/y"}
+      },
+      "expected": {"status": 404, "error_contains": "Unknown provider"}
+    },
+    {
+      "name": "list_provider_without_key_asks_to_connect",
+      "env": {},
+      "request": {"method": "GET", "path": "/api/v1/providers/openai/models"},
+      "expected": {"status": 400, "error_contains": "Connect a key for OpenAI first"}
+    },
+    {
+      "name": "remote_caller_cannot_switch_model",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "203.0.113.7",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/providers/model",
+        "json": {"provider": "omnirouter", "model": "XenApi/deepseek/deepseek-v4.1-flash"}
+      },
+      "expected": {"status": 401}
+    },
+    {
+      "name": "remote_caller_cannot_list_models",
+      "env": {"OMNIROUTER_API_KEY": "sk-omni-eval-dummy"},
+      "client_host": "203.0.113.7",
+      "request": {"method": "GET", "path": "/api/v1/providers/omnirouter/models"},
+      "expected": {"status": 401}
+    }
+  ]
+}
